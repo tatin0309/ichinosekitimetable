@@ -1,0 +1,33 @@
+{
+  "profile_name": "ichinoseki_default_sample",
+  "description": "一関営業所管轄 時刻表フォーマット読み込み用プロファイル（サンプル）",
+  "source_type": "auto",
+  "layout_type": "matrix",
+  "calendar_keywords": {
+    "weekday": ["平日", "月〜金", "月～金", "月-金"],
+    "weekend": ["土日祝", "土・日・祝", "土曜・休日", "日祝", "休日"],
+    "saturday": ["土曜", "土曜日"],
+    "holiday": ["日祝", "日曜・祝日", "祝日"]
+  },
+  "direction_keywords": {
+    "outbound": ["往路", "下り", "発", "行"],
+    "inbound": ["復路", "上り", "着", "方面"]
+  },
+  "note_markers": ["●", "★", "▲", "△", "◆", "※", "休校日", "学休", "土休運休", "デマンド"],
+  "stop_name_aliases": {
+    "関が丘": "関ヶ丘",
+    "一関駅": "一関駅前",
+    "磐井・南光病院前": "磐井・南光病院"
+  },
+  "excel_options": {
+    "target_sheets": [],
+    "ignore_hidden_sheets": true,
+    "header_row_hint": null,
+    "stop_col_hint": null
+  },
+  "pdf_options": {
+    "table_strategy": "auto",
+    "snap_tolerance": 3,
+    "join_tolerance": 3
+  }
+}

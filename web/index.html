@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>一関営業所 時刻表フォーマット解析インスペクター</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --header: #0f172a;
+      --text: #0f172a;
+      --sub: #475569;
+      --border: #cbd5e1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --pass-bg: #f8fafc;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      background: var(--header);
+      color: #fff;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 18px; }
+    header p { margin: 2px 0 0; font-size: 12px; color: #94a3b8; }
+    main { max-width: 1400px; margin: 20px auto; padding: 0 20px 40px; }
+    .dropzone {
+      border: 2px dashed var(--accent);
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 32px;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .dropzone.dragover { background: var(--accent-soft); }
+    .dropzone strong { font-size: 16px; display: block; margin-bottom: 6px; }
+    .dropzone span { font-size: 13px; color: var(--sub); }
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin: 16px 0;
+    }
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 13px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button.secondary {
+      background: #475569;
+    }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .status {
+      font-size: 13px;
+      color: var(--sub);
+      margin-left: auto;
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .tab {
+      background: #e2e8f0;
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      border: none;
+    }
+    .tab.active { background: var(--accent); color: #fff; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .meta-grid {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+    .badge {
+      display: inline-block;
+      background: #e2e8f0;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .badge.matrix { background: #dcfce7; color: #166534; }
+    .badge.station_clock { background: #ede9fe; color: #5b21b6; }
+    .warn-box {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+    .table-wrap {
+      overflow: auto;
+      max-height: 520px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    table {
+      border-collapse: collapse;
+      font-size: 12px;
+      width: max-content;
+      min-width: 100%;
+    }
+    th, td {
+      border: 1px solid #e2e8f0;
+      padding: 4px 8px;
+      white-space: nowrap;
+    }
+    th {
+      background: #f8fafc;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      color: var(--sub);
+    }
+    td.cell-time {
+      background: var(--accent-soft);
+      color: #0369a1;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    td.cell-pass {
+      background: var(--pass-bg);
+      color: #94a3b8;
+      text-align: center;
+    }
+    pre.json-preview {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px;
+      border-radius: 8px;
+      overflow: auto;
+      max-height: 360px;
+      font-size: 12px;
+    }
+  </style>
+  <!-- ブラウザ完結解析用ライブラリ (SheetJS & PDF.js) -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>一関営業所管轄 時刻表フォーマット解析インスペクター</h1>
+      <p>PDF / Excel (.xlsx, .xlsm, .xls) の構造をブラウザ内で解析し、統一スキーマJSONを出力します</p>
+    </div>
+  </header>
+
+  <main>
+    <div id="dropzone" class="dropzone">
+      <strong>ここに PDF または Excel ファイルをドラッグ＆ドロップ（またはクリックして選択）</strong>
+      <span>対応形式: .pdf / .xlsx / .xlsm / .xls（ファイルは外部送信されずPC内で完結して解析されます）</span>
+      <input id="fileInput" type="file" accept=".pdf,.xlsx,.xlsm,.xls" style="display:none">
+    </div>
+
+    <div class="toolbar">
+      <button id="btnDownloadJson" disabled>解析結果 JSON を保存</button>
+      <button id="btnCopyJson" class="secondary" disabled>JSON をコピー</button>
+      <button id="btnToggleJson" class="secondary" disabled>JSON プレビュー切替</button>
+      <span id="status" class="status">ファイル未選択</span>
+    </div>
+
+    <div id="tabs" class="tabs"></div>
+    <div id="resultArea"></div>
+    <pre id="jsonPreview" class="json-preview" style="display:none"></pre>
+  </main>
+
+  <script>
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+
+    const TIME_COLON_RE = /(?<!\d)(\d{1,2})\s*[:：]\s*(\d{2})(?!\d)/;
+    const TIME_KANJI_RE = /(?<!\d)(\d{1,2})\s*時\s*(\d{1,2})\s*分?/;
+    const PASS_RE = /^[↓↑レﾚ―—－\-＝=｜|・…]+$/;
+
+    let currentResult = null;
+    let activeUnitIdx = 0;
+
+    function normalizeInline(v) {
+      if (v === null || v === undefined) return "";
+      return String(v).normalize("NFKC").replace(/[\r\n\t\u3000]+/g, " ").replace(/ {2,}/g, " ").trim();
+    }
+
+    function parseTimeCell(val) {
+      const raw = normalizeInline(val);
+      if (!raw) return { raw: "", is_time: false, time: null, minutes: null, is_pass: false };
+      if (PASS_RE.test(raw)) return { raw, is_time: false, time: null, minutes: null, is_pass: true };
+      const m = raw.match(TIME_COLON_RE) || raw.match(TIME_KANJI_RE);
+      if (m) {
+        const h = parseInt(m[1], 10);
+        const min = parseInt(m[2], 10);
+        if (h >= 0 && h <= 29 && min >= 0 && min <= 59) {
+          return {
+            raw,
+            is_time: true,
+            time: `${String(h).padStart(2, "0")}:${String(min).padStart(2, "0")}`,
+            minutes: h * 60 + min,
+            is_pass: false
+          };
+        }
+      }
+      return { raw, is_time: false, time: null, minutes: null, is_pass: false };
+    }
+
+    function analyzeTableGrid(rows) {
+      const rowCount = rows.length;
+      const colCount = rows.reduce((m, r) => Math.max(m, r.length), 0);
+      const timeCells = [];
+      let passCount = 0;
+      let nonEmpty = 0;
+      const rowTimeCounts = new Array(rowCount).fill(0);
+      const colTimeCounts = new Array(colCount).fill(0);
+      let hourColHits = 0;
+
+      for (let r = 0; r < rowCount; r++) {
+        for (let c = 0; c < rows[r].length; c++) {
+          const txt = normalizeInline(rows[r][c]);
+          if (!txt) continue;
+          nonEmpty++;
+          const p = parseTimeCell(txt);
+          if (p.is_time) {
+            timeCells.push({ row: r, col: c, time: p.time, minutes: p.minutes, raw: p.raw });
+            rowTimeCounts[r]++;
+            colTimeCounts[c]++;
+          } else if (p.is_pass) {
+            passCount++;
+          }
+          if (c === 0 && /^([5-9]|1[0-9]|2[0-4])時?$/.test(txt)) hourColHits++;
+        }
+      }
+
+      let layoutGuess = "unknown";
+      if (timeCells.length >= 3) {
+        const activeRows = rowTimeCounts.filter(x => x >= 2).length;
+        const activeCols = colTimeCounts.filter(x => x >= 2).length;
+        if (activeRows >= 2 && activeCols >= 2) layoutGuess = "matrix";
+        else if (activeCols === 1 && activeRows >= 3) layoutGuess = "list";
+        else layoutGuess = "tabular_times";
+      } else if (hourColHits >= 4) {
+        layoutGuess = "station_clock";
+      }
+
+      const warnings = [];
+      if (layoutGuess === "matrix") {
+        const byCol = new Map();
+        for (const tc of timeCells) {
+          if (!byCol.has(tc.col)) byCol.set(tc.col, []);
+          byCol.get(tc.col).push(tc);
+        }
+        for (const [c, items] of [...byCol.entries()].sort((a, b) => a[0] - b[0])) {
+          items.sort((a, b) => a.row - b.row);
+          for (let i = 1; i < items.length; i++) {
+            const prev = items[i - 1], cur = items[i];
+            if (cur.minutes < prev.minutes && (prev.minutes - cur.minutes) < 720) {
+              warnings.push(`列${c + 1}: 行${prev.row + 1}(${prev.time}) -> 行${cur.row + 1}(${cur.time}) で時刻逆転の可能性`);
+            }
+          }
+        }
+      }
+
+      return {
+        row_count: rowCount,
+        col_count: colCount,
+        non_empty_cells: nonEmpty,
+        time_cell_count: timeCells.length,
+        pass_cell_count: passCount,
+        layout_guess: layoutGuess,
+        warnings
+      };
+    }
+
+    function splitBlocks(grid) {
+      const blocks = [];
+      let cur = [], start = 0;
+      grid.forEach((row, rIdx) => {
+        if (row.some(cell => cell !== "")) {
+          if (cur.length === 0) start = rIdx;
+          cur.push(row);
+        } else if (cur.length > 0) {
+          blocks.push({ start, rows: cur });
+          cur = [];
+        }
+      });
+      if (cur.length > 0) blocks.push({ start, rows: cur });
+      return blocks;
+    }
+
+    async function parseExcelFile(file) {
+      if (!window.XLSX) {
+        throw new Error("SheetJS の読み込みに失敗しました。オフライン環境の場合は parsers/parse_excel.ps1 を使用してください。");
+      }
+      const buf = await file.arrayBuffer();
+      const wb = XLSX.read(buf, { type: "array", cellDates: false });
+      const units = wb.SheetNames.map((name, idx) => {
+        const ws = wb.Sheets[name];
+        const rawGrid = XLSX.utils.sheet_to_json(ws, { header: 1, raw: false, defval: "" });
+        const grid = rawGrid.map(row => row.map(c => normalizeInline(c)));
+        const merges = (ws["!merges"] || []).map(m => XLSX.utils.encode_range(m));
+
+        // 結合セル展開
+        for (const m of (ws["!merges"] || [])) {
+          const val = (grid[m.s.r] && grid[m.s.r][m.s.c]) ? grid[m.s.r][m.s.c] : "";
+          for (let r = m.s.r; r <= m.e.r; r++) {
+            if (!grid[r]) grid[r] = [];
+            for (let c = m.s.c; c <= m.e.c; c++) {
+              grid[r][c] = val;
+            }
+          }
+        }
+
+        const blocks = splitBlocks(grid);
+        const tables = blocks.map((blk, tIdx) => ({
+          table_index: tIdx,
+          start_row_1based: blk.start + 1,
+          rows: blk.rows,
+          analysis: analyzeTableGrid(blk.rows)
+        }));
+
+        return {
+          unit_type: "excel_sheet",
+          index: idx + 1,
+          name,
+          visible: true,
+          max_row: grid.length,
+          max_col: grid.reduce((m, r) => Math.max(m, r.length), 0),
+          merged_ranges: merges,
+          tables
+        };
+      });
+
+      return {
+        schema_version: "1.0",
+        meta: {
+          source_type: "excel",
+          file_name: file.name,
+          parsed_at: new Date().toISOString().slice(0, 19),
+          parser: "web/sheetjs",
+          sheet_count: units.length
+        },
+        units
+      };
+    }
+
+    async function parsePdfFile(file) {
+      if (!window.pdfjsLib) {
+        throw new Error("PDF.js の読み込みに失敗しました。オフライン環境の場合は Python版 parsers/parse_cli.py を使用してください。");
+      }
+      const buf = await file.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+      const units = [];
+
+      for (let p = 1; p <= pdf.numPages; p++) {
+        const page = await pdf.getPage(p);
+        const vp = page.getViewport({ scale: 1.0 });
+        const tc = await page.getTextContent();
+
+        // Y座標でクラスタリングして行を構築し、X座標順にソート
+        const items = tc.items
+          .map(it => ({
+            str: normalizeInline(it.str),
+            x: it.transform[4],
+            y: Math.round(it.transform[5] / 3) * 3
+          }))
+          .filter(it => it.str.length > 0);
+
+        const rowMap = new Map();
+        for (const it of items) {
+          if (!rowMap.has(it.y)) rowMap.set(it.y, []);
+          rowMap.get(it.y).push(it);
+        }
+
+        const sortedYs = [...rowMap.keys()].sort((a, b) => b - a);
+        const rows = sortedYs.map(y =>
+          rowMap.get(y).sort((a, b) => a.x - b.x).map(it => it.str)
+        );
+
+        const rawTextPreview = rows.map(r => r.join(" ")).join("\n").slice(0, 2000);
+        units.push({
+          unit_type: "pdf_page",
+          index: p,
+          name: `Page ${p}`,
+          width: Math.round(vp.width * 100) / 100,
+          height: Math.round(vp.height * 100) / 100,
+          raw_text_preview: rawTextPreview,
+          tables: [
+            {
+              table_index: 0,
+              strategy: "pdfjs-coordinate-rows",
+              rows,
+              analysis: analyzeTableGrid(rows)
+            }
+          ]
+        });
+      }
+
+      return {
+        schema_version: "1.0",
+        meta: {
+          source_type: "pdf",
+          file_name: file.name,
+          parsed_at: new Date().toISOString().slice(0, 19),
+          parser: "web/pdfjs",
+          page_count: units.length
+        },
+        units
+      };
+    }
+
+    function renderResult() {
+      const tabsEl = document.getElementById("tabs");
+      const areaEl = document.getElementById("resultArea");
+      const jsonEl = document.getElementById("jsonPreview");
+      tabsEl.innerHTML = "";
+      areaEl.innerHTML = "";
+
+      if (!currentResult) return;
+      jsonEl.textContent = JSON.stringify(currentResult, null, 2);
+
+      currentResult.units.forEach((u, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "tab" + (idx === activeUnitIdx ? " active" : "");
+        btn.textContent = `${u.name} (${u.tables.length}表)`;
+        btn.onclick = () => { activeUnitIdx = idx; renderResult(); };
+        tabsEl.appendChild(btn);
+      });
+
+      const unit = currentResult.units[activeUnitIdx];
+      if (!unit) return;
+
+      const headerCard = document.createElement("div");
+      headerCard.className = "card";
+      headerCard.innerHTML = `
+        <div class="meta-grid">
+          <div><strong>セクション:</strong> ${unit.name}</div>
+          <div><strong>種別:</strong> ${unit.unit_type}</div>
+          ${unit.max_row ? `<div><strong>サイズ:</strong> ${unit.max_row}行 × ${unit.max_col}列</div>` : ""}
+          ${unit.width ? `<div><strong>ページサイズ:</strong> ${unit.width} × ${unit.height} pt</div>` : ""}
+          ${unit.merged_ranges && unit.merged_ranges.length ? `<div><strong>結合セル:</strong> ${unit.merged_ranges.length} 件</div>` : ""}
+        </div>
+      `;
+      areaEl.appendChild(headerCard);
+
+      unit.tables.forEach((tbl, tIdx) => {
+        const st = tbl.analysis;
+        const card = document.createElement("div");
+        card.className = "card";
+
+        let warnHtml = "";
+        if (st.warnings && st.warnings.length > 0) {
+          warnHtml = `<div class="warn-box"><strong>⚠ 検算アラート:</strong><br>${st.warnings.map(w => `• ${w}`).join("<br>")}</div>`;
+        }
+
+        const maxCols = st.col_count;
+        let tableHtml = "<div class='table-wrap'><table><thead><tr><th>#</th>";
+        for (let c = 0; c < maxCols; c++) tableHtml += `<th>C${c + 1}</th>`;
+        tableHtml += "</tr></thead><tbody>";
+
+        tbl.rows.slice(0, 200).forEach((row, rIdx) => {
+          tableHtml += `<tr><th>${rIdx + 1}</th>`;
+          for (let c = 0; c < maxCols; c++) {
+            const val = row[c] || "";
+            const p = parseTimeCell(val);
+            const cls = p.is_time ? "cell-time" : (p.is_pass ? "cell-pass" : "");
+            const escaped = val.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+            tableHtml += `<td class="${cls}">${escaped}</td>`;
+          }
+          tableHtml += "</tr>";
+        });
+        tableHtml += "</tbody></table></div>";
+
+        card.innerHTML = `
+          <div class="meta-grid">
+            <div><strong>Table ${tIdx + 1}</strong></div>
+            <div><span class="badge ${st.layout_guess}">${st.layout_guess}</span></div>
+            <div>${st.row_count}行 × ${st.col_count}列</div>
+            <div>時刻セル: <strong>${st.time_cell_count}</strong></div>
+            <div>通過記号: ${st.pass_cell_count}</div>
+          </div>
+          ${warnHtml}
+          ${tableHtml}
+        `;
+        areaEl.appendChild(card);
+      });
+    }
+
+    async function handleFile(file) {
+      const status = document.getElementById("status");
+      status.textContent = `解析中: ${file.name} ...`;
+      try {
+        const ext = file.name.split(".").pop().toLowerCase();
+        if (ext === "pdf") {
+          currentResult = await parsePdfFile(file);
+        } else if (["xlsx", "xlsm", "xls"].includes(ext)) {
+          currentResult = await parseExcelFile(file);
+        } else {
+          throw new Error("未対応のファイル形式です (.pdf / .xlsx / .xlsm / .xls のみ対応)");
+        }
+        activeUnitIdx = 0;
+        renderResult();
+        status.textContent = `解析完了: ${file.name} (${currentResult.units.length} セクション)`;
+        document.getElementById("btnDownloadJson").disabled = false;
+        document.getElementById("btnCopyJson").disabled = false;
+        document.getElementById("btnToggleJson").disabled = false;
+      } catch (err) {
+        status.textContent = `エラー: ${err.message}`;
+        alert(err.message);
+      }
+    }
+
+    const dropzone = document.getElementById("dropzone");
+    const fileInput = document.getElementById("fileInput");
+    dropzone.onclick = () => fileInput.click();
+    fileInput.onchange = e => { if (e.target.files[0]) handleFile(e.target.files[0]); };
+    dropzone.ondragover = e => { e.preventDefault(); dropzone.classList.add("dragover"); };
+    dropzone.ondragleave = () => dropzone.classList.remove("dragover");
+    dropzone.ondrop = e => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+    };
+
+    document.getElementById("btnDownloadJson").onclick = () => {
+      if (!currentResult) return;
+      const blob = new Blob([JSON.stringify(currentResult, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = currentResult.meta.file_name.replace(/\.[^.]+$/, "") + ".parsed.json";
+      a.click();
+    };
+    document.getElementById("btnCopyJson").onclick = async () => {
+      if (!currentResult) return;
+      await navigator.clipboard.writeText(JSON.stringify(currentResult, null, 2));
+      document.getElementById("status").textContent = "JSON をクリップボードにコピーしました";
+    };
+    document.getElementById("btnToggleJson").onclick = () => {
+      const el = document.getElementById("jsonPreview");
+      el.style.display = el.style.display === "none" ? "block" : "none";
+    };
+  </script>
+</body>
+</html>

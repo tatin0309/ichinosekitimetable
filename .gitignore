@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+~$*.xlsx
+~$*.xlsm
+~$*.xls
+
+# Temporary outputs
+output/parsed/*.tmp
+output/generated/*.tmp
