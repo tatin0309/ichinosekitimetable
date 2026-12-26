@@ -1,19 +1,15 @@
-# IchinosekiTimetable Local HTTP Server
+# IchinosekiTimetable Local HTTP Server (Root index.html 対応)
 param(
   [int]$Port = 8010,
-  [string]$Root = $PSScriptRoot
+  [string]$Root = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 )
-
-$ProjectRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
-$PdfRoot = [System.IO.Path]::GetFullPath((Join-Path $ProjectRoot "input\pdf"))
-$DataRoot = [System.IO.Path]::GetFullPath((Join-Path $ProjectRoot "data"))
 
 $prefix = "http://localhost:$Port/"
 $listener = New-Object System.Net.HttpListener
 $listener.Prefixes.Add($prefix)
 $listener.Start()
 
-Write-Host "IchinosekiTimetable Inspector started: $prefix (Root: $Root)"
+Write-Host "IchinosekiTimetable started: $prefix (Root: $Root)"
 
 $mimeMap = @{
   ".html" = "text/html; charset=utf-8"
@@ -38,29 +34,15 @@ try {
       $relPath = [System.Uri]::UnescapeDataString($req.Url.AbsolutePath.TrimStart('/'))
       if ([string]::IsNullOrWhiteSpace($relPath)) { $relPath = "index.html" }
 
-      if ($relPath.StartsWith("input/pdf/", [System.StringComparison]::OrdinalIgnoreCase)) {
-        $subPath = $relPath.Substring("input/pdf/".Length)
-        $fullPath = [System.IO.Path]::GetFullPath((Join-Path $PdfRoot $subPath))
-        if (-not $fullPath.StartsWith($PdfRoot, [System.StringComparison]::OrdinalIgnoreCase)) {
-          $res.StatusCode = 403
-          $res.Close()
-          continue
-        }
-      } elseif ($relPath.StartsWith("data/", [System.StringComparison]::OrdinalIgnoreCase)) {
-        $subPath = $relPath.Substring("data/".Length)
-        $fullPath = [System.IO.Path]::GetFullPath((Join-Path $DataRoot $subPath))
-        if (-not $fullPath.StartsWith($DataRoot, [System.StringComparison]::OrdinalIgnoreCase)) {
-          $res.StatusCode = 403
-          $res.Close()
-          continue
-        }
-      } else {
-        $fullPath = [System.IO.Path]::GetFullPath((Join-Path $Root $relPath))
-        if (-not $fullPath.StartsWith($Root, [System.StringComparison]::OrdinalIgnoreCase)) {
-          $res.StatusCode = 403
-          $res.Close()
-          continue
-        }
+      $fullPath = [System.IO.Path]::GetFullPath((Join-Path $Root $relPath))
+      if (-not $fullPath.StartsWith($Root, [System.StringComparison]::OrdinalIgnoreCase)) {
+        $res.StatusCode = 403
+        $res.Close()
+        continue
+      }
+
+      if (Test-Path -LiteralPath $fullPath -PathType Container) {
+        $fullPath = Join-Path $fullPath "index.html"
       }
 
       if (Test-Path -LiteralPath $fullPath -PathType Leaf) {
