@@ -267,6 +267,11 @@ $master = [PSCustomObject]@{
 $jsonText = $master | ConvertTo-Json -Depth 10
 [System.IO.File]::WriteAllText($OutJson, $jsonText, (New-Object System.Text.UTF8Encoding($false)))
 
+# file:// 直接起動でもブラウザのCORS制限を受けず読み込める JS 形式も同時出力
+$OutJs = [System.IO.Path]::ChangeExtension($OutJson, ".js")
+$jsText = "window.__MASTER_TIMETABLE__ = " + $jsonText + ";`n"
+[System.IO.File]::WriteAllText($OutJs, $jsText, (New-Object System.Text.UTF8Encoding($false)))
+
 Write-Host "============================================================"
 Write-Host "マスターデータ生成完了: $OutJson"
 Write-Host "総停留所数: $($stopsList.Count)（料金表PDFからの新規補完: $($complementedStops.Count) 停留所）"

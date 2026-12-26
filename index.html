@@ -837,6 +837,8 @@
   <!-- Excel (.xlsx) 出力・読み込み & PDF解析ライブラリ -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <!-- file:// 直接起動でも確実に読み込めるマスターデータ -->
+  <script src="./data/master_timetable.js"></script>
 </head>
 <body>
   <header class="app-header">
@@ -1073,9 +1075,12 @@
       async function loadMasterData() {
         const ribbon = document.getElementById('masterStatusRibbon');
         try {
-          const res = await fetch('./data/master_timetable.json', { cache: 'no-cache' });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const master = await res.json();
+          let master = window.__MASTER_TIMETABLE__ || null;
+          if (!master) {
+            const res = await fetch('./data/master_timetable.json', { cache: 'no-cache' });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            master = await res.json();
+          }
           state.master = master;
           state.stopMap.clear();
           state.routeMap.clear();
