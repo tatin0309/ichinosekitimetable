@@ -1,0 +1,60 @@
+{
+  "source_project": "DiaDesk",
+  "copied_from": "DiaDesk/時刻表",
+  "copied_at": "2026-12-26",
+  "description": "DiaDesk で使用している一関・千厩・大船渡管内の時刻表データソースPDF（全13件）",
+  "files": [
+    {
+      "file": "33030_ichinoseki-hiraizumi_20251001.pdf",
+      "label": "22 一関平泉線（2025/10/01改正）"
+    },
+    {
+      "file": "33050_hongou_w_20251001.pdf",
+      "label": "02/03 本郷線 平日（2025/10/01改正）"
+    },
+    {
+      "file": "33060_hongou_s_20251001.pdf",
+      "label": "03 本郷線 土日祝（2025/10/01改正）"
+    },
+    {
+      "file": "33100_genbikei-mizuyama_w_20260613.pdf",
+      "label": "10/11/12 厳美渓・瑞山・須川温泉線 平日（2026/06/13改正）"
+    },
+    {
+      "file": "33110_genbikei-mizuyama_s_20260613.pdf",
+      "label": "10/11/12 厳美渓・瑞山・須川温泉線 土日祝（2026/06/13改正）"
+    },
+    {
+      "file": "33120_nakatadanchi_20251001.pdf",
+      "label": "54 中田団地線 平日（2025/10/01改正）"
+    },
+    {
+      "file": "33150_iwai-nankou_20251001.pdf",
+      "label": "磐井・南光病院線 平日/土日祝（2025/10/01改正）"
+    },
+    {
+      "file": "33170_oki_20251001.pdf",
+      "label": "沖線 平日・休校日運休（2025/10/01改正）"
+    },
+    {
+      "file": "33200_sekigaoka_20251001.pdf",
+      "label": "55 関ヶ丘線 平日（2025/10/01改正）"
+    },
+    {
+      "file": "ichinoseki-jyunkan_20251001.pdf",
+      "label": "一関中心市街地循環線（2025/10/01改正）"
+    },
+    {
+      "file": "oofunato-ichinoseki_s_20251001.pdf",
+      "label": "大船渡一関線 土日祝（2025/10/01改正）"
+    },
+    {
+      "file": "oofunato-ichinoseki_w_20251001.pdf",
+      "label": "大船渡一関線・気仙沼一関線 平日（2025/10/01改正）"
+    },
+    {
+      "file": "w.pdf",
+      "label": "一関営業所・一関駅線（2025/10/01改正）"
+    }
+  ]
+}

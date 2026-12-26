@@ -1,4 +1,4 @@
-# 一関営業所管轄 時刻表 Excel ネイティブ解析スクリプト (parsers/parse_excel.ps1)
+﻿# 一関営業所管轄 時刻表 Excel ネイティブ解析スクリプト (parsers/parse_excel.ps1)
 # Python不要: Windows PowerShell 5.1 + .NET で .xlsx / .xlsm を高速解析 (.xls は Excel COM フォールバック)
 param(
     [Parameter(Mandatory = $true)]
@@ -125,10 +125,35 @@ function Analyze-TableGrid([object[]]$Rows) {
                 $hourColHits++
             }
         }
+        # 一関営業所バス停時刻表特有の3セル分割形式 ([時] [:] [分]) を検出
+        for ($cIdx = 0; $cIdx -lt ($row.Count - 2); $cIdx++) {
+            $cH = Normalize-Inline $row[$cIdx]
+            $cSep = Normalize-Inline $row[$cIdx + 1]
+            $cM = Normalize-Inline $row[$cIdx + 2]
+            if (($cSep -eq ':' -or $cSep -eq '：') -and $cH -match '^\d{1,2}$' -and $cM -match '^\d{1,2}$') {
+                $h = [int]$cH
+                $m = [int]$cM
+                if ($h -ge 0 -and $h -le 29 -and $m -ge 0 -and $m -le 59) {
+                    [void]$timeCells.Add([PSCustomObject]@{
+                        row     = $rIdx
+                        col     = $cIdx
+                        time    = ("{0:D2}:{1:D2}" -f $h, $m)
+                        minutes = ($h * 60 + $m)
+                        raw     = "$cH`:$cM"
+                        split   = $true
+                    })
+                    $rowTimeCounts[$rIdx]++
+                    $colTimeCounts[$cIdx]++
+                }
+            }
+        }
     }
 
+    $splitCount = @($timeCells | Where-Object { $_.PSObject.Properties['split'] -and $_.split }).Count
     $layoutGuess = "unknown"
-    if ($timeCells.Count -ge 3) {
+    if ($splitCount -ge 2) {
+        $layoutGuess = "bus_stop_split_colon"
+    } elseif ($timeCells.Count -ge 3) {
         $activeRows = @($rowTimeCounts | Where-Object { $_ -ge 2 }).Count
         $activeCols = @($colTimeCounts | Where-Object { $_ -ge 2 }).Count
         if ($activeRows -ge 2 -and $activeCols -ge 2) {
@@ -277,7 +302,7 @@ function Parse-XlsxNative([string]$FilePath) {
             $siNodes = $ssXml.SelectNodes("//x:si", $nsm)
             $ssList = New-Object System.Collections.ArrayList
             foreach ($si in $siNodes) {
-                $tNodes = $si.SelectNodes(".//x:t", $nsm)
+                $tNodes = $si.SelectNodes("x:t | x:r/x:t", $nsm)
                 $sb = New-Object System.Text.StringBuilder
                 foreach ($t in $tNodes) { [void]$sb.Append($t.InnerText) }
                 [void]$ssList.Add($sb.ToString())
@@ -622,26 +647,39 @@ if ($targets.Count -eq 0) {
     exit 0
 }
 
+$okCount = 0
+$errList = New-Object System.Collections.ArrayList
+
 foreach ($file in $targets) {
-    Write-Host "[PARSE] $($file.FullName) ..."
-    $ext = $file.Extension.ToLowerInvariant()
-    $res = if ($ext -in @(".xlsx", ".xlsm")) {
-        Parse-XlsxNative $file.FullName
-    } else {
-        Parse-XlsCom $file.FullName
-    }
+    Write-Host "[PARSE] $($file.Name) ..."
+    try {
+        $ext = $file.Extension.ToLowerInvariant()
+        $res = if ($ext -in @(".xlsx", ".xlsm")) {
+            Parse-XlsxNative $file.FullName
+        } else {
+            Parse-XlsCom $file.FullName
+        }
 
-    $jsonPath = Join-Path $OutDir "$($file.BaseName).parsed.json"
-    $jsonText = $res | ConvertTo-Json -Depth 12
-    [System.IO.File]::WriteAllText($jsonPath, $jsonText, (New-Object System.Text.UTF8Encoding($false)))
-    Write-Host "  -> JSON出力: $jsonPath"
+        $jsonPath = Join-Path $OutDir "$($file.BaseName).parsed.json"
+        $jsonText = $res | ConvertTo-Json -Depth 12
+        [System.IO.File]::WriteAllText($jsonPath, $jsonText, (New-Object System.Text.UTF8Encoding($false)))
 
-    if ($Inspect) {
-        $mdPath = Join-Path $OutDir "$($file.BaseName).inspect.md"
-        $mdText = Build-InspectionMarkdown $res
-        [System.IO.File]::WriteAllText($mdPath, $mdText, (New-Object System.Text.UTF8Encoding($false)))
-        Write-Host "  -> 診断レポート: $mdPath"
+        if ($Inspect) {
+            $mdPath = Join-Path $OutDir "$($file.BaseName).inspect.md"
+            $mdText = Build-InspectionMarkdown $res
+            [System.IO.File]::WriteAllText($mdPath, $mdText, (New-Object System.Text.UTF8Encoding($false)))
+        }
+        $okCount++
+    } catch {
+        $msg = $_.Exception.Message
+        Write-Warning "  [ERROR] $($file.Name): $msg"
+        [void]$errList.Add([PSCustomObject]@{ file = $file.Name; error = $msg })
     }
 }
 
-Write-Host "完了: $($targets.Count) 件の Excel ファイルを解析しました。"
+if ($errList.Count -gt 0) {
+    $errPath = Join-Path $OutDir "_parse_errors.json"
+    [System.IO.File]::WriteAllText($errPath, ($errList | ConvertTo-Json -Depth 5), (New-Object System.Text.UTF8Encoding($false)))
+}
+
+Write-Host "完了: 成功 $okCount 件 / エラー $($errList.Count) 件（全 $($targets.Count) 件）"

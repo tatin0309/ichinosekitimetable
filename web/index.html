@@ -3,576 +3,1500 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>一関営業所 時刻表フォーマット解析インスペクター</title>
+  <title>一関営業所 かんたん時刻表作成アプリ</title>
   <style>
     :root {
       --bg: #f1f5f9;
       --surface: #ffffff;
       --header: #0f172a;
       --text: #0f172a;
-      --sub: #475569;
+      --sub: #334155;
+      --muted: #64748b;
       --border: #cbd5e1;
       --accent: #0284c7;
+      --accent-dark: #0369a1;
       --accent-soft: #e0f2fe;
-      --pass-bg: #f8fafc;
-      --warn-bg: #fef3c7;
-      --warn-text: #92400e;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --base-font: 17px;
     }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      font-family: "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+      font-family: "Yu Gothic UI", "Meiryo", "Hiragino Kaku Gothic ProN", sans-serif;
+      font-size: var(--base-font);
+      line-height: 1.5;
       background: var(--bg);
       color: var(--text);
     }
-    header {
+
+    body.extra-large {
+      --base-font: 20px;
+    }
+
+    /* ===== 上部ヘッダー ===== */
+    header.app-header {
       background: var(--header);
-      color: #fff;
-      padding: 16px 24px;
+      color: #ffffff;
+      padding: 14px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.25);
     }
-    header h1 { margin: 0; font-size: 18px; }
-    header p { margin: 2px 0 0; font-size: 12px; color: #94a3b8; }
-    main { max-width: 1400px; margin: 20px auto; padding: 0 20px 40px; }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25em;
+      font-weight: 900;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.78em;
+      color: #cbd5e1;
+    }
+
+    .header-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .mode-tab {
+      border: 2px solid #475569;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-size: 0.9em;
+      font-weight: 800;
+      padding: 9px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .mode-tab.active {
+      background: #38bdf8;
+      border-color: #38bdf8;
+      color: #0f172a;
+    }
+
+    .font-btn {
+      border: 2px solid #fbbf24;
+      background: #1e293b;
+      color: #fef3c7;
+      font-size: 0.85em;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .font-btn.active {
+      background: #fbbf24;
+      color: #0f172a;
+    }
+
+    /* ===== メインレイアウト ===== */
+    main {
+      max-width: 1480px;
+      margin: 18px auto;
+      padding: 0 18px 60px;
+    }
+
+    .panel-section {
+      display: none;
+    }
+
+    .panel-section.active {
+      display: block;
+    }
+
+    .info-ribbon {
+      background: #eff6ff;
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 0.92em;
+      font-weight: 700;
+      color: #1e3a8a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .creator-grid {
+      display: grid;
+      grid-template-columns: 440px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 1080px) {
+      .creator-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    .step-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.08em;
+      font-weight: 900;
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.95em;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    label.field-lbl {
+      display: block;
+      font-size: 0.88em;
+      font-weight: 800;
+      color: var(--sub);
+      margin: 10px 0 4px;
+    }
+
+    input[type="text"],
+    input[type="time"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 1em;
+      font-weight: 700;
+      padding: 10px 12px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #ffffff;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 10px 0;
+      font-size: 0.9em;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      cursor: pointer;
+    }
+
+    .stop-list-box {
+      max-height: 250px;
+      overflow-y: auto;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      margin-top: 8px;
+    }
+
+    .stop-opt {
+      width: 100%;
+      text-align: left;
+      border: none;
+      border-bottom: 1px solid #e2e8f0;
+      background: #ffffff;
+      padding: 11px 12px;
+      font-size: 0.95em;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .stop-opt:hover {
+      background: var(--accent-soft);
+    }
+
+    .stop-opt.selected {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .tag-comp {
+      display: inline-block;
+      font-size: 0.72em;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--warn-soft);
+      color: var(--warn);
+      border: 1px solid #f59e0b;
+      white-space: nowrap;
+    }
+
+    .stop-opt.selected .tag-comp {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    /* 大きな操作ボタン */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 0.95em;
+      font-weight: 900;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.08s, filter 0.12s;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-success { background: var(--ok); color: #ffffff; }
+    .btn-warn { background: #d97706; color: #ffffff; }
+    .btn-danger { background: var(--danger); color: #ffffff; }
+    .btn-sub { background: #475569; color: #ffffff; }
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text);
+      border: 2px solid var(--border);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.82em;
+      border-radius: 8px;
+    }
+
+    .action-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .action-bar .btn {
+      flex: 1 1 180px;
+      padding: 14px 16px;
+      font-size: 1em;
+    }
+
+    /* 編集テーブル */
+    .cal-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .cal-tab {
+      border: 2px solid var(--border);
+      background: #f8fafc;
+      color: var(--sub);
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 0.95em;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .cal-tab.active.weekday {
+      background: #0284c7;
+      border-color: #0284c7;
+      color: #ffffff;
+    }
+
+    .cal-tab.active.holiday {
+      background: #e11d48;
+      border-color: #e11d48;
+      color: #ffffff;
+    }
+
+    .bulk-shift-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      font-size: 0.86em;
+      font-weight: 800;
+    }
+
+    .edit-list {
+      max-height: 420px;
+      overflow-y: auto;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+    }
+
+    .edit-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      flex-wrap: wrap;
+    }
+
+    .edit-row.is-estimated {
+      background: #fffbeb;
+    }
+
+    .edit-row input[type="time"] {
+      width: 126px;
+      padding: 6px 8px;
+      font-size: 0.98em;
+    }
+
+    .edit-row select.note-sel {
+      width: 118px;
+      padding: 6px 6px;
+      font-size: 0.84em;
+    }
+
+    .edit-route-lbl {
+      flex: 1 1 160px;
+      font-size: 0.85em;
+      font-weight: 800;
+      color: var(--sub);
+    }
+
+    /* ===== 一関営業所 標準様式プレビューシート ===== */
+    .sheet-preview {
+      background: #ffffff;
+      border: 2px solid #0f172a;
+      border-radius: 8px;
+      padding: 18px 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.1);
+    }
+
+    .sheet-head {
+      text-align: center;
+      border-bottom: 3px double #0f172a;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .sheet-stop-name {
+      font-size: 1.65em;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+
+    .sheet-company {
+      font-size: 0.95em;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .sheet-revision {
+      font-size: 0.82em;
+      color: #334155;
+      margin-top: 2px;
+    }
+
+    .sheet-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .sheet-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sheet-half {
+      border: 2px solid #0f172a;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .sheet-half-title {
+      text-align: center;
+      font-size: 1.08em;
+      font-weight: 900;
+      padding: 7px;
+      border-bottom: 2px solid #0f172a;
+    }
+
+    .sheet-half-title.weekday {
+      background: #e0f2fe;
+      color: #0c4a6e;
+    }
+
+    .sheet-half-title.holiday {
+      background: #ffe4e6;
+      color: #881337;
+    }
+
+    .sheet-route-group {
+      border-bottom: 1.5px solid #94a3b8;
+    }
+
+    .sheet-route-group:last-child {
+      border-bottom: none;
+    }
+
+    .sheet-route-head {
+      background: #f8fafc;
+      padding: 6px 10px;
+      font-size: 0.9em;
+      font-weight: 900;
+      border-bottom: 1px solid #cbd5e1;
+      text-align: center;
+    }
+
+    .sheet-time-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sheet-time-table td {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 5px 6px;
+      font-weight: 800;
+    }
+
+    .sheet-time-table td.col-mark {
+      width: 34px;
+      text-align: center;
+      color: #b91c1c;
+      font-size: 0.9em;
+    }
+
+    .sheet-time-table td.col-h {
+      width: 38px;
+      text-align: right;
+      font-size: 1.15em;
+    }
+
+    .sheet-time-table td.col-colon {
+      width: 14px;
+      text-align: center;
+      font-size: 1.1em;
+    }
+
+    .sheet-time-table td.col-m {
+      width: 38px;
+      text-align: left;
+      font-size: 1.15em;
+    }
+
+    .sheet-time-table td.col-dest {
+      font-size: 0.82em;
+      color: #334155;
+      font-weight: 700;
+    }
+
+    .sheet-foot {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1.5px solid #0f172a;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.85em;
+      font-weight: 700;
+    }
+
+    /* ===== 管理者用インスペクター（既存機能維持） ===== */
     .dropzone {
       border: 2px dashed var(--accent);
       background: var(--surface);
       border-radius: 12px;
-      padding: 32px;
+      padding: 28px;
       text-align: center;
       cursor: pointer;
-      transition: background 0.15s;
     }
+
     .dropzone.dragover { background: var(--accent-soft); }
-    .dropzone strong { font-size: 16px; display: block; margin-bottom: 6px; }
-    .dropzone span { font-size: 13px; color: var(--sub); }
-    .toolbar {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      flex-wrap: wrap;
-      margin: 16px 0;
-    }
-    button {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 6px;
-      padding: 8px 14px;
-      font-size: 13px;
-      cursor: pointer;
-      font-weight: 600;
-    }
-    button.secondary {
-      background: #475569;
-    }
-    button:disabled { opacity: 0.45; cursor: not-allowed; }
-    .status {
-      font-size: 13px;
-      color: var(--sub);
-      margin-left: auto;
-    }
-    .tabs {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-    .tab {
-      background: #e2e8f0;
-      color: var(--text);
-      padding: 7px 12px;
-      border-radius: 6px;
-      font-size: 13px;
-      cursor: pointer;
-      border: none;
-    }
-    .tab.active { background: var(--accent); color: #fff; }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-    .meta-grid {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      font-size: 13px;
-      margin-bottom: 12px;
-    }
-    .badge {
-      display: inline-block;
-      background: #e2e8f0;
-      border-radius: 999px;
-      padding: 2px 10px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-    .badge.matrix { background: #dcfce7; color: #166534; }
-    .badge.station_clock { background: #ede9fe; color: #5b21b6; }
-    .warn-box {
-      background: var(--warn-bg);
-      color: var(--warn-text);
-      padding: 10px 12px;
-      border-radius: 6px;
-      font-size: 12px;
-      margin-bottom: 12px;
-    }
-    .table-wrap {
+
+    .insp-table-wrap {
       overflow: auto;
-      max-height: 520px;
+      max-height: 480px;
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 8px;
+      margin-top: 10px;
     }
-    table {
+
+    .insp-table-wrap table {
       border-collapse: collapse;
-      font-size: 12px;
+      font-size: 13px;
       width: max-content;
       min-width: 100%;
     }
-    th, td {
+
+    .insp-table-wrap th, .insp-table-wrap td {
       border: 1px solid #e2e8f0;
       padding: 4px 8px;
       white-space: nowrap;
     }
-    th {
-      background: #f8fafc;
-      position: sticky;
-      top: 0;
-      z-index: 1;
-      color: var(--sub);
-    }
-    td.cell-time {
+
+    .insp-table-wrap td.cell-time {
       background: var(--accent-soft);
       color: #0369a1;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
+      font-weight: 700;
     }
-    td.cell-pass {
-      background: var(--pass-bg);
-      color: #94a3b8;
-      text-align: center;
-    }
-    pre.json-preview {
-      background: #0f172a;
-      color: #e2e8f0;
-      padding: 14px;
-      border-radius: 8px;
-      overflow: auto;
-      max-height: 360px;
-      font-size: 12px;
+
+    /* ===== 印刷専用レイアウト ===== */
+    @media print {
+      @page {
+        margin: 10mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        font-size: 12pt !important;
+      }
+
+      header.app-header,
+      .info-ribbon,
+      .left-controls,
+      .action-bar,
+      .no-print,
+      #sectionInspector {
+        display: none !important;
+      }
+
+      main {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .creator-grid {
+        display: block !important;
+      }
+
+      .sheet-preview {
+        border: 2px solid #000000 !important;
+        box-shadow: none !important;
+        padding: 12px !important;
+      }
+
+      .sheet-columns {
+        grid-template-columns: 1fr 1fr !important;
+      }
+
+      .tag-comp {
+        display: none !important;
+      }
     }
   </style>
-  <!-- ブラウザ完結解析用ライブラリ (SheetJS & PDF.js) -->
+  <!-- Excel (.xlsx) 出力・読み込み & PDF解析ライブラリ -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head>
 <body>
-  <header>
-    <div>
-      <h1>一関営業所管轄 時刻表フォーマット解析インスペクター</h1>
-      <p>PDF / Excel (.xlsx, .xlsm, .xls) の構造をブラウザ内で解析し、統一スキーマJSONを出力します</p>
+  <header class="app-header">
+    <div class="brand">
+      <h1>🚌 一関営業所 かんたん時刻表作成アプリ</h1>
+      <p>3ステップでバス停時刻表を作成・改定・印刷・Excel保存（料金表PDF抜け停補完対応）</p>
+    </div>
+    <div class="header-controls">
+      <button type="button" id="tabCreator" class="mode-tab active">① かんたん時刻表作成</button>
+      <button type="button" id="tabInspector" class="mode-tab">② PDF/Excel構造確認</button>
+      <button type="button" id="btnExtraLarge" class="font-btn" aria-pressed="false">🔍 文字を大きく</button>
     </div>
   </header>
 
   <main>
-    <div id="dropzone" class="dropzone">
-      <strong>ここに PDF または Excel ファイルをドラッグ＆ドロップ（またはクリックして選択）</strong>
-      <span>対応形式: .pdf / .xlsx / .xlsm / .xls（ファイルは外部送信されずPC内で完結して解析されます）</span>
-      <input id="fileInput" type="file" accept=".pdf,.xlsx,.xlsm,.xls" style="display:none">
-    </div>
+    <!-- ========================================================== -->
+    <!-- モード①：高齢操作者向け かんたん時刻表作成                 -->
+    <!-- ========================================================== -->
+    <section id="sectionCreator" class="panel-section active">
+      <div id="masterStatusRibbon" class="info-ribbon">
+        <span>⏳ 時刻表マスターデータ（料金表PDF補完済み）を読み込んでいます...</span>
+      </div>
 
-    <div class="toolbar">
-      <button id="btnDownloadJson" disabled>解析結果 JSON を保存</button>
-      <button id="btnCopyJson" class="secondary" disabled>JSON をコピー</button>
-      <button id="btnToggleJson" class="secondary" disabled>JSON プレビュー切替</button>
-      <span id="status" class="status">ファイル未選択</span>
-    </div>
+      <div class="creator-grid">
+        <!-- 左ペイン：ステップ1＆ステップ2 -->
+        <div class="left-controls">
+          <!-- ステップ1 -->
+          <div class="step-card">
+            <h2 class="step-title"><span class="step-num">1</span>バス停をえらぶ</h2>
 
-    <div id="tabs" class="tabs"></div>
-    <div id="resultArea"></div>
-    <pre id="jsonPreview" class="json-preview" style="display:none"></pre>
+            <label class="field-lbl" for="routeFilter">路線でしぼりこむ（任意）</label>
+            <select id="routeFilter">
+              <option value="ALL">すべての路線を表示</option>
+            </select>
+
+            <label class="field-lbl" for="stopSearch">バス停名でさがす（ひらがな・漢字）</label>
+            <input type="text" id="stopSearch" placeholder="例: 願成寺、いちのせき、げんび">
+
+            <label class="check-row">
+              <input type="checkbox" id="chkOnlyComplemented">
+              <span>料金表PDFで補完したバス停・途中停のみ表示</span>
+            </label>
+
+            <div id="stopListBox" class="stop-list-box" role="listbox" aria-label="バス停一覧"></div>
+          </div>
+
+          <!-- ステップ2 -->
+          <div class="step-card">
+            <h2 class="step-title"><span class="step-num">2</span>時刻をなおす・改定する</h2>
+
+            <label class="field-lbl" for="editStopTitle">掲示用の停留所名</label>
+            <input type="text" id="editStopTitle" placeholder="例: 「 願成寺前 」停留所">
+
+            <label class="field-lbl" for="editRevisionLabel">改正日・見出し（印刷に表示）</label>
+            <input type="text" id="editRevisionLabel" placeholder="例: 令和8年6月13日改正">
+
+            <label class="field-lbl" for="editFooterNote">下部の注意書き</label>
+            <input type="text" id="editFooterNote" value="多少の遅れはご了承下さい。お問い合わせ：岩手県交通 一関営業所">
+
+            <div style="margin-top:14px;">
+              <div class="cal-tabs">
+                <button type="button" id="btnEditWeekday" class="cal-tab active weekday">平日ダイヤ</button>
+                <button type="button" id="btnEditHoliday" class="cal-tab holiday">土日祝ダイヤ</button>
+              </div>
+
+              <div class="bulk-shift-bar">
+                <span>まとめてずらす:</span>
+                <button type="button" class="btn btn-outline btn-sm" data-shift="-5">-5分</button>
+                <button type="button" class="btn btn-outline btn-sm" data-shift="-1">-1分</button>
+                <button type="button" class="btn btn-outline btn-sm" data-shift="1">+1分</button>
+                <button type="button" class="btn btn-outline btn-sm" data-shift="5">+5分</button>
+                <button type="button" id="btnAddEntry" class="btn btn-primary btn-sm" style="margin-left:auto;">＋ 便を追加</button>
+              </div>
+
+              <div id="editList" class="edit-list">
+                <div style="padding:18px;text-align:center;color:var(--muted);">左のステップ1からバス停をえらんでください</div>
+              </div>
+
+              <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+                <button type="button" id="btnResetStop" class="btn btn-outline btn-sm">↺ このバス停を元のダイヤに戻す</button>
+                <button type="button" id="btnExportWork" class="btn btn-outline btn-sm">💾 作業データを保存</button>
+                <button type="button" id="btnImportWork" class="btn btn-outline btn-sm">📂 作業データを読込</button>
+                <input type="file" id="workFileInput" accept=".json" style="display:none;">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右ペイン：ステップ3（出力ボタン＆標準様式プレビュー） -->
+        <div class="right-preview">
+          <div class="step-card no-print" style="margin-bottom:14px;">
+            <h2 class="step-title"><span class="step-num">3</span>印刷する・Excelで保存する</h2>
+            <div class="action-bar" style="margin-bottom:0;">
+              <button type="button" id="btnPrintSheet" class="btn btn-primary" disabled>🖨️ このまま印刷する</button>
+              <button type="button" id="btnExportExcel" class="btn btn-success" disabled>📊 Excel (.xlsx) で保存</button>
+            </div>
+          </div>
+
+          <div id="sheetPreview" class="sheet-preview">
+            <div style="padding:48px 20px;text-align:center;color:var(--muted);font-weight:700;">
+              左の「1. バス停をえらぶ」から作成したいバス停をクリックすると、<br>
+              ここに一関営業所の標準様式で時刻表が表示されます。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- モード②：管理者用 PDF/Excel 構造解析インスペクター          -->
+    <!-- ========================================================== -->
+    <section id="sectionInspector" class="panel-section">
+      <div id="sourceBar" class="step-card" style="display:none;">
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <strong>📂 登録済みデータソース PDF（input/pdf/）:</strong>
+          <select id="pdfSourceSelect" style="flex:1;min-width:260px;"></select>
+          <button id="btnLoadSourcePdf" type="button" class="btn btn-primary">このPDFを読み込んで解析</button>
+        </div>
+      </div>
+
+      <div id="dropzone" class="dropzone">
+        <strong>ここに PDF または Excel ファイルをドラッグ＆ドロップ（またはクリックして選択）</strong>
+        <div>対応形式: .pdf / .xlsx / .xlsm / .xls（PC内で完結して解析されます）</div>
+        <input id="fileInput" type="file" accept=".pdf,.xlsx,.xlsm,.xls" style="display:none">
+      </div>
+
+      <div class="action-bar" style="margin-top:14px;">
+        <button id="btnDownloadJson" class="btn btn-primary btn-sm" disabled>解析結果 JSON を保存</button>
+        <button id="btnCopyJson" class="btn btn-sub btn-sm" disabled>JSON をコピー</button>
+        <span id="inspStatus" style="margin-left:auto;font-weight:700;color:var(--sub);">ファイル未選択</span>
+      </div>
+
+      <div id="inspTabs" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;"></div>
+      <div id="inspResultArea"></div>
+    </section>
   </main>
 
   <script>
-    if (window.pdfjsLib) {
-      pdfjsLib.GlobalWorkerOptions.workerSrc =
-        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-    }
+    (() => {
+      'use strict';
 
-    const TIME_COLON_RE = /(?<!\d)(\d{1,2})\s*[:：]\s*(\d{2})(?!\d)/;
-    const TIME_KANJI_RE = /(?<!\d)(\d{1,2})\s*時\s*(\d{1,2})\s*分?/;
-    const PASS_RE = /^[↓↑レﾚ―—－\-＝=｜|・…]+$/;
-
-    let currentResult = null;
-    let activeUnitIdx = 0;
-
-    function normalizeInline(v) {
-      if (v === null || v === undefined) return "";
-      return String(v).normalize("NFKC").replace(/[\r\n\t\u3000]+/g, " ").replace(/ {2,}/g, " ").trim();
-    }
-
-    function parseTimeCell(val) {
-      const raw = normalizeInline(val);
-      if (!raw) return { raw: "", is_time: false, time: null, minutes: null, is_pass: false };
-      if (PASS_RE.test(raw)) return { raw, is_time: false, time: null, minutes: null, is_pass: true };
-      const m = raw.match(TIME_COLON_RE) || raw.match(TIME_KANJI_RE);
-      if (m) {
-        const h = parseInt(m[1], 10);
-        const min = parseInt(m[2], 10);
-        if (h >= 0 && h <= 29 && min >= 0 && min <= 59) {
-          return {
-            raw,
-            is_time: true,
-            time: `${String(h).padStart(2, "0")}:${String(min).padStart(2, "0")}`,
-            minutes: h * 60 + min,
-            is_pass: false
-          };
-        }
-      }
-      return { raw, is_time: false, time: null, minutes: null, is_pass: false };
-    }
-
-    function analyzeTableGrid(rows) {
-      const rowCount = rows.length;
-      const colCount = rows.reduce((m, r) => Math.max(m, r.length), 0);
-      const timeCells = [];
-      let passCount = 0;
-      let nonEmpty = 0;
-      const rowTimeCounts = new Array(rowCount).fill(0);
-      const colTimeCounts = new Array(colCount).fill(0);
-      let hourColHits = 0;
-
-      for (let r = 0; r < rowCount; r++) {
-        for (let c = 0; c < rows[r].length; c++) {
-          const txt = normalizeInline(rows[r][c]);
-          if (!txt) continue;
-          nonEmpty++;
-          const p = parseTimeCell(txt);
-          if (p.is_time) {
-            timeCells.push({ row: r, col: c, time: p.time, minutes: p.minutes, raw: p.raw });
-            rowTimeCounts[r]++;
-            colTimeCounts[c]++;
-          } else if (p.is_pass) {
-            passCount++;
-          }
-          if (c === 0 && /^([5-9]|1[0-9]|2[0-4])時?$/.test(txt)) hourColHits++;
-        }
+      if (window.pdfjsLib) {
+        pdfjsLib.GlobalWorkerOptions.workerSrc =
+          'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
       }
 
-      let layoutGuess = "unknown";
-      if (timeCells.length >= 3) {
-        const activeRows = rowTimeCounts.filter(x => x >= 2).length;
-        const activeCols = colTimeCounts.filter(x => x >= 2).length;
-        if (activeRows >= 2 && activeCols >= 2) layoutGuess = "matrix";
-        else if (activeCols === 1 && activeRows >= 3) layoutGuess = "list";
-        else layoutGuess = "tabular_times";
-      } else if (hourColHits >= 4) {
-        layoutGuess = "station_clock";
-      }
+      const WORK_STORAGE_KEY = 'ichinoseki_timetable_edits_v1';
 
-      const warnings = [];
-      if (layoutGuess === "matrix") {
-        const byCol = new Map();
-        for (const tc of timeCells) {
-          if (!byCol.has(tc.col)) byCol.set(tc.col, []);
-          byCol.get(tc.col).push(tc);
-        }
-        for (const [c, items] of [...byCol.entries()].sort((a, b) => a[0] - b[0])) {
-          items.sort((a, b) => a.row - b.row);
-          for (let i = 1; i < items.length; i++) {
-            const prev = items[i - 1], cur = items[i];
-            if (cur.minutes < prev.minutes && (prev.minutes - cur.minutes) < 720) {
-              warnings.push(`列${c + 1}: 行${prev.row + 1}(${prev.time}) -> 行${cur.row + 1}(${cur.time}) で時刻逆転の可能性`);
-            }
-          }
-        }
-      }
-
-      return {
-        row_count: rowCount,
-        col_count: colCount,
-        non_empty_cells: nonEmpty,
-        time_cell_count: timeCells.length,
-        pass_cell_count: passCount,
-        layout_guess: layoutGuess,
-        warnings
+      const state = {
+        master: null,
+        stopMap: new Map(),
+        routeMap: new Map(),
+        stopRoutesMap: new Map(),
+        stopHasComplement: new Set(),
+        selectedStopId: '',
+        editCal: 'weekday', // 'weekday' | 'holiday'
+        edits: loadEdits(),  // { [stopId]: { title, revision, footer, weekday: [...], holiday: [...] } }
+        extraLarge: false
       };
-    }
 
-    function splitBlocks(grid) {
-      const blocks = [];
-      let cur = [], start = 0;
-      grid.forEach((row, rIdx) => {
-        if (row.some(cell => cell !== "")) {
-          if (cur.length === 0) start = rIdx;
-          cur.push(row);
-        } else if (cur.length > 0) {
-          blocks.push({ start, rows: cur });
-          cur = [];
+      function loadEdits() {
+        try {
+          const raw = localStorage.getItem(WORK_STORAGE_KEY);
+          const obj = raw ? JSON.parse(raw) : {};
+          return obj && typeof obj === 'object' ? obj : {};
+        } catch (_) {
+          return {};
         }
-      });
-      if (cur.length > 0) blocks.push({ start, rows: cur });
-      return blocks;
-    }
-
-    async function parseExcelFile(file) {
-      if (!window.XLSX) {
-        throw new Error("SheetJS の読み込みに失敗しました。オフライン環境の場合は parsers/parse_excel.ps1 を使用してください。");
       }
-      const buf = await file.arrayBuffer();
-      const wb = XLSX.read(buf, { type: "array", cellDates: false });
-      const units = wb.SheetNames.map((name, idx) => {
-        const ws = wb.Sheets[name];
-        const rawGrid = XLSX.utils.sheet_to_json(ws, { header: 1, raw: false, defval: "" });
-        const grid = rawGrid.map(row => row.map(c => normalizeInline(c)));
-        const merges = (ws["!merges"] || []).map(m => XLSX.utils.encode_range(m));
 
-        // 結合セル展開
-        for (const m of (ws["!merges"] || [])) {
-          const val = (grid[m.s.r] && grid[m.s.r][m.s.c]) ? grid[m.s.r][m.s.c] : "";
-          for (let r = m.s.r; r <= m.e.r; r++) {
-            if (!grid[r]) grid[r] = [];
-            for (let c = m.s.c; c <= m.e.c; c++) {
-              grid[r][c] = val;
-            }
+      function saveEdits() {
+        try {
+          localStorage.setItem(WORK_STORAGE_KEY, JSON.stringify(state.edits));
+        } catch (_) {}
+      }
+
+      function escapeHtml(s) {
+        return String(s ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function normKana(s) {
+        return String(s ?? '')
+          .normalize('NFKC')
+          .toLowerCase()
+          .replace(/[\u30a1-\u30f6]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60))
+          .replace(/\s+/g, '');
+      }
+
+      function toMin(hhmm) {
+        if (!hhmm || !hhmm.includes(':')) return 0;
+        const [h, m] = hhmm.split(':').map(Number);
+        return (h || 0) * 60 + (m || 0);
+      }
+
+      function fromMin(total) {
+        const clamped = ((total % 1440) + 1440) % 1440;
+        const h = Math.floor(clamped / 60);
+        const m = clamped % 60;
+        return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+      }
+
+      // ============================================================
+      // マスターデータ読み込み（料金表PDF補完済み）
+      // ============================================================
+      async function loadMasterData() {
+        const ribbon = document.getElementById('masterStatusRibbon');
+        try {
+          const res = await fetch('./data/master_timetable.json', { cache: 'no-cache' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const master = await res.json();
+          state.master = master;
+          state.stopMap.clear();
+          state.routeMap.clear();
+          state.stopRoutesMap.clear();
+          state.stopHasComplement.clear();
+
+          (master.stops || []).forEach((s) => {
+            state.stopMap.set(s.id, s);
+            if (s.complemented) state.stopHasComplement.add(s.id);
+          });
+          (master.routes || []).forEach((r) => state.routeMap.set(r.route_id, r));
+
+          (master.trips || []).forEach((t) => {
+            const r = state.routeMap.get(t.route_id);
+            const rName = r ? r.route_name : '';
+            (t.stop_times || []).forEach((st) => {
+              if (!state.stopRoutesMap.has(st.stop_id)) state.stopRoutesMap.set(st.stop_id, new Set());
+              if (rName) state.stopRoutesMap.get(st.stop_id).add(rName);
+              if (st.complemented || st.estimated) state.stopHasComplement.add(st.stop_id);
+            });
+          });
+
+          const m = master.meta || {};
+          ribbon.innerHTML = `
+            <span>✅ 読込完了：全 <strong>${m.total_stops || 0}</strong> 停留所（うち料金表PDF新規補完 <strong>${m.complemented_stop_count || 0}</strong> 停・途中停按分補完 <strong>${m.complemented_trip_count || 0}</strong> 便）</span>
+            <span style="font-size:0.85em;">現行基準ダイヤ: ${escapeHtml(m.revision_date || '-')}</span>
+          `;
+
+          populateRouteFilter();
+          renderStopList();
+        } catch (err) {
+          ribbon.style.background = '#fee2e2';
+          ribbon.style.borderColor = '#fca5a5';
+          ribbon.style.color = '#991b1b';
+          ribbon.innerHTML = `<span>⚠️ マスターデータを読み込めませんでした（${escapeHtml(err.message)}）。<code>ツール起動.bat</code> から起動してください。</span>`;
+        }
+      }
+
+      function populateRouteFilter() {
+        const sel = document.getElementById('routeFilter');
+        const names = Array.from(new Set((state.master.routes || []).map((r) => r.route_name).filter(Boolean)))
+          .sort((a, b) => a.localeCompare(b, 'ja'));
+        sel.innerHTML = '<option value="ALL">すべての路線を表示</option>' +
+          names.map((n) => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+      }
+
+      function renderStopList() {
+        const box = document.getElementById('stopListBox');
+        if (!state.master) return;
+        const q = normKana(document.getElementById('stopSearch').value);
+        const routeVal = document.getElementById('routeFilter').value;
+        const onlyComp = document.getElementById('chkOnlyComplemented').checked;
+
+        const filtered = (state.master.stops || []).filter((s) => {
+          if (onlyComp && !state.stopHasComplement.has(s.id)) return false;
+          if (routeVal !== 'ALL') {
+            const rs = state.stopRoutesMap.get(s.id);
+            if (!(rs && rs.has(routeVal)) && s.fare_route !== routeVal) return false;
           }
+          if (!q) return true;
+          return normKana(s.name).includes(q) || normKana(s.kana).includes(q);
+        });
+
+        if (filtered.length === 0) {
+          box.innerHTML = '<div style="padding:16px;text-align:center;color:var(--muted);">該当するバス停がありません</div>';
+          return;
         }
 
-        const blocks = splitBlocks(grid);
-        const tables = blocks.map((blk, tIdx) => ({
-          table_index: tIdx,
-          start_row_1based: blk.start + 1,
-          rows: blk.rows,
-          analysis: analyzeTableGrid(blk.rows)
-        }));
+        box.innerHTML = filtered.slice(0, 120).map((s) => {
+          const selCls = s.id === state.selectedStopId ? 'selected' : '';
+          const compTag = state.stopHasComplement.has(s.id)
+            ? `<span class="tag-comp">${s.complemented ? '料金表補完' : '途中停補完あり'}</span>`
+            : '';
+          return `
+            <button type="button" class="stop-opt ${selCls}" data-sid="${escapeHtml(s.id)}">
+              <span>${escapeHtml(s.name)}</span>
+              ${compTag}
+            </button>
+          `;
+        }).join('');
+
+        box.querySelectorAll('.stop-opt').forEach((btn) => {
+          btn.onclick = () => selectStopForEdit(btn.dataset.sid);
+        });
+      }
+
+      // ============================================================
+      // バス停選択 → デフォルト時刻表モデル生成
+      // ============================================================
+      function buildDefaultModelForStop(stopId) {
+        const stop = state.stopMap.get(stopId);
+        const weekday = [];
+        const holiday = [];
+
+        (state.master.trips || []).forEach((trip) => {
+          const stList = trip.stop_times || [];
+          const idx = stList.findIndex((x) => x.stop_id === stopId);
+          if (idx === -1 || idx === stList.length - 1) return; // 終着降車のみの便は発車時刻表から除外
+
+          const rec = stList[idx];
+          const time = rec.departure || rec.arrival;
+          if (!time) return;
+
+          const route = state.routeMap.get(trip.route_id) || {};
+          const lastStop = state.stopMap.get(stList[stList.length - 1].stop_id);
+          const destName = lastStop ? lastStop.name : '';
+          const flags = trip.exclude_flags || [];
+
+          let mark = '';
+          if (flags.includes('no_school_holiday')) mark = '休';
+          else if (flags.includes('sukawa_suspended')) mark = '▲';
+          else if (flags.includes('sukawa_alternative')) mark = '★';
+
+          const entry = {
+            time,
+            routeName: route.route_name || '路線未設定',
+            destName: destName ? `${destName} 行` : (route.direction || ''),
+            mark,
+            estimated: Boolean(rec.estimated || rec.complemented)
+          };
+
+          const cal = trip.calendar || 'all';
+          if (cal === 'weekday' || cal === 'all') {
+            weekday.push({ ...entry });
+          }
+          if ((cal === 'holiday' || cal === 'all') && !flags.includes('no_holiday')) {
+            holiday.push({ ...entry });
+          }
+        });
+
+        weekday.sort((a, b) => toMin(a.time) - toMin(b.time));
+        holiday.sort((a, b) => toMin(a.time) - toMin(b.time));
 
         return {
-          unit_type: "excel_sheet",
-          index: idx + 1,
-          name,
-          visible: true,
-          max_row: grid.length,
-          max_col: grid.reduce((m, r) => Math.max(m, r.length), 0),
-          merged_ranges: merges,
-          tables
+          title: `「 ${stop ? stop.name : stopId} 」停留所`,
+          revision: `${(state.master.meta && state.master.meta.revision_date) || ''} 現行ダイヤ基準`,
+          footer: '多少の遅れはご了承下さい。お問い合わせ：岩手県交通 一関営業所',
+          weekday,
+          holiday
+        };
+      }
+
+      function getActiveModel() {
+        if (!state.selectedStopId) return null;
+        if (!state.edits[state.selectedStopId]) {
+          state.edits[state.selectedStopId] = buildDefaultModelForStop(state.selectedStopId);
+        }
+        return state.edits[state.selectedStopId];
+      }
+
+      function selectStopForEdit(stopId) {
+        state.selectedStopId = stopId;
+        renderStopList();
+        const model = getActiveModel();
+        document.getElementById('editStopTitle').value = model.title;
+        document.getElementById('editRevisionLabel').value = model.revision;
+        document.getElementById('editFooterNote').value = model.footer;
+        document.getElementById('btnPrintSheet').disabled = false;
+        document.getElementById('btnExportExcel').disabled = false;
+        renderEditorRows();
+        renderSheetPreview();
+      }
+
+      function renderEditorRows() {
+        const listEl = document.getElementById('editList');
+        const model = getActiveModel();
+        if (!model) return;
+        const rows = model[state.editCal] || [];
+
+        if (rows.length === 0) {
+          listEl.innerHTML = '<div style="padding:18px;text-align:center;color:var(--muted);">この曜日の便はありません。「＋ 便を追加」で追加できます。</div>';
+          return;
+        }
+
+        listEl.innerHTML = rows.map((r, idx) => `
+          <div class="edit-row ${r.estimated ? 'is-estimated' : ''}" data-idx="${idx}">
+            <input type="time" class="in-time" value="${escapeHtml(r.time)}">
+            <button type="button" class="btn btn-outline btn-sm btn-m1" title="1分早める">-1</button>
+            <button type="button" class="btn btn-outline btn-sm btn-p1" title="1分遅らせる">+1</button>
+            <select class="note-sel">
+              <option value="" ${r.mark === '' ? 'selected' : ''}>記号なし</option>
+              <option value="休" ${r.mark === '休' ? 'selected' : ''}>休 (休校日運休)</option>
+              <option value="▲" ${r.mark === '▲' ? 'selected' : ''}>▲ (須川運休)</option>
+              <option value="★" ${r.mark === '★' ? 'selected' : ''}>★ (代替便)</option>
+              <option value="岩" ${r.mark === '岩' ? 'selected' : ''}>岩 (岩高経由)</option>
+            </select>
+            <span class="edit-route-lbl">
+              ${escapeHtml(r.routeName)} / ${escapeHtml(r.destName)}
+              ${r.estimated ? '<span class="tag-comp">補完(推定)</span>' : ''}
+            </span>
+            <button type="button" class="btn btn-danger btn-sm btn-del">削除</button>
+          </div>
+        `).join('');
+
+        listEl.querySelectorAll('.edit-row').forEach((rowEl) => {
+          const idx = Number(rowEl.dataset.idx);
+          const item = rows[idx];
+
+          rowEl.querySelector('.in-time').onchange = (e) => {
+            item.time = e.target.value || item.time;
+            item.estimated = false;
+            rows.sort((a, b) => toMin(a.time) - toMin(b.time));
+            saveEdits();
+            renderEditorRows();
+            renderSheetPreview();
+          };
+          rowEl.querySelector('.btn-m1').onclick = () => {
+            item.time = fromMin(toMin(item.time) - 1);
+            item.estimated = false;
+            rows.sort((a, b) => toMin(a.time) - toMin(b.time));
+            saveEdits();
+            renderEditorRows();
+            renderSheetPreview();
+          };
+          rowEl.querySelector('.btn-p1').onclick = () => {
+            item.time = fromMin(toMin(item.time) + 1);
+            item.estimated = false;
+            rows.sort((a, b) => toMin(a.time) - toMin(b.time));
+            saveEdits();
+            renderEditorRows();
+            renderSheetPreview();
+          };
+          rowEl.querySelector('.note-sel').onchange = (e) => {
+            item.mark = e.target.value;
+            saveEdits();
+            renderSheetPreview();
+          };
+          rowEl.querySelector('.btn-del').onclick = () => {
+            rows.splice(idx, 1);
+            saveEdits();
+            renderEditorRows();
+            renderSheetPreview();
+          };
+        });
+      }
+
+      // ============================================================
+      // 一関営業所 標準様式プレビュー描画
+      // ============================================================
+      function groupByRoute(entries) {
+        const map = new Map();
+        entries.forEach((e) => {
+          const key = `${e.routeName}｜${e.destName}`;
+          if (!map.has(key)) map.set(key, { routeName: e.routeName, destName: e.destName, list: [] });
+          map.get(key).list.push(e);
+        });
+        return Array.from(map.values());
+      }
+
+      function renderHalfColumn(title, cls, entries) {
+        const groups = groupByRoute(entries);
+        const bodyHtml = groups.length === 0
+          ? '<div style="padding:20px;text-align:center;color:var(--muted);font-weight:700;">運行便なし</div>'
+          : groups.map((g) => {
+              const trs = g.list.map((e) => {
+                const [hh, mm] = (e.time || '00:00').split(':');
+                const estBadge = e.estimated ? ' <span class="tag-comp">推定</span>' : '';
+                return `
+                  <tr>
+                    <td class="col-mark">${escapeHtml(e.mark || '')}</td>
+                    <td class="col-h">${Number(hh)}</td>
+                    <td class="col-colon">:</td>
+                    <td class="col-m">${escapeHtml(mm)}</td>
+                    <td class="col-dest">${escapeHtml(g.destName)}${estBadge}</td>
+                  </tr>
+                `;
+              }).join('');
+              return `
+                <div class="sheet-route-group">
+                  <div class="sheet-route-head">${escapeHtml(g.routeName)}（${escapeHtml(g.destName)}）</div>
+                  <table class="sheet-time-table"><tbody>${trs}</tbody></table>
+                </div>
+              `;
+            }).join('');
+
+        return `
+          <div class="sheet-half">
+            <div class="sheet-half-title ${cls}">${escapeHtml(title)}</div>
+            ${bodyHtml}
+          </div>
+        `;
+      }
+
+      function renderSheetPreview() {
+        const preview = document.getElementById('sheetPreview');
+        const model = getActiveModel();
+        if (!model) return;
+
+        const usedMarks = new Set([...model.weekday, ...model.holiday].map((x) => x.mark).filter(Boolean));
+        const legendMap = { '休': '休＝休校日運休', '▲': '▲＝須川温泉運休時運休', '★': '★＝須川温泉運休時代替便', '岩': '岩＝岩谷堂高校経由' };
+        const legendTxt = Array.from(usedMarks).map((m) => legendMap[m] || m).join(' ／ ');
+
+        preview.innerHTML = `
+          <div class="sheet-head">
+            <div class="sheet-stop-name">${escapeHtml(model.title)}</div>
+            <div class="sheet-company">岩手県交通株式会社</div>
+            ${model.revision ? `<div class="sheet-revision">${escapeHtml(model.revision)}</div>` : ''}
+          </div>
+          <div class="sheet-columns">
+            ${renderHalfColumn('平日通過時刻表', 'weekday', model.weekday)}
+            ${renderHalfColumn('土日祝日通過時刻表', 'holiday', model.holiday)}
+          </div>
+          <div class="sheet-foot">
+            <div>${legendTxt ? `【凡例】${escapeHtml(legendTxt)}` : ''}</div>
+            <div>${escapeHtml(model.footer)}</div>
+          </div>
+        `;
+      }
+
+      // ============================================================
+      // 一関営業所 標準様式 Excel (.xlsx) 書き出し（[記号][時][:][分]構造）
+      // ============================================================
+      function exportStandardExcel() {
+        const model = getActiveModel();
+        if (!model) return;
+        if (!window.XLSX) {
+          alert('Excel出力ライブラリの読み込みに失敗しました（オンライン環境で再読み込みしてください）。');
+          return;
+        }
+
+        // 左側(A〜D列:0..3)＝平日、空白E列(4)、右側(F〜I列:5..8)＝土日祝 の見やすい一関営業所標準3セル分割時刻様式
+        const maxRows = Math.max(model.weekday.length, model.holiday.length, 1);
+        const aoa = [
+          [model.title, '', '', '', '', '', '', '', ''],
+          ['岩手県交通株式会社', '', '', '', '', '', '', '', ''],
+          ['平日通過時刻表', '', '', '', '', '土日祝日通過時刻表', '', '', ''],
+          [model.revision || '', '', '', '', '', '', '', '', ''],
+          ['記号', '時', ':', '分 / 路線・行先', '', '記号', '時', ':', '分 / 路線・行先']
+        ];
+
+        for (let i = 0; i < maxRows; i++) {
+          const w = model.weekday[i];
+          const h = model.holiday[i];
+          const [wh, wm] = w ? w.time.split(':') : ['', ''];
+          const [hh, hm] = h ? h.time.split(':') : ['', ''];
+          aoa.push([
+            w ? (w.mark || '') : '',
+            w ? Number(wh) : '',
+            w ? ':' : '',
+            w ? `${wm}  (${w.routeName} ${w.destName})` : '',
+            '',
+            h ? (h.mark || '') : '',
+            h ? Number(hh) : '',
+            h ? ':' : '',
+            h ? `${hm}  (${h.routeName} ${h.destName})` : ''
+          ]);
+        }
+
+        aoa.push(['', '', '', '', '', '', '', '', '']);
+        aoa.push([model.footer || '', '', '', '', '', '', '', '', '']);
+
+        const ws = XLSX.utils.aoa_to_sheet(aoa);
+        ws['!merges'] = [
+          { s: { r: 0, c: 0 }, e: { r: 0, c: 8 } },
+          { s: { r: 1, c: 0 }, e: { r: 1, c: 8 } },
+          { s: { r: 2, c: 0 }, e: { r: 2, c: 3 } },
+          { s: { r: 2, c: 5 }, e: { r: 2, c: 8 } },
+          { s: { r: 3, c: 0 }, e: { r: 3, c: 8 } },
+          { s: { r: aoa.length - 1, c: 0 }, e: { r: aoa.length - 1, c: 8 } }
+        ];
+        ws['!cols'] = [
+          { wch: 5 }, { wch: 5 }, { wch: 3 }, { wch: 28 },
+          { wch: 3 },
+          { wch: 5 }, { wch: 5 }, { wch: 3 }, { wch: 28 }
+        ];
+
+        const wb = XLSX.utils.book_new();
+        const stopName = (state.stopMap.get(state.selectedStopId)?.name || '時刻表').replace(/[\\/?*[\]:]/g, '');
+        XLSX.utils.book_append_sheet(wb, ws, stopName.slice(0, 30));
+        XLSX.writeFile(wb, `${stopName}_通過時刻表.xlsx`);
+      }
+
+      // ============================================================
+      // イベント設定
+      // ============================================================
+      document.getElementById('tabCreator').onclick = () => {
+        document.getElementById('tabCreator').classList.add('active');
+        document.getElementById('tabInspector').classList.remove('active');
+        document.getElementById('sectionCreator').classList.add('active');
+        document.getElementById('sectionInspector').classList.remove('active');
+      };
+
+      document.getElementById('tabInspector').onclick = () => {
+        document.getElementById('tabInspector').classList.add('active');
+        document.getElementById('tabCreator').classList.remove('active');
+        document.getElementById('sectionInspector').classList.add('active');
+        document.getElementById('sectionCreator').classList.remove('active');
+      };
+
+      document.getElementById('btnExtraLarge').onclick = (e) => {
+        state.extraLarge = !state.extraLarge;
+        document.body.classList.toggle('extra-large', state.extraLarge);
+        e.currentTarget.classList.toggle('active', state.extraLarge);
+        e.currentTarget.setAttribute('aria-pressed', String(state.extraLarge));
+        e.currentTarget.textContent = state.extraLarge ? '🔍 文字: 特大中' : '🔍 文字を大きく';
+      };
+
+      document.getElementById('stopSearch').oninput = renderStopList;
+      document.getElementById('routeFilter').onchange = renderStopList;
+      document.getElementById('chkOnlyComplemented').onchange = renderStopList;
+
+      document.getElementById('editStopTitle').oninput = (e) => {
+        const m = getActiveModel();
+        if (!m) return;
+        m.title = e.target.value;
+        saveEdits();
+        renderSheetPreview();
+      };
+
+      document.getElementById('editRevisionLabel').oninput = (e) => {
+        const m = getActiveModel();
+        if (!m) return;
+        m.revision = e.target.value;
+        saveEdits();
+        renderSheetPreview();
+      };
+
+      document.getElementById('editFooterNote').oninput = (e) => {
+        const m = getActiveModel();
+        if (!m) return;
+        m.footer = e.target.value;
+        saveEdits();
+        renderSheetPreview();
+      };
+
+      document.getElementById('btnEditWeekday').onclick = () => {
+        state.editCal = 'weekday';
+        document.getElementById('btnEditWeekday').classList.add('active');
+        document.getElementById('btnEditHoliday').classList.remove('active');
+        renderEditorRows();
+      };
+
+      document.getElementById('btnEditHoliday').onclick = () => {
+        state.editCal = 'holiday';
+        document.getElementById('btnEditHoliday').classList.add('active');
+        document.getElementById('btnEditWeekday').classList.remove('active');
+        renderEditorRows();
+      };
+
+      document.querySelectorAll('[data-shift]').forEach((btn) => {
+        btn.onclick = () => {
+          const m = getActiveModel();
+          if (!m) return;
+          const delta = Number(btn.dataset.shift);
+          const rows = m[state.editCal];
+          rows.forEach((r) => {
+            r.time = fromMin(toMin(r.time) + delta);
+            r.estimated = false;
+          });
+          rows.sort((a, b) => toMin(a.time) - toMin(b.time));
+          saveEdits();
+          renderEditorRows();
+          renderSheetPreview();
         };
       });
 
-      return {
-        schema_version: "1.0",
-        meta: {
-          source_type: "excel",
-          file_name: file.name,
-          parsed_at: new Date().toISOString().slice(0, 19),
-          parser: "web/sheetjs",
-          sheet_count: units.length
-        },
-        units
-      };
-    }
-
-    async function parsePdfFile(file) {
-      if (!window.pdfjsLib) {
-        throw new Error("PDF.js の読み込みに失敗しました。オフライン環境の場合は Python版 parsers/parse_cli.py を使用してください。");
-      }
-      const buf = await file.arrayBuffer();
-      const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
-      const units = [];
-
-      for (let p = 1; p <= pdf.numPages; p++) {
-        const page = await pdf.getPage(p);
-        const vp = page.getViewport({ scale: 1.0 });
-        const tc = await page.getTextContent();
-
-        // Y座標でクラスタリングして行を構築し、X座標順にソート
-        const items = tc.items
-          .map(it => ({
-            str: normalizeInline(it.str),
-            x: it.transform[4],
-            y: Math.round(it.transform[5] / 3) * 3
-          }))
-          .filter(it => it.str.length > 0);
-
-        const rowMap = new Map();
-        for (const it of items) {
-          if (!rowMap.has(it.y)) rowMap.set(it.y, []);
-          rowMap.get(it.y).push(it);
-        }
-
-        const sortedYs = [...rowMap.keys()].sort((a, b) => b - a);
-        const rows = sortedYs.map(y =>
-          rowMap.get(y).sort((a, b) => a.x - b.x).map(it => it.str)
-        );
-
-        const rawTextPreview = rows.map(r => r.join(" ")).join("\n").slice(0, 2000);
-        units.push({
-          unit_type: "pdf_page",
-          index: p,
-          name: `Page ${p}`,
-          width: Math.round(vp.width * 100) / 100,
-          height: Math.round(vp.height * 100) / 100,
-          raw_text_preview: rawTextPreview,
-          tables: [
-            {
-              table_index: 0,
-              strategy: "pdfjs-coordinate-rows",
-              rows,
-              analysis: analyzeTableGrid(rows)
-            }
-          ]
+      document.getElementById('btnAddEntry').onclick = () => {
+        const m = getActiveModel();
+        if (!m) return;
+        const rows = m[state.editCal];
+        const sample = rows[rows.length - 1] || { routeName: '新規路線', destName: '一関駅前 行' };
+        rows.push({
+          time: '09:00',
+          routeName: sample.routeName,
+          destName: sample.destName,
+          mark: '',
+          estimated: false
         });
-      }
-
-      return {
-        schema_version: "1.0",
-        meta: {
-          source_type: "pdf",
-          file_name: file.name,
-          parsed_at: new Date().toISOString().slice(0, 19),
-          parser: "web/pdfjs",
-          page_count: units.length
-        },
-        units
+        rows.sort((a, b) => toMin(a.time) - toMin(b.time));
+        saveEdits();
+        renderEditorRows();
+        renderSheetPreview();
       };
-    }
 
-    function renderResult() {
-      const tabsEl = document.getElementById("tabs");
-      const areaEl = document.getElementById("resultArea");
-      const jsonEl = document.getElementById("jsonPreview");
-      tabsEl.innerHTML = "";
-      areaEl.innerHTML = "";
+      document.getElementById('btnResetStop').onclick = () => {
+        if (!state.selectedStopId) return;
+        if (!confirm('このバス停の編集を消して、元のダイヤに戻しますか？')) return;
+        delete state.edits[state.selectedStopId];
+        saveEdits();
+        selectStopForEdit(state.selectedStopId);
+      };
 
-      if (!currentResult) return;
-      jsonEl.textContent = JSON.stringify(currentResult, null, 2);
+      document.getElementById('btnExportWork').onclick = () => {
+        const blob = new Blob([JSON.stringify(state.edits, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `ichinoseki_timetable_work_${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+      };
 
-      currentResult.units.forEach((u, idx) => {
-        const btn = document.createElement("button");
-        btn.className = "tab" + (idx === activeUnitIdx ? " active" : "");
-        btn.textContent = `${u.name} (${u.tables.length}表)`;
-        btn.onclick = () => { activeUnitIdx = idx; renderResult(); };
-        tabsEl.appendChild(btn);
-      });
+      document.getElementById('btnImportWork').onclick = () => {
+        document.getElementById('workFileInput').click();
+      };
 
-      const unit = currentResult.units[activeUnitIdx];
-      if (!unit) return;
-
-      const headerCard = document.createElement("div");
-      headerCard.className = "card";
-      headerCard.innerHTML = `
-        <div class="meta-grid">
-          <div><strong>セクション:</strong> ${unit.name}</div>
-          <div><strong>種別:</strong> ${unit.unit_type}</div>
-          ${unit.max_row ? `<div><strong>サイズ:</strong> ${unit.max_row}行 × ${unit.max_col}列</div>` : ""}
-          ${unit.width ? `<div><strong>ページサイズ:</strong> ${unit.width} × ${unit.height} pt</div>` : ""}
-          ${unit.merged_ranges && unit.merged_ranges.length ? `<div><strong>結合セル:</strong> ${unit.merged_ranges.length} 件</div>` : ""}
-        </div>
-      `;
-      areaEl.appendChild(headerCard);
-
-      unit.tables.forEach((tbl, tIdx) => {
-        const st = tbl.analysis;
-        const card = document.createElement("div");
-        card.className = "card";
-
-        let warnHtml = "";
-        if (st.warnings && st.warnings.length > 0) {
-          warnHtml = `<div class="warn-box"><strong>⚠ 検算アラート:</strong><br>${st.warnings.map(w => `• ${w}`).join("<br>")}</div>`;
-        }
-
-        const maxCols = st.col_count;
-        let tableHtml = "<div class='table-wrap'><table><thead><tr><th>#</th>";
-        for (let c = 0; c < maxCols; c++) tableHtml += `<th>C${c + 1}</th>`;
-        tableHtml += "</tr></thead><tbody>";
-
-        tbl.rows.slice(0, 200).forEach((row, rIdx) => {
-          tableHtml += `<tr><th>${rIdx + 1}</th>`;
-          for (let c = 0; c < maxCols; c++) {
-            const val = row[c] || "";
-            const p = parseTimeCell(val);
-            const cls = p.is_time ? "cell-time" : (p.is_pass ? "cell-pass" : "");
-            const escaped = val.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-            tableHtml += `<td class="${cls}">${escaped}</td>`;
+      document.getElementById('workFileInput').onchange = async (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        try {
+          const parsed = JSON.parse(await f.text());
+          if (parsed && typeof parsed === 'object') {
+            state.edits = { ...state.edits, ...parsed };
+            saveEdits();
+            if (state.selectedStopId) selectStopForEdit(state.selectedStopId);
+            alert('作業データを読み込みました。');
           }
-          tableHtml += "</tr>";
-        });
-        tableHtml += "</tbody></table></div>";
-
-        card.innerHTML = `
-          <div class="meta-grid">
-            <div><strong>Table ${tIdx + 1}</strong></div>
-            <div><span class="badge ${st.layout_guess}">${st.layout_guess}</span></div>
-            <div>${st.row_count}行 × ${st.col_count}列</div>
-            <div>時刻セル: <strong>${st.time_cell_count}</strong></div>
-            <div>通過記号: ${st.pass_cell_count}</div>
-          </div>
-          ${warnHtml}
-          ${tableHtml}
-        `;
-        areaEl.appendChild(card);
-      });
-    }
-
-    async function handleFile(file) {
-      const status = document.getElementById("status");
-      status.textContent = `解析中: ${file.name} ...`;
-      try {
-        const ext = file.name.split(".").pop().toLowerCase();
-        if (ext === "pdf") {
-          currentResult = await parsePdfFile(file);
-        } else if (["xlsx", "xlsm", "xls"].includes(ext)) {
-          currentResult = await parseExcelFile(file);
-        } else {
-          throw new Error("未対応のファイル形式です (.pdf / .xlsx / .xlsm / .xls のみ対応)");
+        } catch (_) {
+          alert('作業データファイルの形式が正しくありません。');
         }
-        activeUnitIdx = 0;
-        renderResult();
-        status.textContent = `解析完了: ${file.name} (${currentResult.units.length} セクション)`;
-        document.getElementById("btnDownloadJson").disabled = false;
-        document.getElementById("btnCopyJson").disabled = false;
-        document.getElementById("btnToggleJson").disabled = false;
-      } catch (err) {
-        status.textContent = `エラー: ${err.message}`;
-        alert(err.message);
+      };
+
+      document.getElementById('btnPrintSheet').onclick = () => window.print();
+      document.getElementById('btnExportExcel').onclick = exportStandardExcel;
+
+      // ============================================================
+      // モード②：PDF / Excel インスペクター（既存機能）
+      // ============================================================
+      let inspResult = null;
+      let inspUnitIdx = 0;
+
+      async function parsePdfFile(file) {
+        const buf = await file.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+        const units = [];
+        for (let p = 1; p <= pdf.numPages; p++) {
+          const page = await pdf.getPage(p);
+          const tc = await page.getTextContent();
+          const lineMap = new Map();
+          for (const item of tc.items) {
+            const y = Math.round(item.transform[5] / 3) * 3;
+            if (!lineMap.has(y)) lineMap.set(y, []);
+            lineMap.get(y).push({ x: item.transform[4], str: item.str });
+          }
+          const rows = [...lineMap.entries()]
+            .sort((a, b) => b[0] - a[0])
+            .map(([, items]) => items.sort((a, b) => a.x - b.x).map((i) => i.str.trim()).filter(Boolean));
+          units.push({ name: `Page ${p}`, rows });
+        }
+        return { meta: { file_name: file.name, source_type: 'pdf' }, units };
       }
-    }
 
-    const dropzone = document.getElementById("dropzone");
-    const fileInput = document.getElementById("fileInput");
-    dropzone.onclick = () => fileInput.click();
-    fileInput.onchange = e => { if (e.target.files[0]) handleFile(e.target.files[0]); };
-    dropzone.ondragover = e => { e.preventDefault(); dropzone.classList.add("dragover"); };
-    dropzone.ondragleave = () => dropzone.classList.remove("dragover");
-    dropzone.ondrop = e => {
-      e.preventDefault();
-      dropzone.classList.remove("dragover");
-      if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
-    };
+      async function parseExcelFile(file) {
+        const buf = await file.arrayBuffer();
+        const wb = XLSX.read(buf, { type: 'array' });
+        const units = wb.SheetNames.map((name) => {
+          const rows = XLSX.utils.sheet_to_json(wb.Sheets[name], { header: 1, defval: '' })
+            .map((r) => r.map((v) => String(v ?? '').trim()))
+            .filter((r) => r.some(Boolean));
+          return { name, rows };
+        });
+        return { meta: { file_name: file.name, source_type: 'excel' }, units };
+      }
 
-    document.getElementById("btnDownloadJson").onclick = () => {
-      if (!currentResult) return;
-      const blob = new Blob([JSON.stringify(currentResult, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = currentResult.meta.file_name.replace(/\.[^.]+$/, "") + ".parsed.json";
-      a.click();
-    };
-    document.getElementById("btnCopyJson").onclick = async () => {
-      if (!currentResult) return;
-      await navigator.clipboard.writeText(JSON.stringify(currentResult, null, 2));
-      document.getElementById("status").textContent = "JSON をクリップボードにコピーしました";
-    };
-    document.getElementById("btnToggleJson").onclick = () => {
-      const el = document.getElementById("jsonPreview");
-      el.style.display = el.style.display === "none" ? "block" : "none";
-    };
+      function renderInspResult() {
+        const tabs = document.getElementById('inspTabs');
+        const area = document.getElementById('inspResultArea');
+        if (!inspResult) return;
+        tabs.innerHTML = inspResult.units.map((u, i) =>
+          `<button type="button" class="btn btn-sm ${i === inspUnitIdx ? 'btn-primary' : 'btn-outline'}" data-u="${i}">${escapeHtml(u.name)}</button>`
+        ).join('');
+        tabs.querySelectorAll('button').forEach((b) => {
+          b.onclick = () => { inspUnitIdx = Number(b.dataset.u); renderInspResult(); };
+        });
+        const unit = inspResult.units[inspUnitIdx];
+        if (!unit) return;
+        const maxC = unit.rows.reduce((m, r) => Math.max(m, r.length), 0);
+        const body = unit.rows.slice(0, 150).map((r, ri) =>
+          `<tr><th>${ri + 1}</th>` + Array.from({ length: maxC }, (_, ci) => {
+            const v = r[ci] || '';
+            const isT = /^\d{1,2}:\d{2}$/.test(v);
+            return `<td class="${isT ? 'cell-time' : ''}">${escapeHtml(v)}</td>`;
+          }).join('') + '</tr>'
+        ).join('');
+        area.innerHTML = `<div class="insp-table-wrap"><table><tbody>${body}</tbody></table></div>`;
+      }
+
+      async function handleInspFile(file) {
+        const st = document.getElementById('inspStatus');
+        st.textContent = `解析中: ${file.name} ...`;
+        try {
+          const ext = file.name.split('.').pop().toLowerCase();
+          inspResult = ext === 'pdf' ? await parsePdfFile(file) : await parseExcelFile(file);
+          inspUnitIdx = 0;
+          renderInspResult();
+          st.textContent = `解析完了: ${file.name} (${inspResult.units.length} セクション)`;
+          document.getElementById('btnDownloadJson').disabled = false;
+          document.getElementById('btnCopyJson').disabled = false;
+        } catch (err) {
+          st.textContent = `エラー: ${err.message}`;
+        }
+      }
+
+      const dz = document.getElementById('dropzone');
+      const fi = document.getElementById('fileInput');
+      dz.onclick = () => fi.click();
+      fi.onchange = (e) => { if (e.target.files[0]) handleInspFile(e.target.files[0]); };
+      dz.ondragover = (e) => { e.preventDefault(); dz.classList.add('dragover'); };
+      dz.ondragleave = () => dz.classList.remove('dragover');
+      dz.ondrop = (e) => { e.preventDefault(); dz.classList.remove('dragover'); if (e.dataTransfer.files[0]) handleInspFile(e.dataTransfer.files[0]); };
+
+      document.getElementById('btnDownloadJson').onclick = () => {
+        if (!inspResult) return;
+        const blob = new Blob([JSON.stringify(inspResult, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = inspResult.meta.file_name.replace(/\.[^.]+$/, '') + '.parsed.json';
+        a.click();
+      };
+      document.getElementById('btnCopyJson').onclick = async () => {
+        if (!inspResult) return;
+        await navigator.clipboard.writeText(JSON.stringify(inspResult, null, 2));
+        document.getElementById('inspStatus').textContent = 'JSON をコピーしました';
+      };
+
+      async function initSourcePdfSelector() {
+        try {
+          const res = await fetch('./input/pdf/manifest.json', { cache: 'no-cache' });
+          if (!res.ok) return;
+          const manifest = await res.json();
+          const files = manifest.files || [];
+          if (!files.length) return;
+          const sel = document.getElementById('pdfSourceSelect');
+          sel.innerHTML = files.map((f) =>
+            `<option value="${escapeHtml(f.file)}">${escapeHtml(f.label)} [${escapeHtml(f.file)}]</option>`
+          ).join('');
+          document.getElementById('sourceBar').style.display = 'block';
+          document.getElementById('btnLoadSourcePdf').onclick = async () => {
+            const fname = sel.value;
+            const pdfRes = await fetch(`./input/pdf/${encodeURIComponent(fname)}`, { cache: 'no-cache' });
+            if (!pdfRes.ok) return;
+            await handleInspFile(new File([await pdfRes.blob()], fname, { type: 'application/pdf' }));
+          };
+        } catch (_) {}
+      }
+
+      loadMasterData();
+      initSourcePdfSelector();
+    })();
   </script>
 </body>
 </html>

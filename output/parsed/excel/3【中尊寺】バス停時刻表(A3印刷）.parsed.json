@@ -1,0 +1,1632 @@
+{
+    "schema_version":  "1.0",
+    "meta":  {
+                 "source_type":  "excel",
+                 "source_path":  "S:\\src\\projects\\IchinosekiTimetable\\input\\excel\\3【中尊寺】バス停時刻表(A3印刷）.xlsx",
+                 "file_name":  "3【中尊寺】バス停時刻表(A3印刷）.xlsx",
+                 "parsed_at":  "2026-12-26T15:15:09",
+                 "parser":  "powershell/openxml-native",
+                 "sheet_count":  3
+             },
+    "units":  [
+                  {
+                      "unit_type":  "excel_sheet",
+                      "index":  1,
+                      "name":  "中尊寺（時刻表　一関行き）",
+                      "visible":  true,
+                      "max_row":  71,
+                      "max_col":  39,
+                      "merged_ranges":  [
+                                            "A11:A13",
+                                            "K13:R13",
+                                            "K12:R12",
+                                            "J11:J13",
+                                            "A69:R71",
+                                            "B4:R4",
+                                            "B5:R5",
+                                            "B6:R6",
+                                            "B7:R7",
+                                            "B8:R8",
+                                            "B9:R9",
+                                            "B10:R10",
+                                            "B11:I11",
+                                            "K11:R11",
+                                            "B28:I28",
+                                            "K28:R28",
+                                            "B13:I13",
+                                            "B12:I12"
+                                        ],
+                      "tables":  [
+                                     {
+                                         "table_index":  0,
+                                         "start_row_1based":  2,
+                                         "rows":  [
+                                                      [
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "令和7年 4月 1日 改正",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "2023年10月1日 改正"
+                                                      ]
+                                                  ],
+                                         "analysis":  {
+                                                          "row_count":  1,
+                                                          "col_count":  36,
+                                                          "non_empty_cells":  2,
+                                                          "time_cell_count":  0,
+                                                          "pass_cell_count":  0,
+                                                          "layout_guess":  "unknown",
+                                                          "stop_col_candidates":  [
+
+                                                                                  ],
+                                                          "time_rows":  [
+
+                                                                        ],
+                                                          "time_cols":  [
+
+                                                                        ],
+                                                          "warnings":  [
+
+                                                                       ]
+                                                      }
+                                     },
+                                     {
+                                         "table_index":  1,
+                                         "start_row_1based":  4,
+                                         "rows":  [
+                                                      [
+                                                          "路線",
+                                                          "一関平泉線",
+                                                          "一関平泉線",
+                                                          "一関平泉線",
+                                                          "一関平泉線",
+                                                          "一関平泉線",
+                                                          "一関平泉線",
+                                                          "一関平泉線",
+                                                          "一関平泉線",
+                                                          "一関平泉線",
+                                                          "一関平泉線",
+                                                          "一関平泉線",
+                                                          "一関平泉線",
+                                                          "一関平泉線",
+                                                          "一関平泉線",
+                                                          "一関平泉線",
+                                                          "一関平泉線",
+                                                          "一関平泉線"
+                                                      ],
+                                                      [
+                                                          "経由",
+                                                          "平泉駅前・毛越寺",
+                                                          "平泉駅前・毛越寺",
+                                                          "平泉駅前・毛越寺",
+                                                          "平泉駅前・毛越寺",
+                                                          "平泉駅前・毛越寺",
+                                                          "平泉駅前・毛越寺",
+                                                          "平泉駅前・毛越寺",
+                                                          "平泉駅前・毛越寺",
+                                                          "平泉駅前・毛越寺",
+                                                          "平泉駅前・毛越寺",
+                                                          "平泉駅前・毛越寺",
+                                                          "平泉駅前・毛越寺",
+                                                          "平泉駅前・毛越寺",
+                                                          "平泉駅前・毛越寺",
+                                                          "平泉駅前・毛越寺",
+                                                          "平泉駅前・毛越寺",
+                                                          "平泉駅前・毛越寺"
+                                                      ],
+                                                      [
+                                                          "Via",
+                                                          "Hiraizumi Station,Motsuji Temple,",
+                                                          "Hiraizumi Station,Motsuji Temple,",
+                                                          "Hiraizumi Station,Motsuji Temple,",
+                                                          "Hiraizumi Station,Motsuji Temple,",
+                                                          "Hiraizumi Station,Motsuji Temple,",
+                                                          "Hiraizumi Station,Motsuji Temple,",
+                                                          "Hiraizumi Station,Motsuji Temple,",
+                                                          "Hiraizumi Station,Motsuji Temple,",
+                                                          "Hiraizumi Station,Motsuji Temple,",
+                                                          "Hiraizumi Station,Motsuji Temple,",
+                                                          "Hiraizumi Station,Motsuji Temple,",
+                                                          "Hiraizumi Station,Motsuji Temple,",
+                                                          "Hiraizumi Station,Motsuji Temple,",
+                                                          "Hiraizumi Station,Motsuji Temple,",
+                                                          "Hiraizumi Station,Motsuji Temple,",
+                                                          "Hiraizumi Station,Motsuji Temple,",
+                                                          "Hiraizumi Station,Motsuji Temple,"
+                                                      ],
+                                                      [
+                                                          "經由",
+                                                          "平泉站前・毛越寺",
+                                                          "平泉站前・毛越寺",
+                                                          "平泉站前・毛越寺",
+                                                          "平泉站前・毛越寺",
+                                                          "平泉站前・毛越寺",
+                                                          "平泉站前・毛越寺",
+                                                          "平泉站前・毛越寺",
+                                                          "平泉站前・毛越寺",
+                                                          "平泉站前・毛越寺",
+                                                          "平泉站前・毛越寺",
+                                                          "平泉站前・毛越寺",
+                                                          "平泉站前・毛越寺",
+                                                          "平泉站前・毛越寺",
+                                                          "平泉站前・毛越寺",
+                                                          "平泉站前・毛越寺",
+                                                          "平泉站前・毛越寺",
+                                                          "平泉站前・毛越寺"
+                                                      ],
+                                                      [
+                                                          "行先",
+                                                          "一関駅前",
+                                                          "一関駅前",
+                                                          "一関駅前",
+                                                          "一関駅前",
+                                                          "一関駅前",
+                                                          "一関駅前",
+                                                          "一関駅前",
+                                                          "一関駅前",
+                                                          "一関駅前",
+                                                          "一関駅前",
+                                                          "一関駅前",
+                                                          "一関駅前",
+                                                          "一関駅前",
+                                                          "一関駅前",
+                                                          "一関駅前",
+                                                          "一関駅前",
+                                                          "一関駅前"
+                                                      ],
+                                                      [
+                                                          "For",
+                                                          "Ichinoseki station",
+                                                          "Ichinoseki station",
+                                                          "Ichinoseki station",
+                                                          "Ichinoseki station",
+                                                          "Ichinoseki station",
+                                                          "Ichinoseki station",
+                                                          "Ichinoseki station",
+                                                          "Ichinoseki station",
+                                                          "Ichinoseki station",
+                                                          "Ichinoseki station",
+                                                          "Ichinoseki station",
+                                                          "Ichinoseki station",
+                                                          "Ichinoseki station",
+                                                          "Ichinoseki station",
+                                                          "Ichinoseki station",
+                                                          "Ichinoseki station",
+                                                          "Ichinoseki station"
+                                                      ],
+                                                      [
+                                                          "目的地",
+                                                          "一關站前",
+                                                          "一關站前",
+                                                          "一關站前",
+                                                          "一關站前",
+                                                          "一關站前",
+                                                          "一關站前",
+                                                          "一關站前",
+                                                          "一關站前",
+                                                          "一關站前",
+                                                          "一關站前",
+                                                          "一關站前",
+                                                          "一關站前",
+                                                          "一關站前",
+                                                          "一關站前",
+                                                          "一關站前",
+                                                          "一關站前",
+                                                          "一關站前"
+                                                      ],
+                                                      [
+                                                          "運行日",
+                                                          "平日",
+                                                          "平日",
+                                                          "平日",
+                                                          "平日",
+                                                          "平日",
+                                                          "平日",
+                                                          "平日",
+                                                          "平日",
+                                                          "運行日",
+                                                          "土日祝日",
+                                                          "土日祝日",
+                                                          "土日祝日",
+                                                          "土日祝日",
+                                                          "土日祝日",
+                                                          "土日祝日",
+                                                          "土日祝日",
+                                                          "土日祝日"
+                                                      ],
+                                                      [
+                                                          "運行日",
+                                                          "Weekdays",
+                                                          "Weekdays",
+                                                          "Weekdays",
+                                                          "Weekdays",
+                                                          "Weekdays",
+                                                          "Weekdays",
+                                                          "Weekdays",
+                                                          "Weekdays",
+                                                          "運行日",
+                                                          "Saturdays,Sundays\u0026Holidays",
+                                                          "Saturdays,Sundays\u0026Holidays",
+                                                          "Saturdays,Sundays\u0026Holidays",
+                                                          "Saturdays,Sundays\u0026Holidays",
+                                                          "Saturdays,Sundays\u0026Holidays",
+                                                          "Saturdays,Sundays\u0026Holidays",
+                                                          "Saturdays,Sundays\u0026Holidays",
+                                                          "Saturdays,Sundays\u0026Holidays"
+                                                      ],
+                                                      [
+                                                          "運行日",
+                                                          "平日",
+                                                          "平日",
+                                                          "平日",
+                                                          "平日",
+                                                          "平日",
+                                                          "平日",
+                                                          "平日",
+                                                          "平日",
+                                                          "運行日",
+                                                          "週六、週日、假日",
+                                                          "週六、週日、假日",
+                                                          "週六、週日、假日",
+                                                          "週六、週日、假日",
+                                                          "週六、週日、假日",
+                                                          "週六、週日、假日",
+                                                          "週六、週日、假日",
+                                                          "週六、週日、假日"
+                                                      ],
+                                                      [
+                                                          "6時",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "6時",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          ""
+                                                      ],
+                                                      [
+                                                          "7時",
+                                                          "24",
+                                                          "59",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "7時",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          ""
+                                                      ],
+                                                      [
+                                                          "8時",
+                                                          "34",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "8時",
+                                                          "34",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          ""
+                                                      ],
+                                                      [
+                                                          "9時",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "9時",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          ""
+                                                      ],
+                                                      [
+                                                          "10時",
+                                                          "14",
+                                                          "59",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "10時",
+                                                          "14",
+                                                          "59",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          ""
+                                                      ],
+                                                      [
+                                                          "11時",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "11時",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          ""
+                                                      ],
+                                                      [
+                                                          "12時",
+                                                          "14",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "12時",
+                                                          "14",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          ""
+                                                      ],
+                                                      [
+                                                          "13時",
+                                                          "14",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "13時",
+                                                          "14",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          ""
+                                                      ],
+                                                      [
+                                                          "14時",
+                                                          "14",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "14時",
+                                                          "14",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          ""
+                                                      ],
+                                                      [
+                                                          "15時",
+                                                          "14",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "15時",
+                                                          "14",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          ""
+                                                      ],
+                                                      [
+                                                          "16時",
+                                                          "14",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "16時",
+                                                          "14",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          ""
+                                                      ],
+                                                      [
+                                                          "17時",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "17時",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          ""
+                                                      ],
+                                                      [
+                                                          "18時",
+                                                          "04",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "18時",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          ""
+                                                      ],
+                                                      [
+                                                          "19時",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "19時",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          ""
+                                                      ],
+                                                      [
+                                                          "備考",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          ""
+                                                      ]
+                                                  ],
+                                         "analysis":  {
+                                                          "row_count":  25,
+                                                          "col_count":  18,
+                                                          "non_empty_cells":  228,
+                                                          "time_cell_count":  0,
+                                                          "pass_cell_count":  0,
+                                                          "layout_guess":  "station_clock",
+                                                          "stop_col_candidates":  [
+
+                                                                                  ],
+                                                          "time_rows":  [
+
+                                                                        ],
+                                                          "time_cols":  [
+
+                                                                        ],
+                                                          "warnings":  [
+
+                                                                       ]
+                                                      }
+                                     },
+                                     {
+                                         "table_index":  2,
+                                         "start_row_1based":  30,
+                                         "rows":  [
+                                                      [
+                                                          "「瀬原」方面行きのバスはこちらのバス停に停まりませんので、ご注意ください。"
+                                                      ],
+                                                      [
+                                                          "Please note that buses bound for Sewara do not stop at this bus stop."
+                                                      ],
+                                                      [
+                                                          "請注意,開往瀬原和的巴士不在此巴士站停車。"
+                                                      ]
+                                                  ],
+                                         "analysis":  {
+                                                          "row_count":  3,
+                                                          "col_count":  1,
+                                                          "non_empty_cells":  3,
+                                                          "time_cell_count":  0,
+                                                          "pass_cell_count":  0,
+                                                          "layout_guess":  "unknown",
+                                                          "stop_col_candidates":  [
+
+                                                                                  ],
+                                                          "time_rows":  [
+
+                                                                        ],
+                                                          "time_cols":  [
+
+                                                                        ],
+                                                          "warnings":  [
+
+                                                                       ]
+                                                      }
+                                     },
+                                     {
+                                         "table_index":  3,
+                                         "start_row_1based":  35,
+                                         "rows":  [
+                                                      [
+                                                          "【瀬原方面 バスのりばについて】"
+                                                      ],
+                                                      [
+                                                          "See the chart below for bus stops in the direction of Sehara"
+                                                      ],
+                                                      [
+                                                          "瀨原方向的巴士站請看下面的圖所示"
+                                                      ]
+                                                  ],
+                                         "analysis":  {
+                                                          "row_count":  3,
+                                                          "col_count":  1,
+                                                          "non_empty_cells":  3,
+                                                          "time_cell_count":  0,
+                                                          "pass_cell_count":  0,
+                                                          "layout_guess":  "unknown",
+                                                          "stop_col_candidates":  [
+
+                                                                                  ],
+                                                          "time_rows":  [
+
+                                                                        ],
+                                                          "time_cols":  [
+
+                                                                        ],
+                                                          "warnings":  [
+
+                                                                       ]
+                                                      }
+                                     },
+                                     {
+                                         "table_index":  4,
+                                         "start_row_1based":  56,
+                                         "rows":  [
+                                                      [
+                                                          "1",
+                                                          "Go straight to the intersection. Approx. 110m"
+                                                      ],
+                                                      [
+                                                          "",
+                                                          "請直走到十字路口 約110m"
+                                                      ]
+                                                  ],
+                                         "analysis":  {
+                                                          "row_count":  2,
+                                                          "col_count":  2,
+                                                          "non_empty_cells":  3,
+                                                          "time_cell_count":  0,
+                                                          "pass_cell_count":  0,
+                                                          "layout_guess":  "unknown",
+                                                          "stop_col_candidates":  [
+
+                                                                                  ],
+                                                          "time_rows":  [
+
+                                                                        ],
+                                                          "time_cols":  [
+
+                                                                        ],
+                                                          "warnings":  [
+
+                                                                       ]
+                                                      }
+                                     },
+                                     {
+                                         "table_index":  5,
+                                         "start_row_1based":  59,
+                                         "rows":  [
+                                                      [
+                                                          "2",
+                                                          "Cross the intersection as shown in the diagram and go straight the rest of the way. Approx. 130m"
+                                                      ],
+                                                      [
+                                                          "",
+                                                          "請按照圖所示橫穿十字路口,然後直走 約130m"
+                                                      ]
+                                                  ],
+                                         "analysis":  {
+                                                          "row_count":  2,
+                                                          "col_count":  2,
+                                                          "non_empty_cells":  3,
+                                                          "time_cell_count":  0,
+                                                          "pass_cell_count":  0,
+                                                          "layout_guess":  "unknown",
+                                                          "stop_col_candidates":  [
+
+                                                                                  ],
+                                                          "time_rows":  [
+
+                                                                        ],
+                                                          "time_cols":  [
+
+                                                                        ],
+                                                          "warnings":  [
+
+                                                                       ]
+                                                      }
+                                     },
+                                     {
+                                         "table_index":  6,
+                                         "start_row_1based":  69,
+                                         "rows":  [
+                                                      [
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250"
+                                                      ],
+                                                      [
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250"
+                                                      ],
+                                                      [
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250"
+                                                      ]
+                                                  ],
+                                         "analysis":  {
+                                                          "row_count":  3,
+                                                          "col_count":  18,
+                                                          "non_empty_cells":  54,
+                                                          "time_cell_count":  0,
+                                                          "pass_cell_count":  0,
+                                                          "layout_guess":  "unknown",
+                                                          "stop_col_candidates":  [
+
+                                                                                  ],
+                                                          "time_rows":  [
+
+                                                                        ],
+                                                          "time_cols":  [
+
+                                                                        ],
+                                                          "warnings":  [
+
+                                                                       ]
+                                                      }
+                                     }
+                                 ]
+                  },
+                  {
+                      "unit_type":  "excel_sheet",
+                      "index":  2,
+                      "name":  "中尊寺（時刻表　瀬原行き）",
+                      "visible":  true,
+                      "max_row":  70,
+                      "max_col":  39,
+                      "merged_ranges":  [
+                                            "B4:R4",
+                                            "B5:R5",
+                                            "B6:R6",
+                                            "B7:R7",
+                                            "A68:R70",
+                                            "B24:I24",
+                                            "K24:R24",
+                                            "A8:A10",
+                                            "B8:I8",
+                                            "J8:J10",
+                                            "K8:R8",
+                                            "B9:I9",
+                                            "K9:R9",
+                                            "B10:I10",
+                                            "K10:R10"
+                                        ],
+                      "tables":  [
+                                     {
+                                         "table_index":  0,
+                                         "start_row_1based":  2,
+                                         "rows":  [
+                                                      [
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "令和7年 4月 1日 改正",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "2023年10月1日 改正"
+                                                      ]
+                                                  ],
+                                         "analysis":  {
+                                                          "row_count":  1,
+                                                          "col_count":  36,
+                                                          "non_empty_cells":  2,
+                                                          "time_cell_count":  0,
+                                                          "pass_cell_count":  0,
+                                                          "layout_guess":  "unknown",
+                                                          "stop_col_candidates":  [
+
+                                                                                  ],
+                                                          "time_rows":  [
+
+                                                                        ],
+                                                          "time_cols":  [
+
+                                                                        ],
+                                                          "warnings":  [
+
+                                                                       ]
+                                                      }
+                                     },
+                                     {
+                                         "table_index":  1,
+                                         "start_row_1based":  4,
+                                         "rows":  [
+                                                      [
+                                                          "路線",
+                                                          "一関前沢線",
+                                                          "一関前沢線",
+                                                          "一関前沢線",
+                                                          "一関前沢線",
+                                                          "一関前沢線",
+                                                          "一関前沢線",
+                                                          "一関前沢線",
+                                                          "一関前沢線",
+                                                          "一関前沢線",
+                                                          "一関前沢線",
+                                                          "一関前沢線",
+                                                          "一関前沢線",
+                                                          "一関前沢線",
+                                                          "一関前沢線",
+                                                          "一関前沢線",
+                                                          "一関前沢線",
+                                                          "一関前沢線"
+                                                      ],
+                                                      [
+                                                          "行先",
+                                                          "瀬原",
+                                                          "瀬原",
+                                                          "瀬原",
+                                                          "瀬原",
+                                                          "瀬原",
+                                                          "瀬原",
+                                                          "瀬原",
+                                                          "瀬原",
+                                                          "瀬原",
+                                                          "瀬原",
+                                                          "瀬原",
+                                                          "瀬原",
+                                                          "瀬原",
+                                                          "瀬原",
+                                                          "瀬原",
+                                                          "瀬原",
+                                                          "瀬原"
+                                                      ],
+                                                      [
+                                                          "For",
+                                                          "Sewara",
+                                                          "Sewara",
+                                                          "Sewara",
+                                                          "Sewara",
+                                                          "Sewara",
+                                                          "Sewara",
+                                                          "Sewara",
+                                                          "Sewara",
+                                                          "Sewara",
+                                                          "Sewara",
+                                                          "Sewara",
+                                                          "Sewara",
+                                                          "Sewara",
+                                                          "Sewara",
+                                                          "Sewara",
+                                                          "Sewara",
+                                                          "Sewara"
+                                                      ],
+                                                      [
+                                                          "目的地",
+                                                          "瀬原",
+                                                          "瀬原",
+                                                          "瀬原",
+                                                          "瀬原",
+                                                          "瀬原",
+                                                          "瀬原",
+                                                          "瀬原",
+                                                          "瀬原",
+                                                          "瀬原",
+                                                          "瀬原",
+                                                          "瀬原",
+                                                          "瀬原",
+                                                          "瀬原",
+                                                          "瀬原",
+                                                          "瀬原",
+                                                          "瀬原",
+                                                          "瀬原"
+                                                      ],
+                                                      [
+                                                          "運行日",
+                                                          "平日",
+                                                          "平日",
+                                                          "平日",
+                                                          "平日",
+                                                          "平日",
+                                                          "平日",
+                                                          "平日",
+                                                          "平日",
+                                                          "運行日",
+                                                          "土日祝日",
+                                                          "土日祝日",
+                                                          "土日祝日",
+                                                          "土日祝日",
+                                                          "土日祝日",
+                                                          "土日祝日",
+                                                          "土日祝日",
+                                                          "土日祝日"
+                                                      ],
+                                                      [
+                                                          "運行日",
+                                                          "Weekdays",
+                                                          "Weekdays",
+                                                          "Weekdays",
+                                                          "Weekdays",
+                                                          "Weekdays",
+                                                          "Weekdays",
+                                                          "Weekdays",
+                                                          "Weekdays",
+                                                          "運行日",
+                                                          "Saturdays,Sundays\u0026Holidays",
+                                                          "Saturdays,Sundays\u0026Holidays",
+                                                          "Saturdays,Sundays\u0026Holidays",
+                                                          "Saturdays,Sundays\u0026Holidays",
+                                                          "Saturdays,Sundays\u0026Holidays",
+                                                          "Saturdays,Sundays\u0026Holidays",
+                                                          "Saturdays,Sundays\u0026Holidays",
+                                                          "Saturdays,Sundays\u0026Holidays"
+                                                      ],
+                                                      [
+                                                          "運行日",
+                                                          "平日",
+                                                          "平日",
+                                                          "平日",
+                                                          "平日",
+                                                          "平日",
+                                                          "平日",
+                                                          "平日",
+                                                          "平日",
+                                                          "運行日",
+                                                          "週六、週日、假日",
+                                                          "週六、週日、假日",
+                                                          "週六、週日、假日",
+                                                          "週六、週日、假日",
+                                                          "週六、週日、假日",
+                                                          "週六、週日、假日",
+                                                          "週六、週日、假日",
+                                                          "週六、週日、假日"
+                                                      ],
+                                                      [
+                                                          "6時",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "6時",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          ""
+                                                      ],
+                                                      [
+                                                          "7時",
+                                                          "10",
+                                                          "45",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "7時",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          ""
+                                                      ],
+                                                      [
+                                                          "8時",
+                                                          "20",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "8時",
+                                                          "20",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          ""
+                                                      ],
+                                                      [
+                                                          "9時",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "9時",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          ""
+                                                      ],
+                                                      [
+                                                          "10時",
+                                                          "00",
+                                                          "45",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "10時",
+                                                          "00",
+                                                          "45",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          ""
+                                                      ],
+                                                      [
+                                                          "11時",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "11時",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          ""
+                                                      ],
+                                                      [
+                                                          "12時",
+                                                          "00",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "12時",
+                                                          "00",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          ""
+                                                      ],
+                                                      [
+                                                          "13時",
+                                                          "00",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "13時",
+                                                          "00",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          ""
+                                                      ],
+                                                      [
+                                                          "14時",
+                                                          "00",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "14時",
+                                                          "00",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          ""
+                                                      ],
+                                                      [
+                                                          "15時",
+                                                          "00",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "15時",
+                                                          "00",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          ""
+                                                      ],
+                                                      [
+                                                          "16時",
+                                                          "00",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "16時",
+                                                          "00",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          ""
+                                                      ],
+                                                      [
+                                                          "17時",
+                                                          "50",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "17時",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          ""
+                                                      ],
+                                                      [
+                                                          "18時",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "18時",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          ""
+                                                      ],
+                                                      [
+                                                          "備考",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          "",
+                                                          ""
+                                                      ]
+                                                  ],
+                                         "analysis":  {
+                                                          "row_count":  21,
+                                                          "col_count":  18,
+                                                          "non_empty_cells":  172,
+                                                          "time_cell_count":  0,
+                                                          "pass_cell_count":  0,
+                                                          "layout_guess":  "station_clock",
+                                                          "stop_col_candidates":  [
+
+                                                                                  ],
+                                                          "time_rows":  [
+
+                                                                        ],
+                                                          "time_cols":  [
+
+                                                                        ],
+                                                          "warnings":  [
+
+                                                                       ]
+                                                      }
+                                     },
+                                     {
+                                         "table_index":  2,
+                                         "start_row_1based":  26,
+                                         "rows":  [
+                                                      [
+                                                          "「平泉駅」・「一関駅」方面行きのバスはこちらのバス停に停まりませんので、ご注意ください。"
+                                                      ],
+                                                      [
+                                                          "Please note that buses bound for Hiraizumi Station and Ichinoseki Station do not stop at this bus stop."
+                                                      ],
+                                                      [
+                                                          "請注意,開往平泉站和一關站的巴士不在此巴士站停車。"
+                                                      ]
+                                                  ],
+                                         "analysis":  {
+                                                          "row_count":  3,
+                                                          "col_count":  1,
+                                                          "non_empty_cells":  3,
+                                                          "time_cell_count":  0,
+                                                          "pass_cell_count":  0,
+                                                          "layout_guess":  "unknown",
+                                                          "stop_col_candidates":  [
+
+                                                                                  ],
+                                                          "time_rows":  [
+
+                                                                        ],
+                                                          "time_cols":  [
+
+                                                                        ],
+                                                          "warnings":  [
+
+                                                                       ]
+                                                      }
+                                     },
+                                     {
+                                         "table_index":  3,
+                                         "start_row_1based":  31,
+                                         "rows":  [
+                                                      [
+                                                          "【平泉駅・一関駅方面 バスのりばについて】"
+                                                      ],
+                                                      [
+                                                          "See the chart below for bus stops in the direction of Hiraizumi Station and Ichinoseki Station."
+                                                      ],
+                                                      [
+                                                          "平泉站·一關站方向的巴士站請看下面的圖所示"
+                                                      ]
+                                                  ],
+                                         "analysis":  {
+                                                          "row_count":  3,
+                                                          "col_count":  1,
+                                                          "non_empty_cells":  3,
+                                                          "time_cell_count":  0,
+                                                          "pass_cell_count":  0,
+                                                          "layout_guess":  "unknown",
+                                                          "stop_col_candidates":  [
+
+                                                                                  ],
+                                                          "time_rows":  [
+
+                                                                        ],
+                                                          "time_cols":  [
+
+                                                                        ],
+                                                          "warnings":  [
+
+                                                                       ]
+                                                      }
+                                     },
+                                     {
+                                         "table_index":  4,
+                                         "start_row_1based":  58,
+                                         "rows":  [
+                                                      [
+                                                          "1",
+                                                          "Go straight to the intersection. Approx. 130m"
+                                                      ],
+                                                      [
+                                                          "",
+                                                          "請一直走到十字路口 約130m"
+                                                      ]
+                                                  ],
+                                         "analysis":  {
+                                                          "row_count":  2,
+                                                          "col_count":  2,
+                                                          "non_empty_cells":  3,
+                                                          "time_cell_count":  0,
+                                                          "pass_cell_count":  0,
+                                                          "layout_guess":  "unknown",
+                                                          "stop_col_candidates":  [
+
+                                                                                  ],
+                                                          "time_rows":  [
+
+                                                                        ],
+                                                          "time_cols":  [
+
+                                                                        ],
+                                                          "warnings":  [
+
+                                                                       ]
+                                                      }
+                                     },
+                                     {
+                                         "table_index":  5,
+                                         "start_row_1based":  61,
+                                         "rows":  [
+                                                      [
+                                                          "2",
+                                                          "Cross the intersection as shown in the diagram and go straight the rest of the way. Approx. 110m"
+                                                      ],
+                                                      [
+                                                          "",
+                                                          "請按照圖所示橫穿十字路口,然後直走 約110m"
+                                                      ]
+                                                  ],
+                                         "analysis":  {
+                                                          "row_count":  2,
+                                                          "col_count":  2,
+                                                          "non_empty_cells":  3,
+                                                          "time_cell_count":  0,
+                                                          "pass_cell_count":  0,
+                                                          "layout_guess":  "unknown",
+                                                          "stop_col_candidates":  [
+
+                                                                                  ],
+                                                          "time_rows":  [
+
+                                                                        ],
+                                                          "time_cols":  [
+
+                                                                        ],
+                                                          "warnings":  [
+
+                                                                       ]
+                                                      }
+                                     },
+                                     {
+                                         "table_index":  6,
+                                         "start_row_1based":  68,
+                                         "rows":  [
+                                                      [
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250"
+                                                      ],
+                                                      [
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250"
+                                                      ],
+                                                      [
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250",
+                                                          "一関営業所 TEL0191-23-4250"
+                                                      ]
+                                                  ],
+                                         "analysis":  {
+                                                          "row_count":  3,
+                                                          "col_count":  18,
+                                                          "non_empty_cells":  54,
+                                                          "time_cell_count":  0,
+                                                          "pass_cell_count":  0,
+                                                          "layout_guess":  "unknown",
+                                                          "stop_col_candidates":  [
+
+                                                                                  ],
+                                                          "time_rows":  [
+
+                                                                        ],
+                                                          "time_cols":  [
+
+                                                                        ],
+                                                          "warnings":  [
+
+                                                                       ]
+                                                      }
+                                     }
+                                 ]
+                  },
+                  {
+                      "unit_type":  "excel_sheet",
+                      "index":  3,
+                      "name":  "地図データ",
+                      "visible":  true,
+                      "max_row":  0,
+                      "max_col":  0,
+                      "merged_ranges":  [
+
+                                        ],
+                      "tables":  [
+
+                                 ]
+                  }
+              ]
+}

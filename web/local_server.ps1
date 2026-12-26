@@ -4,6 +4,10 @@ param(
   [string]$Root = $PSScriptRoot
 )
 
+$ProjectRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
+$PdfRoot = [System.IO.Path]::GetFullPath((Join-Path $ProjectRoot "input\pdf"))
+$DataRoot = [System.IO.Path]::GetFullPath((Join-Path $ProjectRoot "data"))
+
 $prefix = "http://localhost:$Port/"
 $listener = New-Object System.Net.HttpListener
 $listener.Prefixes.Add($prefix)
@@ -33,12 +37,30 @@ try {
     try {
       $relPath = [System.Uri]::UnescapeDataString($req.Url.AbsolutePath.TrimStart('/'))
       if ([string]::IsNullOrWhiteSpace($relPath)) { $relPath = "index.html" }
-      $fullPath = [System.IO.Path]::GetFullPath((Join-Path $Root $relPath))
 
-      if (-not $fullPath.StartsWith($Root, [System.StringComparison]::OrdinalIgnoreCase)) {
-        $res.StatusCode = 403
-        $res.Close()
-        continue
+      if ($relPath.StartsWith("input/pdf/", [System.StringComparison]::OrdinalIgnoreCase)) {
+        $subPath = $relPath.Substring("input/pdf/".Length)
+        $fullPath = [System.IO.Path]::GetFullPath((Join-Path $PdfRoot $subPath))
+        if (-not $fullPath.StartsWith($PdfRoot, [System.StringComparison]::OrdinalIgnoreCase)) {
+          $res.StatusCode = 403
+          $res.Close()
+          continue
+        }
+      } elseif ($relPath.StartsWith("data/", [System.StringComparison]::OrdinalIgnoreCase)) {
+        $subPath = $relPath.Substring("data/".Length)
+        $fullPath = [System.IO.Path]::GetFullPath((Join-Path $DataRoot $subPath))
+        if (-not $fullPath.StartsWith($DataRoot, [System.StringComparison]::OrdinalIgnoreCase)) {
+          $res.StatusCode = 403
+          $res.Close()
+          continue
+        }
+      } else {
+        $fullPath = [System.IO.Path]::GetFullPath((Join-Path $Root $relPath))
+        if (-not $fullPath.StartsWith($Root, [System.StringComparison]::OrdinalIgnoreCase)) {
+          $res.StatusCode = 403
+          $res.Close()
+          continue
+        }
       }
 
       if (Test-Path -LiteralPath $fullPath -PathType Leaf) {
