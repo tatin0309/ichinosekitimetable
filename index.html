@@ -1240,29 +1240,22 @@
         break-after: page !important;
       }
 
-      /* 営業所Excel形式（青枠/赤枠）は印刷時も青・赤の識別色を維持 */
+      /* 印刷時は営業所Excel形式も含め全面純黒モノクロ（かすれ・線切れ防止） */
       .sheet-preview.pole-excel-mode {
         border: none !important;
       }
-      .sheet-preview.pole-excel-mode .pole-title-weekday {
-        color: #0000e6 !important;
+      .sheet-preview.pole-excel-mode,
+      .sheet-preview.pole-excel-mode * {
+        color: #000000 !important;
+        background: transparent !important;
+        background-color: transparent !important;
+        border-color: #000000 !important;
       }
-      .sheet-preview.pole-excel-mode .pole-title-holiday {
-        color: #e60000 !important;
+      .sheet-preview.pole-excel-mode .sheet-inner {
+        background: #ffffff !important;
       }
-      .sheet-preview.pole-excel-mode .pole-box-weekday,
-      .sheet-preview.pole-excel-mode .pole-box-weekday .pole-col,
-      .sheet-preview.pole-excel-mode .pole-box-weekday .pole-route-head,
-      .sheet-preview.pole-excel-mode .pole-box-weekday .pole-route-subhead,
-      .sheet-preview.pole-excel-mode .pole-box-weekday .pole-route-stack-sep {
-        border-color: #0000e6 !important;
-      }
-      .sheet-preview.pole-excel-mode .pole-box-holiday,
-      .sheet-preview.pole-excel-mode .pole-box-holiday .pole-col,
-      .sheet-preview.pole-excel-mode .pole-box-holiday .pole-route-head,
-      .sheet-preview.pole-excel-mode .pole-box-holiday .pole-route-subhead,
-      .sheet-preview.pole-excel-mode .pole-box-holiday .pole-route-stack-sep {
-        border-color: #e60000 !important;
+      .sheet-preview.pole-excel-mode .pole-time-table tr.p-hour-sep td {
+        border-top: 1px solid #666666 !important;
       }
 
       .tag-comp {
@@ -1270,37 +1263,44 @@
       }
     }
 
-    /* ===== 営業所Excel形式（1 営業所.xlsx 完全準拠：青枠/赤枠・時：分・縦2段詰め込み） ===== */
+    /* ===== 営業所Excel形式（近代化ポール時刻表：青/赤・時：分・2列折り返し・多路線ハイブリッド階層） ===== */
     .sheet-preview.pole-excel-mode {
       border-color: #cbd5e1;
-      border-radius: 4px;
+      border-radius: 6px;
     }
 
     .pole-header {
-      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 5px;
+      padding-bottom: 3px;
+      border-bottom: 2px solid #0f172a;
     }
 
     .pole-stop-name {
-      font-size: 1.05em;
-      font-weight: 800;
+      font-size: 1.28em;
+      font-weight: 900;
       color: #0f172a;
       text-align: left;
-      line-height: 1.25;
+      line-height: 1.2;
+      letter-spacing: 0.03em;
     }
 
     .pole-company-top {
-      font-size: 1.0em;
-      font-weight: 700;
-      color: #0f172a;
+      font-size: 0.92em;
+      font-weight: 800;
+      color: #334155;
       text-align: right;
-      line-height: 1.25;
-      margin-bottom: 4px;
+      line-height: 1.2;
+      white-space: nowrap;
     }
 
     .pole-grid-halves {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 14px;
+      gap: 12px;
       flex: 1 1 auto;
       min-height: 0;
     }
@@ -1316,10 +1316,10 @@
     }
 
     .pole-day-banner {
-      font-size: 1.38em;
+      font-size: 1.32em;
       font-weight: 900;
       line-height: 1.2;
-      padding: 2px 4px 5px;
+      padding: 2px 6px 5px;
       text-align: justify;
       text-align-last: justify;
       white-space: nowrap;
@@ -1327,58 +1327,70 @@
     }
 
     .pole-title-weekday {
-      color: #0000e6;
+      color: #1d4ed8;
     }
 
     .pole-title-holiday {
-      color: #e60000;
+      color: #be123c;
     }
 
     .pole-box {
       flex: 1 1 auto;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      border: 2.5px solid #0000e6;
+      display: flex;
+      flex-direction: column;
+      border: 2.5px solid #1d4ed8;
+      border-radius: 6px;
+      overflow: hidden;
       background: #ffffff;
       min-height: 0;
     }
 
-    .pole-box.cols-2 {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .pole-box.cols-3 {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .pole-box.cols-4 {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
     .pole-box-weekday {
-      border-color: #0000e6;
+      border-color: #1d4ed8;
     }
 
     .pole-box-holiday {
-      border-color: #e60000;
+      border-color: #be123c;
+    }
+
+    .pole-top-cols {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      flex: 0 0 auto;
+    }
+
+    .pole-top-cols.cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pole-top-cols.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .pole-top-cols.cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
     .pole-col {
       display: flex;
       flex-direction: column;
-      border-right: 2px solid #0000e6;
+      border-right: 1.5px solid #1d4ed8;
       min-width: 0;
       overflow: hidden;
+      height: 100%;
     }
 
     .pole-box-holiday .pole-col {
-      border-right-color: #e60000;
+      border-right-color: #be123c;
     }
 
     .pole-box-holiday .pole-route-head,
     .pole-box-holiday .pole-route-subhead,
-    .pole-box-holiday .pole-route-stack-sep {
-      border-color: #e60000;
+    .pole-box-holiday .pole-route-stack-sep,
+    .pole-box-holiday .pole-section-band,
+    .pole-box-holiday .pole-section-head,
+    .pole-box-holiday .pole-loop-pair {
+      border-color: #be123c;
     }
 
     .pole-col:last-child {
@@ -1391,20 +1403,25 @@
     }
 
     .pole-route-stack-sep {
-      border-top: 2px solid #0000e6;
-      margin-top: 4px;
+      border-top: 2px solid #1d4ed8;
+      margin-top: 2px;
     }
 
     .pole-route-head {
       text-align: center;
-      padding: 5px 4px 4px;
-      border-bottom: 2px solid #0000e6;
+      padding: 5px 5px 4px;
+      border-bottom: 2px solid #1d4ed8;
+      background: #eff6ff;
       color: #0f172a;
       line-height: 1.22;
       display: flex;
       flex-direction: column;
       justify-content: center;
       gap: 2px;
+    }
+
+    .pole-box-holiday .pole-route-head {
+      background: #fff1f2;
     }
 
     .pole-route-name {
@@ -1414,23 +1431,88 @@
     }
 
     .pole-route-via {
-      font-size: 0.92em;
+      font-size: 0.88em;
       font-weight: 800;
-      color: #0f172a;
+      color: #334155;
     }
 
     .pole-route-dest {
-      font-size: 1.04em;
+      font-size: 1.02em;
       font-weight: 900;
       word-break: keep-all;
     }
 
-    .pole-route-subhead {
+    /* 大町西型：全幅セクション（関ヶ丘線・病院シャトル・循環線ペアなど） */
+    .pole-section-band {
+      border-top: 2px solid #1d4ed8;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pole-section-band:first-child {
+      border-top: none;
+    }
+
+    .pole-section-head {
       text-align: center;
-      padding: 3px 4px;
-      border-bottom: 2px solid #0000e6;
+      padding: 4px 6px;
+      border-bottom: 1.5px solid #1d4ed8;
+      background: #eff6ff;
+      color: #0f172a;
+      line-height: 1.2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1px;
+    }
+
+    .pole-box-holiday .pole-section-head {
+      background: #fff1f2;
+    }
+
+    .pole-time-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+    }
+
+    .pole-time-split > .pole-time-table:first-child {
+      border-right: 1px solid #cbd5e1;
+    }
+
+    .pole-time-center {
+      max-width: 56%;
+      margin: 0 auto;
+    }
+
+    /* 循環線 右回り／左回り 並列ペア */
+    .pole-loop-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1.5px solid #1d4ed8;
+    }
+
+    .pole-loop-col {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .pole-loop-col:first-child {
+      border-right: 1.5px solid #1d4ed8;
+    }
+
+    .pole-box-holiday .pole-loop-col:first-child {
+      border-right-color: #be123c;
+    }
+
+    .pole-loop-sub {
+      text-align: center;
       font-size: 0.92em;
-      font-weight: 800;
+      font-weight: 900;
+      padding: 3px 4px;
+      border-bottom: 1.5px solid #94a3b8;
+      background: #f8fafc;
       color: #0f172a;
     }
 
@@ -1439,6 +1521,14 @@
       border-collapse: collapse;
       table-layout: fixed;
       font-variant-numeric: tabular-nums;
+    }
+
+    .pole-time-table tr.p-hour-sep td {
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .pole-time-table tr:first-child.p-hour-sep td {
+      border-top: none;
     }
 
     .pole-time-table td {
@@ -1450,59 +1540,85 @@
     }
 
     .pole-time-table td.p-mark {
-      width: 1.35em;
+      width: 1.45em;
       text-align: center;
-      font-size: 1.05em;
+      font-size: 0.88em;
       font-weight: 900;
       padding-left: 3px;
+    }
+
+    .pole-badge-chip {
+      display: inline-block;
+      font-size: 0.82em;
+      font-weight: 900;
+      line-height: 1.1;
+      padding: 1px 3px;
+      border: 1.5px solid #0f172a;
+      border-radius: 3px;
+      background: #f8fafc;
+      color: #0f172a;
     }
 
     .pole-time-table td.p-hour {
       width: 1.65em;
       text-align: right;
-      font-size: 1.38em;
+      font-size: 1.34em;
       padding-right: 1px;
     }
 
     .pole-time-table td.p-colon {
-      width: 0.65em;
+      width: 0.58em;
       text-align: center;
-      font-size: 1.25em;
+      font-size: 1.2em;
     }
 
     .pole-time-table td.p-min {
       width: 1.85em;
       text-align: left;
-      font-size: 1.38em;
+      font-size: 1.34em;
       padding-left: 1px;
     }
 
     .pole-inline-legend {
       text-align: center;
-      font-size: 0.86em;
-      font-weight: 900;
-      color: #0f172a;
-      padding: 8px 4px 4px;
+      font-size: 0.82em;
+      font-weight: 800;
+      color: #334155;
+      padding: 5px 4px 4px;
       line-height: 1.25;
+      background: #f8fafc;
+      border-top: 1px dashed #cbd5e1;
     }
 
     .pole-suspended-msg {
       text-align: center;
       font-size: 0.88em;
       font-weight: 900;
-      color: #0f172a;
-      padding: 12px 4px;
+      color: #be123c;
+      padding: 10px 4px;
       line-height: 1.4;
       word-break: keep-all;
     }
 
+    .pole-seasonal-note {
+      margin-top: 5px;
+      padding: 4px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      background: #f8fafc;
+      font-size: 0.76em;
+      font-weight: 700;
+      color: #334155;
+      line-height: 1.3;
+    }
+
     .pole-footer {
-      margin-top: 8px;
+      margin-top: 6px;
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
       gap: 8px;
-      font-size: 0.85em;
+      font-size: 0.84em;
       font-weight: 800;
       color: #0f172a;
     }
@@ -1517,6 +1633,7 @@
       grid-column: 3;
       justify-self: end;
       border: 1.5px solid #0f172a;
+      border-radius: 3px;
       padding: 2px 10px;
       white-space: nowrap;
       font-weight: 800;
@@ -2910,8 +3027,8 @@
           });
         }
 
-        // 営業所Excel形式(.pole-route-head)の路線名・経由・行先も全列で統一フォントサイズに自動フィット（はみ出し防止）
-        const poleHeads = Array.from(preview.querySelectorAll('.pole-route-head'));
+        // 営業所Excel形式(.pole-route-head / .pole-section-head)の路線名・経由・行先も全列で統一フォントサイズに自動フィット
+        const poleHeads = Array.from(preview.querySelectorAll('.pole-route-head, .pole-section-head'));
         if (poleHeads.length) {
           const pNames = [];
           const pVias = [];
@@ -2933,13 +3050,7 @@
                 ? Math.max(...segs.map((s) => s.scrollWidth))
                 : el.scrollWidth;
               if (maxSegW > maxW) {
-                return Math.min(curMin, Math.max(0.50, baseEm * (maxW / maxSegW) * 0.93));
-              }
-              el.style.whiteSpace = 'nowrap';
-              const fullW = el.scrollWidth;
-              el.style.whiteSpace = '';
-              if (fullW > maxW && fullW <= maxW * 1.35) {
-                return Math.min(curMin, Math.max(0.56, baseEm * (maxW / fullW) * 0.94));
+                return Math.min(curMin, Math.max(0.76, baseEm * (maxW / maxSegW) * 0.94));
               }
               return curMin;
             };
@@ -2957,29 +3068,53 @@
 
       function syncRouteHeaderHeights(preview) {
         // 左右（平日・土日祝）をまたいでシート全体で同じ横段にある路線ヘッダーの高さを完全統一する
-        const allHeads = Array.from(preview.querySelectorAll('.sheet-route-head, .pole-route-head'));
+        const allHeads = Array.from(preview.querySelectorAll('.sheet-route-head, .pole-route-head, .pole-section-head'));
         allHeads.forEach((h) => { h.style.minHeight = ''; });
-        if (allHeads.length <= 1) return;
 
-        const rows = [];
-        allHeads.forEach((h) => {
-          const top = Math.round(h.getBoundingClientRect().top);
-          let bucket = rows.find((b) => Math.abs(b.top - top) <= 6);
-          if (!bucket) {
-            bucket = { top, items: [] };
-            rows.push(bucket);
+        if (allHeads.length > 1) {
+          const rows = [];
+          allHeads.forEach((h) => {
+            const top = Math.round(h.getBoundingClientRect().top);
+            let bucket = rows.find((b) => Math.abs(b.top - top) <= 6);
+            if (!bucket) {
+              bucket = { top, items: [] };
+              rows.push(bucket);
+            }
+            bucket.items.push(h);
+          });
+          rows.forEach((b) => {
+            if (b.items.length <= 1) return;
+            const maxH = Math.max(...b.items.map((el) => el.getBoundingClientRect().height));
+            if (maxH > 0) {
+              const refFont = parseFloat(getComputedStyle(b.items[0]).fontSize) || 16;
+              const minEm = (maxH / refFont).toFixed(3);
+              b.items.forEach((el) => { el.style.minHeight = `${minEm}em`; });
+            }
+          });
+        }
+
+        // 営業所Excel形式：左右（平日・土日祝）で上段(.pole-top-cols)および各中下段(.pole-section-band)の高さを完全同期し水平揃え
+        const boxes = Array.from(preview.querySelectorAll('.pole-box'));
+        if (boxes.length === 2) {
+          const leftChildren = Array.from(boxes[0].children);
+          const rightChildren = Array.from(boxes[1].children);
+          const len = Math.min(leftChildren.length, rightChildren.length);
+          for (let i = 0; i < len; i++) {
+            leftChildren[i].style.minHeight = '';
+            rightChildren[i].style.minHeight = '';
           }
-          bucket.items.push(h);
-        });
-        rows.forEach((b) => {
-          if (b.items.length <= 1) return;
-          const maxH = Math.max(...b.items.map((el) => el.getBoundingClientRect().height));
-          if (maxH > 0) {
-            const refFont = parseFloat(getComputedStyle(b.items[0]).fontSize) || 16;
-            const minEm = (maxH / refFont).toFixed(3);
-            b.items.forEach((el) => { el.style.minHeight = `${minEm}em`; });
+          for (let i = 0; i < len; i++) {
+            const hL = leftChildren[i].getBoundingClientRect().height;
+            const hR = rightChildren[i].getBoundingClientRect().height;
+            const maxH = Math.max(hL, hR);
+            if (maxH > 0) {
+              const refFont = parseFloat(getComputedStyle(boxes[0]).fontSize) || 16;
+              const minEm = (maxH / refFont).toFixed(3);
+              leftChildren[i].style.minHeight = `${minEm}em`;
+              rightChildren[i].style.minHeight = `${minEm}em`;
+            }
           }
-        });
+        }
       }
 
       function fitSingleSheet(preview, spec, availW) {
@@ -3013,7 +3148,7 @@
           syncRouteHeaderHeights(preview);
           const h = inner.scrollHeight;
           const w = inner.scrollWidth;
-          if (h <= targetH * 0.985 && w <= targetW + 2) {
+          if (h <= targetH * 0.965 && w <= targetW + 2) {
             best = mid;
             lo = mid;
           } else {
@@ -3136,14 +3271,14 @@
       }
 
       // ============================================================
-      // 営業所Excel形式（1 営業所.xlsx 完全準拠）専用ビルダー
+      // 営業所Excel形式（近代化ポール時刻表：1 営業所.xlsx ＋ 大町通り東/西ハイブリッド構成）
       // ============================================================
       function buildPoleExcelSheetHtml(model, spec, startPageIdx = 0, addTrailingBreak = false) {
         const legendMap = { '休': '休＝休校日運休', '▲': '▲＝須川温泉運休時運休', '★': '★＝須川温泉運休時代替便', '岩': '岩＝岩谷堂高校経由', '病': '病＝千厩病院経由' };
         const wGroups = groupByRoute(model.weekday || []);
         const hGroups = groupByRoute(model.holiday || []);
 
-        // 平日・土日祝の路線を対応付け（同じ路線が左右の同じ列・同じ段に並ぶようにする）
+        // 平日・土日祝の路線を対応付け（同じ路線が左右の同じ位置に並ぶようにする）
         const makeRouteKey = (g) => `${g.routeName}｜${g.viaName || ''}`;
         const orderedKeys = [];
         const wMap = new Map();
@@ -3159,34 +3294,82 @@
           if (!orderedKeys.includes(k)) orderedKeys.push(k);
         });
 
-        // 便数（平日＋土日祝の多い方）が多い順に並べて、左列に最長路線・右列に残り路線を縦積み配置
-        const pairedRoutes = orderedKeys.map((k) => {
+        const allPaired = orderedKeys.map((k) => {
           const wg = wMap.get(k) || null;
           const hg = hMap.get(k) || null;
           const ref = wg || hg;
           const maxCount = Math.max(wg ? wg.list.length : 0, hg ? hg.list.length : 0);
-          return { key: k, ref, wg, hg, maxCount };
-        }).sort((a, b) => b.maxCount - a.maxCount);
-
-        const maxCols = spec.pages === 2 ? 4 : 2;
-        const colCount = pairedRoutes.length <= 1 ? 1 : Math.min(maxCols, pairedRoutes.length);
-        // 3路線・2列のとき：最長1路線を左列フル使用、残り2路線を右列の上下に積む（1 営業所.xlsx と同一配置）
-        const colBuckets = Array.from({ length: colCount }, () => ({ weight: 0, items: [] }));
-        pairedRoutes.forEach((pr, idx) => {
-          if (idx < colCount) {
-            colBuckets[idx].items.push(pr);
-            colBuckets[idx].weight += pr.maxCount + 4;
-          } else {
-            let minCol = colBuckets[0];
-            for (let c = 1; c < colBuckets.length; c++) {
-              if (colBuckets[c].weight < minCol.weight) minCol = colBuckets[c];
-            }
-            minCol.items.push(pr);
-            minCol.weight += pr.maxCount + 4;
-          }
+          const isLoopRight = /循環/.test(ref.routeName) && ref.viaName === '右回り';
+          const isLoopLeft  = /循環/.test(ref.routeName) && ref.viaName === '左回り';
+          return { key: k, ref, wg, hg, maxCount, isLoopRight, isLoopLeft };
         });
 
-        const buildRouteBlockHtml = (pair, calType, isStacked) => {
+        // 循環線（右回り＋左回り）が両方ある場合は大町西型の並列ペアとして分離
+        const loopRightPair = allPaired.find((p) => p.isLoopRight) || null;
+        const loopLeftPair  = allPaired.find((p) => p.isLoopLeft)  || null;
+        const hasLoopPair = Boolean(loopRightPair && loopLeftPair);
+        const nonLoopPaired = hasLoopPair
+          ? allPaired.filter((p) => !p.isLoopRight && !p.isLoopLeft)
+          : allPaired;
+        nonLoopPaired.sort((a, b) => b.maxCount - a.maxCount);
+
+        // 須川温泉線（季節運行便）が含まれるか判定して近代化注記を自動付与
+        const hasSukawa = [...(model.weekday || []), ...(model.holiday || [])].some(
+          (e) => /須川/.test(e.destName || '') || e.mark === '▲' || e.mark === '★'
+        );
+
+        const buildTimeTableHtml = (list, splitTwoCols = false) => {
+          const renderRows = (subList) => {
+            let prevHour = null;
+            return subList.map((e) => {
+              const [hh, mm] = (e.time || '00:00').split(':');
+              const hNum = Number(hh);
+              const hourChanged = prevHour !== null && prevHour !== hNum;
+              prevHour = hNum;
+              const headSym = e.destBadge || e.mark || '';
+              const badgeHtml = headSym
+                ? `<span class="pole-badge-chip">${escapeHtml(headSym)}</span>`
+                : '';
+              return `
+                <tr class="${hourChanged ? 'p-hour-sep' : ''}">
+                  <td class="p-mark">${badgeHtml}</td>
+                  <td class="p-hour">${hNum}</td>
+                  <td class="p-colon">:</td>
+                  <td class="p-min">${escapeHtml(mm)}</td>
+                </tr>
+              `;
+            }).join('');
+          };
+
+          if (splitTwoCols && list.length >= 4) {
+            const half = Math.ceil(list.length / 2);
+            return `
+              <div class="pole-time-split">
+                <table class="pole-time-table"><tbody>${renderRows(list.slice(0, half))}</tbody></table>
+                <table class="pole-time-table"><tbody>${renderRows(list.slice(half))}</tbody></table>
+              </div>
+            `;
+          }
+          return `<table class="pole-time-table"><tbody>${renderRows(list)}</tbody></table>`;
+        };
+
+        const buildInlineLegendHtml = (g) => {
+          if (!g || !g.list || !g.list.length) return '';
+          const inlineLegends = [...(g.destLegend || [])];
+          const usedMarks = new Set(g.list.map((e) => e.mark).filter(Boolean));
+          usedMarks.forEach((m) => inlineLegends.push(legendMap[m] || m));
+          if (!inlineLegends.length) return '';
+          return `<div class="pole-inline-legend">${inlineLegends.map((l) => escapeHtml(l)).join(' ／ ')}</div>`;
+        };
+
+        const buildSuspendedHtml = (calType) => {
+          const msg = calType === 'holiday'
+            ? '<span class="nb-seg">土日祝日は</span><br><span class="nb-seg">運休します</span>'
+            : '<span class="nb-seg">平日は</span><br><span class="nb-seg">運休します</span>';
+          return `<div class="pole-suspended-msg">${msg}</div>`;
+        };
+
+        const buildRouteBlockHtml = (pair, calType, isStacked, allowTwoColSplit = false) => {
           const g = calType === 'weekday' ? pair.wg : pair.hg;
           const ref = pair.ref;
           const sepCls = isStacked ? ' pole-route-stack-sep' : '';
@@ -3198,69 +3381,152 @@
               <div class="pole-route-dest">${formatNaturalBreakHtml(g ? g.destName : ref.destName)}</div>
             </div>
           `;
-
           if (!g || !g.list || g.list.length === 0) {
-            const msg = calType === 'holiday'
-              ? '<span class="nb-seg">土日祝日は</span><br><span class="nb-seg">運休します</span>'
-              : '<span class="nb-seg">平日は</span><br><span class="nb-seg">運休します</span>';
-            return `
-              <div class="pole-route-block${sepCls}">
-                ${headHtml}
-                <div class="pole-suspended-msg">${msg}</div>
+            return `<div class="pole-route-block${sepCls}">${headHtml}${buildSuspendedHtml(calType)}</div>`;
+          }
+          const useSplit = allowTwoColSplit && g.list.length >= 16;
+          return `
+            <div class="pole-route-block${sepCls}">
+              ${headHtml}
+              ${buildTimeTableHtml(g.list, useSplit)}
+              ${buildInlineLegendHtml(g)}
+            </div>
+          `;
+        };
+
+        // 大町西型ハイブリッド階層モード判定：3路線以上＋循環線ペア、または4路線以上
+        const useHybridSections = (nonLoopPaired.length >= 2 && hasLoopPair) || nonLoopPaired.length >= 4;
+
+        const buildHalfBodyHtml = (calType) => {
+          // パターンA：大町西型ハイブリッド（上段2列幹線 ＋ 中段全幅2列折り返し ＋ 下段循環線右/左ペア）
+          if (useHybridSections) {
+            const topPairs = nonLoopPaired.slice(0, 2);
+            const midPairs = nonLoopPaired.slice(2);
+            const topColsCls = topPairs.length >= 2 ? ' cols-2' : '';
+            const topHtml = topPairs.length ? `
+              <div class="pole-top-cols${topColsCls}">
+                ${topPairs.map((pr) => `<div class="pole-col">${buildRouteBlockHtml(pr, calType, false, false)}</div>`).join('')}
+              </div>
+            ` : '';
+
+            const midHtml = midPairs.map((pr) => {
+              const g = calType === 'weekday' ? pr.wg : pr.hg;
+              const ref = pr.ref;
+              const viaTxt = ref.viaName ? `（${ref.viaName}）` : '';
+              const head = `
+                <div class="pole-section-head">
+                  <div class="pole-route-name">${formatNaturalBreakHtml(ref.routeName + viaTxt)}</div>
+                  <div class="pole-route-dest">${formatNaturalBreakHtml(g ? g.destName : ref.destName)}</div>
+                </div>
+              `;
+              if (!g || !g.list || g.list.length === 0) {
+                return `<div class="pole-section-band">${head}${buildSuspendedHtml(calType)}</div>`;
+              }
+              const body = g.list.length >= 4
+                ? buildTimeTableHtml(g.list, true)
+                : `<div class="pole-time-center">${buildTimeTableHtml(g.list, false)}</div>`;
+              return `<div class="pole-section-band">${head}${body}${buildInlineLegendHtml(g)}</div>`;
+            }).join('');
+
+            let loopHtml = '';
+            if (hasLoopPair) {
+              const gR = calType === 'weekday' ? loopRightPair.wg : loopRightPair.hg;
+              const gL = calType === 'weekday' ? loopLeftPair.wg  : loopLeftPair.hg;
+              const loopName = (loopRightPair.ref.routeName || '一関中心市街地循環線');
+              loopHtml = `
+                <div class="pole-section-band">
+                  <div class="pole-section-head">
+                    <div class="pole-route-dest">${formatNaturalBreakHtml(loopName)}</div>
+                  </div>
+                  <div class="pole-loop-pair">
+                    <div class="pole-loop-col">
+                      <div class="pole-loop-sub">右回り</div>
+                      ${gR && gR.list.length ? buildTimeTableHtml(gR.list, false) : buildSuspendedHtml(calType)}
+                    </div>
+                    <div class="pole-loop-col">
+                      <div class="pole-loop-sub">左回り</div>
+                      ${gL && gL.list.length ? buildTimeTableHtml(gL.list, false) : buildSuspendedHtml(calType)}
+                    </div>
+                  </div>
+                </div>
+              `;
+            }
+            return topHtml + midHtml + loopHtml;
+          }
+
+          // パターンB：大町東型（単一行先1路線・16便以上は自動2列折り返し）または営業所型（2〜3路線・2列縦積み）
+          const pairs = hasLoopPair ? [...nonLoopPaired] : allPaired;
+          const maxCols = spec.pages === 2 ? 4 : 2;
+          const colCount = pairs.length <= 1 ? 1 : Math.min(maxCols, pairs.length);
+          const colBuckets = Array.from({ length: colCount }, () => ({ weight: 0, items: [] }));
+          pairs.forEach((pr, idx) => {
+            if (idx < colCount) {
+              colBuckets[idx].items.push(pr);
+              colBuckets[idx].weight += pr.maxCount + 4;
+            } else {
+              let minCol = colBuckets[0];
+              for (let c = 1; c < colBuckets.length; c++) {
+                if (colBuckets[c].weight < minCol.weight) minCol = colBuckets[c];
+              }
+              minCol.items.push(pr);
+              minCol.weight += pr.maxCount + 4;
+            }
+          });
+
+          const boxColsCls = colCount >= 2 ? ` cols-${colCount}` : '';
+          const allowSplit = colCount === 1;
+          const topHtml = pairs.length ? `
+            <div class="pole-top-cols${boxColsCls}">
+              ${colBuckets.map((cb) => `
+                <div class="pole-col">
+                  ${cb.items.map((pr, idx) => buildRouteBlockHtml(pr, calType, idx > 0, allowSplit)).join('')}
+                </div>
+              `).join('')}
+            </div>
+          ` : '';
+
+          let loopHtml = '';
+          if (hasLoopPair) {
+            const gR = calType === 'weekday' ? loopRightPair.wg : loopRightPair.hg;
+            const gL = calType === 'weekday' ? loopLeftPair.wg  : loopLeftPair.hg;
+            const loopName = (loopRightPair.ref.routeName || '一関中心市街地循環線');
+            loopHtml = `
+              <div class="pole-section-band">
+                <div class="pole-section-head">
+                  <div class="pole-route-dest">${formatNaturalBreakHtml(loopName)}</div>
+                </div>
+                <div class="pole-loop-pair">
+                  <div class="pole-loop-col">
+                    <div class="pole-loop-sub">右回り</div>
+                    ${gR && gR.list.length ? buildTimeTableHtml(gR.list, false) : buildSuspendedHtml(calType)}
+                  </div>
+                  <div class="pole-loop-col">
+                    <div class="pole-loop-sub">左回り</div>
+                    ${gL && gL.list.length ? buildTimeTableHtml(gL.list, false) : buildSuspendedHtml(calType)}
+                  </div>
+                </div>
               </div>
             `;
           }
 
-          const rowsHtml = g.list.map((e) => {
-            const [hh, mm] = (e.time || '00:00').split(':');
-            const hNum = Number(hh);
-            const headSym = e.destBadge || e.mark || '';
-            return `
-              <tr>
-                <td class="p-mark">${escapeHtml(headSym)}</td>
-                <td class="p-hour">${hNum}</td>
-                <td class="p-colon">：</td>
-                <td class="p-min">${escapeHtml(mm)}</td>
-              </tr>
-            `;
-          }).join('');
-
-          // 枠内凡例（病＝千厩病院経由、大＝大船渡営業所 行 など）
-          const inlineLegends = [...(g.destLegend || [])];
-          const usedMarks = new Set(g.list.map((e) => e.mark).filter(Boolean));
-          usedMarks.forEach((m) => {
-            inlineLegends.push(legendMap[m] || m);
-          });
-          const inlineLegendHtml = inlineLegends.length
-            ? `<div class="pole-inline-legend">${inlineLegends.map((l) => escapeHtml(l)).join('<br>')}</div>`
-            : '';
-
-          return `
-            <div class="pole-route-block${sepCls}">
-              ${headHtml}
-              <table class="pole-time-table"><tbody>${rowsHtml}</tbody></table>
-              ${inlineLegendHtml}
-            </div>
-          `;
+          return (topHtml + loopHtml) || '<div class="pole-suspended-msg">運行便なし</div>';
         };
 
         const buildHalfHtml = (calType, bannerText) => {
           const isW = calType === 'weekday';
-          const boxColsCls = colCount >= 2 ? ` cols-${colCount}` : '';
-          const colsHtml = colBuckets.map((cb) => `
-            <div class="pole-col">
-              ${cb.items.map((pr, idx) => buildRouteBlockHtml(pr, calType, idx > 0)).join('')}
-            </div>
-          `).join('');
           return `
             <div class="pole-half-wrap">
               <div class="pole-day-banner ${isW ? 'pole-title-weekday' : 'pole-title-holiday'}">${escapeHtml(bannerText)}</div>
-              <div class="pole-box ${isW ? 'pole-box-weekday' : 'pole-box-holiday'}${boxColsCls}">
-                ${colsHtml || '<div class="pole-suspended-msg">運行便なし</div>'}
+              <div class="pole-box ${isW ? 'pole-box-weekday' : 'pole-box-holiday'}">
+                ${buildHalfBodyHtml(calType)}
               </div>
             </div>
           `;
         };
+
+        const seasonalNoteHtml = hasSukawa
+          ? '<div class="pole-seasonal-note">※須川温泉線（季節運行便）：国道342号線が冬期間通行止めになった場合は、運行期間中でも運行を終了することがあります。</div>'
+          : '';
 
         const buildSinglePolePage = (halvesHtml, pageIdx, extraCls) => `
           <div class="sheet-preview pole-excel-mode ${extraCls}" data-page-idx="${pageIdx}">
@@ -3270,6 +3536,7 @@
                 <div class="pole-company-top">岩手県交通株式会社</div>
               </div>
               ${halvesHtml}
+              ${seasonalNoteHtml}
               <div class="pole-footer">
                 <div class="pole-footer-note">${escapeHtml(model.footer || '多少の遅れはご了承下さい')}</div>
                 ${model.revision ? `<div class="pole-footer-rev">${escapeHtml(model.revision)}</div>` : ''}
@@ -3804,8 +4071,8 @@
         const perPageCss = (pageFits || []).map((fit, idx) => {
           if (!fit) return '';
           const ratio = printPxW / (fit.targetW || 760);
-          const printScale = (fit.best || 1) * (fit.fallbackScale || 1) * ratio * 0.97;
-          const printPadY = Math.max(1.5, (fit.bestPadY || 5) * ratio * 0.96);
+          const printScale = (fit.best || 1) * (fit.fallbackScale || 1) * ratio * 0.95;
+          const printPadY = Math.max(1.5, (fit.bestPadY || 5) * ratio * 0.94);
           return `
             .sheet-preview[data-page-idx="${idx}"] .sheet-inner {
               width: 100% !important;
