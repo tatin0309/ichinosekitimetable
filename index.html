@@ -1,9 +1,19 @@
+<!--
+  ========================================================================
+  ツール名：DiaMaker（停留所時刻表 かんたん作成ツール）
+  開発拠点：岩手県交通 一関営業所
+  承認（Approved by）：舘洞 良明（Branch Manager）
+  業務監修（Senior Operations Advisor）：高橋 貞治
+  開発・制作（Author / Developer）：高橋 伸也
+  謝辞：With gratitude for years of dedicated operations management.
+  ========================================================================
+-->
 <!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>一関営業所 かんたん時刻表作成アプリ</title>
+  <title>DiaMaker｜一関営業所 停留所時刻表 かんたん作成ツール</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -386,11 +396,32 @@
 
     .edit-row {
       display: flex;
-      align-items: center;
+      flex-direction: column;
       gap: 6px;
       padding: 8px 10px;
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1.5px solid #e2e8f0;
+    }
+
+    .edit-row-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
       flex-wrap: wrap;
+    }
+
+    .edit-row-meta {
+      display: grid;
+      grid-template-columns: 1.1fr 0.8fr 1.1fr;
+      gap: 6px;
+    }
+
+    .edit-row-meta input[type="text"] {
+      padding: 5px 8px;
+      font-size: 0.82em;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
     }
 
     .edit-row.is-estimated {
@@ -409,25 +440,189 @@
       font-size: 0.84em;
     }
 
-    .edit-route-lbl {
-      flex: 1 1 160px;
-      font-size: 0.85em;
+    .dest-filter-bar {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      background: #fefce8;
+      border: 1.5px solid #fde047;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      font-size: 0.86em;
       font-weight: 800;
-      color: var(--sub);
+      color: #713f12;
     }
 
-    /* ===== 6種類用紙（A4/B4/B3 縦横）切替＆強制1ページフィット ===== */
+    .dest-filter-bar.visible {
+      display: flex;
+    }
+
+    .dest-filter-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .dest-pill-btn {
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.88em;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .dest-pill-btn.active {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #ffffff;
+    }
+
+    .dest-pill-btn.split-btn.active {
+      background: #b45309;
+      border-color: #b45309;
+      color: #ffffff;
+    }
+
+    .batch-split-chk {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84em;
+      font-weight: 800;
+      color: var(--sub);
+      cursor: pointer;
+    }
+
+    .batch-split-chk input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    .paste-opt-bar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: #f0f9ff;
+      border: 1.5px solid #7dd3fc;
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      font-size: 0.88em;
+      font-weight: 800;
+      color: #0c4a6e;
+    }
+
+    .paste-opt-bar.visible {
+      display: flex;
+    }
+
+    .paste-opt-bar input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+    }
+
+    .batch-print-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1.5px dashed var(--border);
+    }
+
+    .batch-print-bar select {
+      flex: 1 1 220px;
+      padding: 9px 10px;
+      font-size: 0.92em;
+    }
+
+    .batch-print-bar .btn {
+      flex: 0 0 auto;
+      padding: 10px 16px;
+    }
+
+    /* 2枚重ね貼り合わせガイド＆2枚目スリムヘッダー */
+    .paste-guide {
+      text-align: center;
+      font-size: 0.72em;
+      font-weight: 800;
+      color: #475569;
+      letter-spacing: 0.08em;
+      padding: 2px 0;
+    }
+
+    .paste-guide.bottom {
+      border-bottom: 1.5px dashed #64748b;
+      margin-top: 4px;
+    }
+
+    .paste-guide.top {
+      border-top: 1.5px dashed #64748b;
+      margin-bottom: 4px;
+    }
+
+    .sheet-head.slim-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      text-align: left;
+      padding-bottom: 5px;
+      margin-bottom: 8px;
+      border-bottom: 2px solid #0f172a;
+    }
+
+    .sheet-head.slim-head .sheet-stop-name {
+      font-size: 1.35em;
+    }
+
+    .sheet-head.slim-head .sheet-company {
+      font-size: 0.9em;
+      margin-top: 0;
+    }
+
+    .sheet-head.slim-head .sheet-revision {
+      font-size: 0.8em;
+      margin-top: 0;
+    }
+
+    /* ===== 用紙切替（A4/B4/A3 縦横 ＋ A4横×2枚重ね）＆強制フィット ===== */
     .paper-picker {
       display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 6px;
       margin-bottom: 12px;
     }
 
     @media (max-width: 720px) {
       .paper-picker {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
+    }
+
+    .paper-btn.paper-btn-2p {
+      grid-column: span 2;
+      border-color: #0284c7;
+      background: #f0f9ff;
+      color: #0c4a6e;
+    }
+
+    .paper-btn.paper-btn-2p.active {
+      background: #0369a1;
+      border-color: #0369a1;
+      color: #ffffff;
+    }
+
+    .paper-btn.paper-btn-2p.active small {
+      color: #e0f2fe;
     }
 
     .paper-btn {
@@ -479,19 +674,35 @@
 
     .paper-stage {
       display: flex;
-      justify-content: center;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
       background: #cbd5e1;
       padding: 14px;
       border-radius: 12px;
       overflow: auto;
     }
 
+    .sheet-page-badge {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 2px 10px;
+      border: 2px solid #0f172a;
+      border-radius: 999px;
+      font-size: 0.52em;
+      font-weight: 900;
+      vertical-align: middle;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+
     .sheet-preview {
       background: #ffffff;
-      border: 2px solid #000000;
-      box-shadow: 0 6px 22px rgba(15, 23, 42, 0.2);
-      font-family: "MS Gothic", "ＭＳ ゴシック", "BIZ UDGothic", "Yu Gothic", monospace;
-      color: #000000;
+      border: 2px solid #0f172a;
+      border-radius: 8px;
+      box-shadow: 0 6px 22px rgba(15, 23, 42, 0.16);
+      font-family: "Yu Gothic UI", "Meiryo", "Hiragino Kaku Gothic ProN", sans-serif;
+      color: #0f172a;
       position: relative;
       overflow: hidden;
       flex-shrink: 0;
@@ -499,160 +710,304 @@
 
     .sheet-inner {
       transform-origin: top left;
-      padding: 18px 22px 14px;
+      padding: 8px 10px 6px;
       width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      font-size: calc(16px * var(--sheet-scale, 1));
     }
 
-    /* 横向き用紙時は系統ブロックを最大3列で横展開し縦を圧縮 */
-    .sheet-preview.is-landscape .sheet-columns {
-      gap: 22px;
-    }
-
-    .sheet-preview.is-landscape .sheet-route-grid.multi-3 {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .sheet-time-table.two-col-split {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0 8px;
-    }
-
-    .sheet-time-table.two-col-split tbody {
-      display: contents;
-    }
-
-    .sheet-time-table.two-col-split tr {
-      display: grid;
-      grid-template-columns: 24% 30% 12% 34%;
-      border-bottom: 1px solid #444444;
-    }
-
-    .sheet-time-table.two-col-split td {
-      border-bottom: none;
-    }
-
-    .sheet-head {
-      text-align: center;
-      padding-bottom: 10px;
-      margin-bottom: 12px;
-    }
-
-    .sheet-stop-name {
-      font-size: 2.05em;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      line-height: 1.25;
-      color: #000000;
-    }
-
-    .sheet-company {
-      font-size: 1.15em;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      margin-top: 6px;
-      color: #000000;
-    }
-
-    /* ひな形準拠：左(A-I)=平日、中央(J)=広め余白、右(K-S)=土日祝 */
     .sheet-columns {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 32px;
-      align-items: start;
+      gap: 12px;
+      align-items: stretch;
+      flex: 1 1 auto;
     }
 
-    @media (max-width: 820px) {
-      .sheet-columns {
-        grid-template-columns: 1fr;
-        gap: 20px;
-      }
+    .sheet-columns.single-col {
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .sheet-half {
+      border: 2px solid #0f172a;
+      border-radius: 6px;
+      overflow: hidden;
       background: #ffffff;
+      display: flex;
+      flex-direction: column;
     }
 
-    .sheet-half-title {
-      text-align: center;
-      font-size: 1.38em;
-      font-weight: 900;
-      letter-spacing: 0.06em;
-      padding: 6px 4px 10px;
-      margin-bottom: 8px;
-      border-bottom: 2px solid #000000;
-      background: #ffffff;
-    }
-
-    /* ひな形 indexed=12 (青) / indexed=10 (赤) 準拠 */
-    .sheet-half-title.weekday {
-      color: #0033cc;
-      border-bottom-color: #0033cc;
-    }
-
-    .sheet-half-title.holiday {
-      color: #cc0000;
-      border-bottom-color: #cc0000;
-    }
-
-    /* 各サイド内の2系統並列グリッド（A-D / F-I, K-N / P-S 準拠） */
+    /* 平日・土日祝それぞれの内部を2列（2枚重ねモード時は最大4列）グリッド表記 */
     .sheet-route-grid {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+      flex: 1 1 auto;
+    }
+
+    .sheet-route-grid.cols-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+    }
+
+    .sheet-route-grid.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .sheet-route-grid.cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .sheet-route-grid.cols-2 .sheet-route-group,
+    .sheet-route-grid.cols-3 .sheet-route-group,
+    .sheet-route-grid.cols-4 .sheet-route-group {
+      border-right: 2px solid #0f172a;
+    }
+
+    .sheet-route-grid.cols-2 .sheet-route-group:nth-child(2n),
+    .sheet-route-grid.cols-3 .sheet-route-group:nth-child(3n),
+    .sheet-route-grid.cols-4 .sheet-route-group:nth-child(4n) {
+      border-right: none;
+    }
+
+    /* 複数段になる多系統停留所向け：空白ゼロの均等詰め込み縦カラム配置 */
+    .sheet-masonry-cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       align-items: start;
+      flex: 1 1 auto;
     }
 
-    .sheet-route-grid.single-col {
-      grid-template-columns: 1fr;
+    .sheet-masonry-cols.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
-    .sheet-route-group {
-      border: 2px solid #000000;
-      background: #ffffff;
+    .sheet-masonry-cols.cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
-    /* ひな形 5〜7行目 3段見出し（路線名 / 経由・補記 / 行先） */
-    .sheet-route-hdr-line {
-      padding: 5px 6px;
-      font-size: 0.92em;
+    .sheet-masonry-col {
+      display: flex;
+      flex-direction: column;
+      border-right: 1.5px solid #94a3b8;
+      height: 100%;
+    }
+
+    .sheet-masonry-col:last-child {
+      border-right: none;
+    }
+
+    /* 統合圧縮時の行先略号バッジ（モノクロ印刷でも判別しやすい黒枠角丸） */
+    .clock-dest-badge {
+      display: inline-block;
+      font-size: 0.52em;
       font-weight: 900;
-      text-align: center;
-      border-bottom: 1px solid #000000;
-      background: #ffffff;
+      line-height: 1.1;
+      padding: 1px 3px;
+      margin-left: 1px;
+      border: 1.5px solid #0f172a;
+      border-radius: 3px;
+      color: #0f172a;
+      background: #f8fafc;
+      vertical-align: super;
     }
 
-    .sheet-route-hdr-via {
-      padding: 3px 6px;
-      font-size: 0.78em;
-      font-weight: 700;
-      text-align: center;
-      border-bottom: 1px solid #000000;
-      min-height: 24px;
-      color: #111111;
+    /* ===== 特大視認性「時｜分」横並びテーブル ===== */
+    .layout-mode-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
-    .sheet-route-hdr-dest {
-      padding: 5px 6px;
-      font-size: 0.95em;
+    .layout-mode-btn {
+      border: 2px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.88em;
       font-weight: 900;
-      text-align: center;
-      border-bottom: 2px solid #000000;
-      background: #ffffff;
+      cursor: pointer;
     }
 
-    .sheet-time-table {
+    .layout-mode-btn.active {
+      background: #0284c7;
+      border-color: #0284c7;
+      color: #ffffff;
+    }
+
+    .sheet-clock-table {
       width: 100%;
       border-collapse: collapse;
       font-variant-numeric: tabular-nums;
     }
 
-    .sheet-time-table td {
-      border-bottom: 1px solid #444444;
-      padding: 4px 3px;
+    .sheet-clock-table tr {
+      border-bottom: 1.5px solid #cbd5e1;
+    }
+
+    .sheet-clock-table th.clock-hour {
+      width: 2.2em;
+      min-width: 2em;
+      background: #f1f5f9;
+      border-right: 2px solid #0f172a;
+      text-align: center;
+      font-size: 1.48em;
       font-weight: 900;
+      line-height: 1.2;
+      padding: var(--row-pad-y, 6px) 4px;
+      color: #0f172a;
+      vertical-align: middle;
+    }
+
+    .sheet-clock-table td.clock-mins {
+      padding: var(--row-pad-y, 6px) 6px;
+      line-height: 1.2;
+      vertical-align: middle;
+    }
+
+    .clock-min-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      align-items: flex-start;
+    }
+
+    .clock-min-item {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 2px;
+      font-size: 1.48em;
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+
+    .clock-min-mark {
+      font-size: 0.58em;
+      font-weight: 900;
+      color: #b91c1c;
+      vertical-align: super;
+    }
+
+    .sheet-time-table tr.hour-start td {
+      border-top: 1.5px solid #94a3b8;
+    }
+
+    .sheet-time-table tr:first-child.hour-start td {
+      border-top: none;
+    }
+
+    .sheet-head {
+      text-align: center;
+      border-bottom: 3px double #0f172a;
+      padding: 2px 0 6px;
+      margin-bottom: 8px;
+      position: relative;
+    }
+
+    .sheet-stop-name {
+      font-size: 2.75em;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      line-height: 1.12;
+      color: #0f172a;
+      white-space: nowrap;
+      display: inline-block;
+      max-width: 100%;
+    }
+
+    .sheet-half-title {
+      text-align: center;
+      font-size: 1.42em;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      padding: 6px 6px;
+      border-bottom: 3px solid #0f172a;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    .sheet-columns.single-col .sheet-half-title {
+      font-size: 2.0em;
+      letter-spacing: 0.1em;
+    }
+
+    .sheet-half-title.weekday {
+      background: #e0f2fe;
+      color: #0c4a6e;
+    }
+
+    .sheet-half-title.holiday {
+      background: #ffe4e6;
+      color: #881337;
+    }
+
+    .sheet-route-group {
+      border-bottom: 1.5px solid #94a3b8;
+      background: #ffffff;
+    }
+
+    .sheet-route-head {
+      background: #f1f5f9;
+      padding: 6px 8px;
+      font-size: 1.08em;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      border-bottom: 2px solid #0f172a;
+      text-align: center;
+      color: #0f172a;
       line-height: 1.25;
-      color: #000000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+    }
+
+    .sheet-route-name-line {
+      display: block;
+      max-width: 100%;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      line-height: 1.2;
+    }
+
+    .sheet-route-dest-pill {
+      display: inline-block;
+      max-width: 100%;
+      margin-left: 0;
+      padding: 2px 10px;
+      border: 2px solid #0f172a;
+      border-radius: 6px;
+      font-size: 0.88em;
+      font-weight: 900;
+      background: #ffffff;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      line-height: 1.2;
+    }
+
+    .nb-seg {
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .sheet-time-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sheet-time-table td {
+      border-bottom: 1px solid #e2e8f0;
+      padding: var(--row-pad-y, 4px) 2px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.15;
     }
 
     .sheet-time-table tr:last-child td {
@@ -660,83 +1015,89 @@
     }
 
     .sheet-time-table td.col-mark {
-      width: 24%;
+      width: 1.45em;
       text-align: center;
-      border-right: 1px solid #999999;
-      color: #cc0000;
-      font-size: 0.88em;
+      color: #b91c1c;
+      font-size: 0.9em;
+      padding-left: 4px;
+      padding-right: 1px;
     }
 
     .sheet-time-table td.col-h {
-      width: 30%;
+      width: 1.85em;
       text-align: right;
-      padding-right: 4px;
-      font-size: 1.25em;
+      font-size: 1.32em;
+      font-weight: 900;
+      padding-right: 1px;
     }
 
     .sheet-time-table td.col-colon {
-      width: 12%;
+      width: 0.55em;
       text-align: center;
-      font-size: 1.15em;
+      font-size: 1.2em;
+      font-weight: 900;
+      padding: 0;
     }
 
     .sheet-time-table td.col-m {
-      width: 34%;
+      width: 1.9em;
       text-align: left;
-      padding-left: 4px;
-      font-size: 1.25em;
-    }
-
-    .sheet-route-group.is-holiday-side .sheet-time-table td.col-h,
-    .sheet-route-group.is-holiday-side .sheet-time-table td.col-colon,
-    .sheet-route-group.is-holiday-side .sheet-time-table td.col-m {
-      color: #000000;
-    }
-
-    .sheet-legend {
-      margin-top: 12px;
-      font-size: 0.84em;
-      font-weight: 700;
-      color: #111111;
-      text-align: left;
-    }
-
-    /* ひな形 Row 31 準拠：中央に「多少の遅れはご了承下さい」、右下に「令和〇年〇月〇日改正」 */
-    .sheet-foot {
-      margin-top: 16px;
-      padding-top: 8px;
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: baseline;
-      gap: 10px;
-      color: #000000;
-    }
-
-    .sheet-foot-center {
-      grid-column: 2;
-      text-align: center;
-      font-size: 1.02em;
+      font-size: 1.32em;
       font-weight: 900;
-      letter-spacing: 0.04em;
+      padding-left: 1px;
+      padding-right: 4px;
     }
 
-    .sheet-foot-right {
-      grid-column: 3;
-      text-align: right;
-      font-size: 0.92em;
+    .sheet-time-table td.col-dest {
+      width: auto;
+      text-align: left;
+      font-size: 0.88em;
+      color: #334155;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding-right: 4px;
+    }
+
+    /* 長大ブロックの内部2列折り返しテーブル */
+    .sheet-time-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .sheet-time-split > .sheet-time-table:first-child {
+      border-right: 1.5px solid #cbd5e1;
+    }
+
+    .sheet-foot {
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1.5px solid #0f172a;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.85em;
       font-weight: 700;
+      color: #0f172a;
+    }
+
+    .sheet-foot-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px 14px;
+    }
+
+    .sheet-foot-note {
+      margin-left: auto;
       white-space: nowrap;
     }
 
-    @media (max-width: 720px) {
-      .sheet-foot {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-      .sheet-foot-center, .sheet-foot-right {
-        grid-column: 1;
-        text-align: center;
-      }
+    .sheet-foot-company {
+      font-weight: 900;
+      white-space: nowrap;
     }
 
     /* ===== 管理者用インスペクター（既存機能維持） ===== */
@@ -794,6 +1155,9 @@
       .left-controls,
       .action-bar,
       .no-print,
+      .app-credit,
+      .app-credit-dock,
+      .office-modal-backdrop,
       #sectionInspector {
         display: none !important;
       }
@@ -823,15 +1187,486 @@
         overflow: visible !important;
         page-break-inside: avoid !important;
         break-inside: avoid !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+
+      /* 印刷時は全面黒単色（モノクロ印刷でかすれ・つぶれ防止） */
+      .sheet-preview,
+      .sheet-preview * {
+        color: #000000 !important;
+        background: #ffffff !important;
+        background-color: #ffffff !important;
+        border-color: #000000 !important;
+        box-shadow: none !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .sheet-half-title {
+        border-bottom: 2px solid #000000 !important;
+      }
+
+      .sheet-route-head {
+        border-bottom: 1.5px solid #000000 !important;
+      }
+
+      .sheet-time-table td {
+        border-bottom: 1px solid #000000 !important;
+      }
+
+      .sheet-time-table tr.hour-start td {
+        border-top: 1.5px solid #000000 !important;
+      }
+
+      .sheet-clock-table tr {
+        border-bottom: 1.5px solid #000000 !important;
+      }
+
+      .sheet-clock-table th.clock-hour {
+        border-right: 2px solid #000000 !important;
       }
 
       .sheet-columns {
         grid-template-columns: 1fr 1fr !important;
       }
 
+      .sheet-columns.single-col {
+        grid-template-columns: 1fr !important;
+      }
+
+      .sheet-preview.print-page-break {
+        page-break-after: always !important;
+        break-after: page !important;
+      }
+
+      /* 営業所Excel形式（青枠/赤枠）は印刷時も青・赤の識別色を維持 */
+      .sheet-preview.pole-excel-mode {
+        border: none !important;
+      }
+      .sheet-preview.pole-excel-mode .pole-title-weekday {
+        color: #0000e6 !important;
+      }
+      .sheet-preview.pole-excel-mode .pole-title-holiday {
+        color: #e60000 !important;
+      }
+      .sheet-preview.pole-excel-mode .pole-box-weekday,
+      .sheet-preview.pole-excel-mode .pole-box-weekday .pole-col,
+      .sheet-preview.pole-excel-mode .pole-box-weekday .pole-route-head,
+      .sheet-preview.pole-excel-mode .pole-box-weekday .pole-route-subhead,
+      .sheet-preview.pole-excel-mode .pole-box-weekday .pole-route-stack-sep {
+        border-color: #0000e6 !important;
+      }
+      .sheet-preview.pole-excel-mode .pole-box-holiday,
+      .sheet-preview.pole-excel-mode .pole-box-holiday .pole-col,
+      .sheet-preview.pole-excel-mode .pole-box-holiday .pole-route-head,
+      .sheet-preview.pole-excel-mode .pole-box-holiday .pole-route-subhead,
+      .sheet-preview.pole-excel-mode .pole-box-holiday .pole-route-stack-sep {
+        border-color: #e60000 !important;
+      }
+
       .tag-comp {
         display: none !important;
       }
+    }
+
+    /* ===== 営業所Excel形式（1 営業所.xlsx 完全準拠：青枠/赤枠・時：分・縦2段詰め込み） ===== */
+    .sheet-preview.pole-excel-mode {
+      border-color: #cbd5e1;
+      border-radius: 4px;
+    }
+
+    .pole-header {
+      margin-bottom: 6px;
+    }
+
+    .pole-stop-name {
+      font-size: 1.05em;
+      font-weight: 800;
+      color: #0f172a;
+      text-align: left;
+      line-height: 1.25;
+    }
+
+    .pole-company-top {
+      font-size: 1.0em;
+      font-weight: 700;
+      color: #0f172a;
+      text-align: right;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .pole-grid-halves {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 14px;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    .pole-grid-halves.single-col {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pole-half-wrap {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .pole-day-banner {
+      font-size: 1.38em;
+      font-weight: 900;
+      line-height: 1.2;
+      padding: 2px 4px 5px;
+      text-align: justify;
+      text-align-last: justify;
+      white-space: nowrap;
+      letter-spacing: 0.08em;
+    }
+
+    .pole-title-weekday {
+      color: #0000e6;
+    }
+
+    .pole-title-holiday {
+      color: #e60000;
+    }
+
+    .pole-box {
+      flex: 1 1 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      border: 2.5px solid #0000e6;
+      background: #ffffff;
+      min-height: 0;
+    }
+
+    .pole-box.cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pole-box.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .pole-box.cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .pole-box-weekday {
+      border-color: #0000e6;
+    }
+
+    .pole-box-holiday {
+      border-color: #e60000;
+    }
+
+    .pole-col {
+      display: flex;
+      flex-direction: column;
+      border-right: 2px solid #0000e6;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .pole-box-holiday .pole-col {
+      border-right-color: #e60000;
+    }
+
+    .pole-box-holiday .pole-route-head,
+    .pole-box-holiday .pole-route-subhead,
+    .pole-box-holiday .pole-route-stack-sep {
+      border-color: #e60000;
+    }
+
+    .pole-col:last-child {
+      border-right: none;
+    }
+
+    .pole-route-block {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pole-route-stack-sep {
+      border-top: 2px solid #0000e6;
+      margin-top: 4px;
+    }
+
+    .pole-route-head {
+      text-align: center;
+      padding: 5px 4px 4px;
+      border-bottom: 2px solid #0000e6;
+      color: #0f172a;
+      line-height: 1.22;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .pole-route-name {
+      font-size: 0.96em;
+      font-weight: 800;
+      word-break: keep-all;
+    }
+
+    .pole-route-via {
+      font-size: 0.92em;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .pole-route-dest {
+      font-size: 1.04em;
+      font-weight: 900;
+      word-break: keep-all;
+    }
+
+    .pole-route-subhead {
+      text-align: center;
+      padding: 3px 4px;
+      border-bottom: 2px solid #0000e6;
+      font-size: 0.92em;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .pole-time-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pole-time-table td {
+      padding: var(--row-pad-y, 3.5px) 1px;
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.15;
+      vertical-align: middle;
+    }
+
+    .pole-time-table td.p-mark {
+      width: 1.35em;
+      text-align: center;
+      font-size: 1.05em;
+      font-weight: 900;
+      padding-left: 3px;
+    }
+
+    .pole-time-table td.p-hour {
+      width: 1.65em;
+      text-align: right;
+      font-size: 1.38em;
+      padding-right: 1px;
+    }
+
+    .pole-time-table td.p-colon {
+      width: 0.65em;
+      text-align: center;
+      font-size: 1.25em;
+    }
+
+    .pole-time-table td.p-min {
+      width: 1.85em;
+      text-align: left;
+      font-size: 1.38em;
+      padding-left: 1px;
+    }
+
+    .pole-inline-legend {
+      text-align: center;
+      font-size: 0.86em;
+      font-weight: 900;
+      color: #0f172a;
+      padding: 8px 4px 4px;
+      line-height: 1.25;
+    }
+
+    .pole-suspended-msg {
+      text-align: center;
+      font-size: 0.88em;
+      font-weight: 900;
+      color: #0f172a;
+      padding: 12px 4px;
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+
+    .pole-footer {
+      margin-top: 8px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85em;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .pole-footer-note {
+      grid-column: 2;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .pole-footer-rev {
+      grid-column: 3;
+      justify-self: end;
+      border: 1.5px solid #0f172a;
+      padding: 2px 10px;
+      white-space: nowrap;
+      font-weight: 800;
+    }
+
+    /* ===== 営業所設定ボタン・モーダル（他営業所水平展開対応） ===== */
+    .office-btn {
+      border: 2px solid #94a3b8;
+      background: #1e293b;
+      color: #f1f5f9;
+      font-size: 0.85em;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .office-btn:hover {
+      background: #334155;
+      border-color: #cbd5e1;
+    }
+
+    .office-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .office-modal-backdrop.open {
+      display: flex;
+    }
+
+    .office-modal {
+      background: #ffffff;
+      color: var(--text);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 480px;
+      padding: 22px 24px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.35);
+      border: 2px solid var(--border);
+    }
+
+    .office-modal h2 {
+      margin: 0 0 8px;
+      font-size: 1.15em;
+    }
+
+    .office-modal p {
+      margin: 0 0 14px;
+      font-size: 0.88em;
+      color: var(--sub);
+    }
+
+    .office-modal-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    /* ===== 画面末端 クレジットタブ（印刷非表示） ===== */
+    footer.app-credit-dock {
+      max-width: 1480px;
+      margin: 12px auto 28px;
+      padding: 0 18px;
+    }
+
+    .credit-tab {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+      overflow: hidden;
+    }
+
+    .credit-tab summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 11px 18px;
+      font-size: 0.86em;
+      font-weight: 800;
+      color: var(--sub);
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      user-select: none;
+    }
+
+    .credit-tab summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .credit-tab summary:hover {
+      background: #f1f5f9;
+      color: var(--text);
+    }
+
+    .credit-tab summary .credit-tab-arrow {
+      font-size: 0.85em;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+    }
+
+    .credit-tab[open] summary {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .credit-tab[open] summary .credit-tab-arrow {
+      transform: rotate(180deg);
+    }
+
+    .credit-tab-body {
+      padding: 16px 20px;
+      font-size: 0.86em;
+      color: var(--text);
+    }
+
+    .credit-list {
+      display: grid;
+      grid-template-columns: max-content 1fr;
+      gap: 6px 18px;
+      margin: 0;
+    }
+
+    .credit-list dt {
+      font-weight: 800;
+      color: var(--sub);
+    }
+
+    .credit-list dd {
+      margin: 0;
+      font-weight: 600;
+    }
+
+    .credit-gratitude {
+      margin: 12px 0 0;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.92em;
+      font-style: italic;
+      color: var(--muted);
     }
   </style>
   <!-- Excel (.xlsx) 出力・読み込み & PDF解析ライブラリ -->
@@ -843,13 +1678,14 @@
 <body>
   <header class="app-header">
     <div class="brand">
-      <h1>🚌 一関営業所 かんたん時刻表作成アプリ</h1>
+      <h1 id="appBrandTitle">🚌 DiaMaker｜<span id="headerOfficeName">一関営業所</span> 停留所時刻表 かんたん作成ツール</h1>
       <p>3ステップでバス停時刻表を作成・改定・印刷・Excel保存（料金表PDF抜け停補完対応）</p>
     </div>
     <div class="header-controls">
       <button type="button" id="tabCreator" class="mode-tab active">① かんたん時刻表作成</button>
       <button type="button" id="tabInspector" class="mode-tab">② PDF/Excel構造確認</button>
       <button type="button" id="btnExtraLarge" class="font-btn" aria-pressed="false">🔍 文字を大きく</button>
+      <button type="button" id="btnOfficeSettings" class="office-btn no-print">⚙️ 営業所設定</button>
     </div>
   </header>
 
@@ -930,30 +1766,58 @@
         <!-- 右ペイン：ステップ3（出力ボタン＆標準様式プレビュー） -->
         <div class="right-preview">
           <div class="step-card no-print" style="margin-bottom:14px;">
-            <h2 class="step-title"><span class="step-num">3</span>用紙をえらんで印刷・Excel保存（強制1枚フィット）</h2>
-            <div class="paper-picker" id="paperPicker" role="group" aria-label="印刷用紙サイズ選択">
-              <button type="button" class="paper-btn" data-paper="A4-portrait">A4 縦<small>210×297mm</small></button>
-              <button type="button" class="paper-btn" data-paper="A4-landscape">A4 横<small>297×210mm</small></button>
-              <button type="button" class="paper-btn active" data-paper="B4-portrait">B4 縦<small>257×364mm</small></button>
-              <button type="button" class="paper-btn" data-paper="B4-landscape">B4 横<small>364×257mm</small></button>
-              <button type="button" class="paper-btn" data-paper="B3-portrait">B3 縦<small>364×515mm</small></button>
-              <button type="button" class="paper-btn" data-paper="B3-landscape">B3 横<small>515×364mm</small></button>
+            <h2 class="step-title"><span class="step-num">3</span>用紙・表記をえらんで印刷・Excel保存（強制1枚フィット）</h2>
+            <div class="layout-mode-bar" id="layoutModeBar" role="group" aria-label="時刻表の表示形式">
+              <button type="button" class="layout-mode-btn active" data-lmode="clock">🔤 特大文字（時｜分・基準）</button>
+              <button type="button" class="layout-mode-btn" data-lmode="vertical">📋 営業所Excel形式（青枠/赤枠・時：分）</button>
             </div>
+            <div class="paper-picker" id="paperPicker" role="group" aria-label="印刷用紙サイズ選択">
+              <button type="button" class="paper-btn" data-paper="A4-portrait">A4 縦<small>210×297mm (1枚)</small></button>
+              <button type="button" class="paper-btn" data-paper="A4-landscape">A4 横<small>297×210mm (1枚)</small></button>
+              <button type="button" class="paper-btn paper-btn-2p" data-paper="A4-landscape-2p">📑 A4 横×2枚重ね（平日/休日 分割）<small>駅・循環線など複数路線クロス向け・特大視認性</small></button>
+              <button type="button" class="paper-btn active" data-paper="B4-portrait">B4 縦<small>257×364mm (1枚)</small></button>
+              <button type="button" class="paper-btn" data-paper="B4-landscape">B4 横<small>364×257mm (1枚)</small></button>
+              <button type="button" class="paper-btn" data-paper="A3-portrait">A3 縦<small>297×420mm (1枚)</small></button>
+              <button type="button" class="paper-btn" data-paper="A3-landscape">A3 横<small>420×297mm (1枚)</small></button>
+            </div>
+            <div id="destFilterBar" class="dest-filter-bar">
+              <div id="destFilterHeading">🧭 行先（上り／下りポール）ごとの分別：</div>
+              <div id="destFilterBtns" class="dest-filter-btns"></div>
+            </div>
+            <label id="compactOptBar" class="paste-opt-bar visible" style="background:#f0fdf4;border-color:#86efac;color:#14532d;">
+              <input type="checkbox" id="chkCompactMerge" checked>
+              <span>🗜️ 同路線・同方面を統合圧縮（行先略号付き＆空白ゼロ詰め込みで文字特大化）</span>
+            </label>
+            <label id="pasteOptBar" class="paste-opt-bar">
+              <input type="checkbox" id="chkSlim2ndHeader" checked>
+              <span>📎 上下貼り合わせガイドを表示（2枚目の駅名ヘッダーは自動で省略されます）</span>
+            </label>
             <div id="paperFitStatus" class="paper-fit-status">
               <span>📄 用紙：B4 縦（257×364mm）</span>
-              <span>強制1枚フィット待機中</span>
+              <span>平日/休日 各2列表記・自動フィット待機中</span>
             </div>
             <div class="action-bar" style="margin-bottom:0;align-items:center;">
-              <button type="button" id="btnPrintSheet" class="btn btn-primary" disabled>🖨️ この用紙で1枚に印刷</button>
+              <button type="button" id="btnPrintSheet" class="btn btn-primary" disabled>🖨️ このバス停を印刷</button>
               <button type="button" id="btnExportExcel" class="btn btn-success" disabled>📊 この用紙設定で Excel (.xlsx) 保存</button>
+            </div>
+            <div class="batch-print-bar">
+              <select id="batchRouteSelect" aria-label="一括印刷する路線を選択">
+                <option value="">一括印刷する路線をえらぶ...</option>
+              </select>
+              <label class="batch-split-chk">
+                <input type="checkbox" id="chkBatchSplitDest" checked>
+                <span>行先(上り/下り)ごとに別シート</span>
+              </label>
+              <button type="button" id="btnBatchPrintRoute" class="btn btn-warn" disabled>📚 路線まるごと一括印刷</button>
             </div>
           </div>
 
-          <div class="paper-stage">
+          <div id="paperStage" class="paper-stage">
             <div id="sheetPreview" class="sheet-preview">
               <div style="padding:48px 20px;text-align:center;color:var(--muted);font-weight:700;">
                 左の「1. バス停をえらぶ」から作成したいバス停をクリックすると、<br>
-                ここに選択した用紙（A4/B4/B3 縦横）1枚に収まる公式デザインで表示されます。
+                平日・休日とも2列表記で大きく見やすく表示されます。<br>
+                複数路線が交差するバス停は自動で「A4横×2枚重ね」表示になります。
               </div>
             </div>
           </div>
@@ -990,6 +1854,46 @@
     </section>
   </main>
 
+  <!-- 画面末端：クレジットタブ（@media print では非表示） -->
+  <footer class="app-credit-dock no-print" aria-label="クレジット情報">
+    <details class="credit-tab">
+      <summary>
+        <span>ℹ️ クレジット・開発情報（DiaMaker）</span>
+        <span class="credit-tab-arrow" aria-hidden="true">▼</span>
+      </summary>
+      <div class="credit-tab-body">
+        <dl class="credit-list">
+          <dt>ツール名</dt>
+          <dd>DiaMaker（停留所時刻表 かんたん作成ツール）</dd>
+          <dt>開発拠点</dt>
+          <dd>岩手県交通 一関営業所</dd>
+          <dt>承認（Approved by）</dt>
+          <dd>舘洞 良明（Branch Manager）</dd>
+          <dt>業務監修（Senior Operations Advisor）</dt>
+          <dd>高橋 貞治</dd>
+          <dt>開発・制作（Author / Developer）</dt>
+          <dd>高橋 伸也</dd>
+        </dl>
+        <p class="credit-gratitude">謝辞：With gratitude for years of dedicated operations management.</p>
+      </div>
+    </details>
+  </footer>
+
+  <!-- 営業所設定モーダル（印刷非表示） -->
+  <div id="officeSettingsModal" class="office-modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="officeModalTitle">
+    <div class="office-modal">
+      <h2 id="officeModalTitle">⚙️ 営業所名の設定</h2>
+      <p>画面上に表示する営業所名を変更できます（他営業所への展開用設定）。保存すると次回起動時も引き継がれます。</p>
+      <label class="field-lbl" for="inputOfficeName">表示する営業所名</label>
+      <input type="text" id="inputOfficeName" placeholder="例: 一関営業所、盛岡営業所、千厩バスターミナル">
+      <div class="office-modal-actions">
+        <button type="button" id="btnResetOfficeName" class="btn btn-sub btn-sm">初期値に戻す</button>
+        <button type="button" id="btnCancelOfficeSettings" class="btn btn-sub btn-sm">キャンセル</button>
+        <button type="button" id="btnSaveOfficeSettings" class="btn btn-primary btn-sm">保存する</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (() => {
       'use strict';
@@ -1000,14 +1904,55 @@
       }
 
       const WORK_STORAGE_KEY = 'ichinoseki_timetable_edits_v1';
+      const APP_SETTINGS_STORAGE_KEY = 'diamaker_app_settings_v1';
+
+      // 他営業所への水平展開を前提としたアプリ基本設定（デフォルト値）
+      const DEFAULT_APP_SETTINGS = {
+        toolName: 'DiaMaker',
+        toolSubtitle: '停留所時刻表 かんたん作成ツール',
+        officeName: '一関営業所'
+      };
+
+      function loadAppSettings() {
+        try {
+          const raw = localStorage.getItem(APP_SETTINGS_STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : {};
+          const officeName = (parsed && typeof parsed.officeName === 'string' && parsed.officeName.trim())
+            ? parsed.officeName.trim()
+            : DEFAULT_APP_SETTINGS.officeName;
+          return { ...DEFAULT_APP_SETTINGS, officeName };
+        } catch (_) {
+          return { ...DEFAULT_APP_SETTINGS };
+        }
+      }
+
+      function saveAppSettings(settings) {
+        try {
+          localStorage.setItem(APP_SETTINGS_STORAGE_KEY, JSON.stringify({
+            officeName: settings.officeName
+          }));
+        } catch (_) {}
+      }
+
+      function applyAppSettings(settings) {
+        const office = (settings && settings.officeName && settings.officeName.trim())
+          ? settings.officeName.trim()
+          : DEFAULT_APP_SETTINGS.officeName;
+        const headerOfficeEl = document.getElementById('headerOfficeName');
+        if (headerOfficeEl) {
+          headerOfficeEl.textContent = office;
+        }
+        document.title = `${DEFAULT_APP_SETTINGS.toolName}｜${office} ${DEFAULT_APP_SETTINGS.toolSubtitle}`;
+      }
 
       const PAPER_SPECS = {
-        'A4-portrait':  { label: 'A4 縦', wMm: 210, hMm: 297, marginMm: 8,  orient: 'portrait',  excelPaper: 9  },
-        'A4-landscape': { label: 'A4 横', wMm: 297, hMm: 210, marginMm: 8,  orient: 'landscape', excelPaper: 9  },
-        'B4-portrait':  { label: 'B4 縦', wMm: 257, hMm: 364, marginMm: 10, orient: 'portrait',  excelPaper: 12 },
-        'B4-landscape': { label: 'B4 横', wMm: 364, hMm: 257, marginMm: 10, orient: 'landscape', excelPaper: 12 },
-        'B3-portrait':  { label: 'B3 縦', wMm: 364, hMm: 515, marginMm: 12, orient: 'portrait',  excelPaper: 8  },
-        'B3-landscape': { label: 'B3 横', wMm: 515, hMm: 364, marginMm: 12, orient: 'landscape', excelPaper: 8  }
+        'A4-portrait':     { label: 'A4 縦', wMm: 210, hMm: 297, marginMm: 8,  orient: 'portrait',  excelPaper: 9,  pages: 1 },
+        'A4-landscape':    { label: 'A4 横', wMm: 297, hMm: 210, marginMm: 8,  orient: 'landscape', excelPaper: 9,  pages: 1 },
+        'A4-landscape-2p': { label: 'A4 横×2枚（平日/休日）', wMm: 297, hMm: 210, marginMm: 8, orient: 'landscape', excelPaper: 9, pages: 2 },
+        'B4-portrait':     { label: 'B4 縦', wMm: 257, hMm: 364, marginMm: 10, orient: 'portrait',  excelPaper: 12, pages: 1 },
+        'B4-landscape':    { label: 'B4 横', wMm: 364, hMm: 257, marginMm: 10, orient: 'landscape', excelPaper: 12, pages: 1 },
+        'A3-portrait':     { label: 'A3 縦', wMm: 297, hMm: 420, marginMm: 10, orient: 'portrait',  excelPaper: 8,  pages: 1 },
+        'A3-landscape':    { label: 'A3 横', wMm: 420, hMm: 297, marginMm: 10, orient: 'landscape', excelPaper: 8,  pages: 1 }
       };
 
       const state = {
@@ -1018,17 +1963,69 @@
         stopHasComplement: new Set(),
         selectedStopId: '',
         editCal: 'weekday', // 'weekday' | 'holiday'
+        layoutMode: 'clock', // 'clock' (時｜分 特大文字) | 'vertical' (縦1列)
         paperKey: 'B4-portrait',
-        lastFitScale: 1,
+        preferredSinglePaper: 'B4-portrait',
+        autoSwitched2p: false,
+        slim2ndHeader: true,
+        compactMerge: true,
+        destFilterMode: 'ALL', // 'SPLIT' (行先ごとに別シート) | 'ALL' (すべてまとめ) | 具体的な行先キー
+        pageFits: [],
         edits: loadEdits(),  // { [stopId]: { title, revision, footer, weekday: [...], holiday: [...] } }
         extraLarge: false
       };
+
+      function setActivePaperKey(paperKey) {
+        state.paperKey = paperKey;
+        document.querySelectorAll('#paperPicker .paper-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.paper === paperKey);
+        });
+        const pasteBar = document.getElementById('pasteOptBar');
+        if (pasteBar) {
+          pasteBar.classList.toggle('visible', paperKey === 'A4-landscape-2p');
+        }
+      }
+
+      // 駅・循環線・複数路線クロス停留所かどうかを判定（A4横×2枚重ね推奨判定）
+      function isMultiRouteCrossStop(model) {
+        if (!model) return false;
+        const wGroups = groupByRoute(model.weekday || []);
+        const hGroups = groupByRoute(model.holiday || []);
+        const totalGroups = wGroups.length + hGroups.length;
+        const hasLoop = [...wGroups, ...hGroups].some((g) => /循環/.test(g.routeName));
+        return wGroups.length >= 3 || hGroups.length >= 3 || totalGroups >= 5 || (hasLoop && totalGroups >= 3);
+      }
+
+      // 一関営業所の時刻表から除外する路線判定（中田団地線は別ポール扱いのため除外）
+      function isExcludedRouteForStop(stopId, routeName) {
+        return stopId === 'ichinoseki_depot' && /中田/.test(String(routeName || ''));
+      }
 
       function loadEdits() {
         try {
           const raw = localStorage.getItem(WORK_STORAGE_KEY);
           const obj = raw ? JSON.parse(raw) : {};
-          return obj && typeof obj === 'object' ? obj : {};
+          if (!obj || typeof obj !== 'object') return {};
+          // 既存の作業キャッシュに一関営業所の中田団地線・旧竹山の循環線が残っている場合も除去
+          if (obj.ichinoseki_depot) {
+            ['weekday', 'holiday'].forEach((cal) => {
+              if (Array.isArray(obj.ichinoseki_depot[cal])) {
+                obj.ichinoseki_depot[cal] = obj.ichinoseki_depot[cal].filter(
+                  (item) => !isExcludedRouteForStop('ichinoseki_depot', item && item.routeName)
+                );
+              }
+            });
+          }
+          if (obj.takeyama) {
+            ['weekday', 'holiday'].forEach((cal) => {
+              if (Array.isArray(obj.takeyama[cal])) {
+                obj.takeyama[cal] = obj.takeyama[cal].filter(
+                  (item) => !/循環/.test(String((item && item.routeName) || ''))
+                );
+              }
+            });
+          }
+          return obj;
         } catch (_) {
           return {};
         }
@@ -1097,6 +2094,7 @@
             const r = state.routeMap.get(t.route_id);
             const rName = r ? r.route_name : '';
             (t.stop_times || []).forEach((st) => {
+              if (isExcludedRouteForStop(st.stop_id, rName)) return;
               if (!state.stopRoutesMap.has(st.stop_id)) state.stopRoutesMap.set(st.stop_id, new Set());
               if (rName) state.stopRoutesMap.get(st.stop_id).add(rName);
               if (st.complemented || st.estimated) state.stopHasComplement.add(st.stop_id);
@@ -1104,8 +2102,9 @@
           });
 
           const m = master.meta || {};
+          const exCnt = m.excluded_legacy_count || 0;
           ribbon.innerHTML = `
-            <span>✅ 読込完了：全 <strong>${m.total_stops || 0}</strong> 停留所（うち料金表PDF新規補完 <strong>${m.complemented_stop_count || 0}</strong> 停・途中停按分補完 <strong>${m.complemented_trip_count || 0}</strong> 便）</span>
+            <span>✅ 三角料金表基準：全 <strong>${m.total_stops || 0}</strong> 停留所（三角料金表 <strong>${m.fare_base_stop_count || m.total_stops || 0}</strong> 停・旧停除外 <strong>${exCnt}</strong> 件・途中停按分 <strong>${m.complemented_trip_count || 0}</strong> 便）</span>
             <span style="font-size:0.85em;">現行基準ダイヤ: ${escapeHtml(m.revision_date || '-')}</span>
           `;
 
@@ -1121,10 +2120,15 @@
 
       function populateRouteFilter() {
         const sel = document.getElementById('routeFilter');
+        const batchSel = document.getElementById('batchRouteSelect');
         const names = Array.from(new Set((state.master.routes || []).map((r) => r.route_name).filter(Boolean)))
           .sort((a, b) => a.localeCompare(b, 'ja'));
         sel.innerHTML = '<option value="ALL">すべての路線を表示</option>' +
           names.map((n) => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+        if (batchSel) {
+          batchSel.innerHTML = '<option value="">一括印刷する路線をえらぶ...</option>' +
+            names.map((n) => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+        }
       }
 
       function renderStopList() {
@@ -1149,10 +2153,10 @@
           return;
         }
 
-        box.innerHTML = filtered.slice(0, 120).map((s) => {
+        box.innerHTML = filtered.map((s) => {
           const selCls = s.id === state.selectedStopId ? 'selected' : '';
           const compTag = state.stopHasComplement.has(s.id)
-            ? `<span class="tag-comp">${s.complemented ? '料金表補完' : '途中停補完あり'}</span>`
+            ? `<span class="tag-comp">${s.complemented ? '三角料金表補完' : '途中停補完あり'}</span>`
             : '';
           return `
             <button type="button" class="stop-opt ${selCls}" data-sid="${escapeHtml(s.id)}">
@@ -1193,6 +2197,7 @@
           if (!time) return;
 
           const route = state.routeMap.get(trip.route_id) || {};
+          if (isExcludedRouteForStop(stopId, route.route_name)) return;
           const lastStop = state.stopMap.get(stList[stList.length - 1].stop_id);
           const destName = lastStop ? lastStop.name : '';
           const flags = trip.exclude_flags || [];
@@ -1226,7 +2231,7 @@
         holiday.sort((a, b) => toMin(a.time) - toMin(b.time));
 
         return {
-          title: `「 ${stop ? stop.name : stopId} 」停留所`,
+          title: (stop && stop.sheet_title) ? stop.sheet_title : `「 ${stop ? stop.name : stopId} 」停留所`,
           revision: toReiwaDateLabel(state.master.meta && state.master.meta.revision_date),
           footer: '多少の遅れはご了承下さい',
           weekday,
@@ -1242,6 +2247,141 @@
         return state.edits[state.selectedStopId];
       }
 
+      // ============================================================
+      // 行先（上り／下りポール・循環線 右回り／左回り）・一関駅前4のりば分別ロジック
+      // ============================================================
+      const ICHINOSEKI_STATION_PLATFORMS = [
+        { key: 'PLAT_5',    label: '5番のりば' },
+        { key: 'PLAT_6',    label: '6番のりば' },
+        { key: 'PLAT_7',    label: '7番のりば' },
+        { key: 'PLAT_9_10', label: '9・10番のりば（共同使用）' }
+      ];
+
+      function getIchinosekiStationPlatformKey(e) {
+        const rName = String(e.routeName || '').trim();
+        const dName = String(e.destName || '').trim();
+        // 5番のりば：大船渡一関線・気仙沼一関線
+        if (/大船渡|気仙沼/.test(rName) || /大船渡|気仙沼/.test(dName)) {
+          return 'PLAT_5';
+        }
+        // 7番のりば：一関営業所行（駅線・本郷線・沖線復路）、中田団地線
+        if (/一関営業所/.test(dName) || /営業所・一関駅|中田/.test(rName) || /中田市営アパート/.test(dName)) {
+          return 'PLAT_7';
+        }
+        // 6番のりば：本郷線（千厩BT行）、関ヶ丘線
+        if (/本郷|関ヶ丘|関が丘/.test(rName) || /千厩|関ヶ丘|関が丘/.test(dName)) {
+          return 'PLAT_6';
+        }
+        // 9・10番のりば（共同使用）：厳美渓・瑞山・須川温泉線、沖線（清明支援行）、一関平泉線、磐井・南光病院線、循環線
+        return 'PLAT_9_10';
+      }
+
+      function getDestBucketKey(e) {
+        const rName = String(e.routeName || '').trim();
+        const dName = String(e.destName || '行先未設定').trim();
+        const vName = String(e.viaName || '').trim();
+        if (/循環/.test(rName) && vName) {
+          return `循環線・${vName}（${dName}）`;
+        }
+        return vName ? `${vName}（${dName}）` : dName;
+      }
+
+      function getDestBucketsForModel(model, stopId = state.selectedStopId) {
+        if (!model) return [];
+
+        // 一関駅前は 5番 / 6番 / 7番 / 9・10番（共同使用）の4つのりばに固定分別
+        if (stopId === 'ichinoseki_sta') {
+          const map = new Map(
+            ICHINOSEKI_STATION_PLATFORMS.map((p) => [
+              p.key,
+              { key: p.key, label: p.label, isPlatform: true, weekday: [], holiday: [] }
+            ])
+          );
+          const addPlat = (cal, list) => {
+            (list || []).forEach((e) => {
+              const key = getIchinosekiStationPlatformKey(e);
+              map.get(key)[cal].push(e);
+            });
+          };
+          addPlat('weekday', model.weekday);
+          addPlat('holiday', model.holiday);
+          return Array.from(map.values()).filter((b) => (b.weekday.length + b.holiday.length) > 0);
+        }
+
+        const map = new Map();
+        const add = (cal, list) => {
+          (list || []).forEach((e) => {
+            const key = getDestBucketKey(e);
+            if (!map.has(key)) {
+              map.set(key, { key, label: key, isPlatform: false, weekday: [], holiday: [] });
+            }
+            map.get(key)[cal].push(e);
+          });
+        };
+        add('weekday', model.weekday);
+        add('holiday', model.holiday);
+        return Array.from(map.values());
+      }
+
+      function buildSubModelForBucket(model, bucket) {
+        return {
+          ...model,
+          title: bucket.isPlatform ? `${model.title}　${bucket.label}` : model.title,
+          destSubLabel: bucket.label,
+          platformLabel: bucket.isPlatform ? bucket.label : '',
+          weekday: bucket.weekday,
+          holiday: bucket.holiday
+        };
+      }
+
+      function renderDestFilterBar() {
+        const bar = document.getElementById('destFilterBar');
+        const btnWrap = document.getElementById('destFilterBtns');
+        const model = getActiveModel();
+        if (!bar || !btnWrap || !model) {
+          if (bar) bar.classList.remove('visible');
+          return;
+        }
+        const isTerminal = state.selectedStopId === 'ichinoseki_sta';
+        const buckets = getDestBucketsForModel(model, state.selectedStopId);
+        if (buckets.length <= 1) {
+          bar.classList.remove('visible');
+          state.destFilterMode = 'ALL';
+          return;
+        }
+
+        bar.classList.add('visible');
+        const headingEl = document.getElementById('destFilterHeading');
+        if (headingEl) {
+          headingEl.textContent = isTerminal
+            ? '🧭 のりばごとの分別（5番・6番・7番・9/10番共同使用）：'
+            : '🧭 行先（上り／下りポール）ごとの分別：';
+        }
+        const splitLabel = isTerminal
+          ? `📑 のりばごとに分ける（${buckets.length}枚）`
+          : `📑 行先ごとに分ける（${buckets.length}枚）`;
+        const btns = [
+          `<button type="button" class="dest-pill-btn split-btn ${state.destFilterMode === 'SPLIT' ? 'active' : ''}" data-dmode="SPLIT">${splitLabel}</button>`,
+          `<button type="button" class="dest-pill-btn ${state.destFilterMode === 'ALL' ? 'active' : ''}" data-dmode="ALL">📋 すべてまとめる</button>`,
+          ...buckets.map((b) =>
+            `<button type="button" class="dest-pill-btn ${state.destFilterMode === b.key ? 'active' : ''}" data-dmode="${escapeHtml(b.key)}">🚌 ${escapeHtml(b.label)} のみ</button>`
+          )
+        ];
+        btnWrap.innerHTML = btns.join('');
+        btnWrap.querySelectorAll('.dest-pill-btn').forEach((btn) => {
+          btn.onclick = () => {
+            state.destFilterMode = btn.dataset.dmode;
+            // 単一行先または行先/のりばごとに分ける場合は1シート＝1枚が見やすいため1枚モードへ自動調整
+            if (state.destFilterMode !== 'ALL' && state.paperKey === 'A4-landscape-2p') {
+              state.autoSwitched2p = false;
+              setActivePaperKey(state.preferredSinglePaper || 'B4-portrait');
+            }
+            renderDestFilterBar();
+            renderSheetPreview();
+          };
+        });
+      }
+
       function selectStopForEdit(stopId) {
         state.selectedStopId = stopId;
         renderStopList();
@@ -1251,6 +2391,29 @@
         document.getElementById('editFooterNote').value = model.footer;
         document.getElementById('btnPrintSheet').disabled = false;
         document.getElementById('btnExportExcel').disabled = false;
+
+        // 一関駅前は4つのりば（5番・6番・7番・9/10番共同使用）に自動分別、その他複数行先停留所は行先ごとに自動分別
+        const buckets = getDestBucketsForModel(model, stopId);
+        if (buckets.length >= 2) {
+          state.destFilterMode = 'SPLIT';
+          state.autoSwitched2p = false;
+          if (state.paperKey === 'A4-landscape-2p') {
+            setActivePaperKey(state.preferredSinglePaper || 'B4-portrait');
+          }
+        } else {
+          state.destFilterMode = 'ALL';
+          if (isMultiRouteCrossStop(model)) {
+            state.autoSwitched2p = true;
+            setActivePaperKey('A4-landscape-2p');
+          } else {
+            state.autoSwitched2p = false;
+            if (state.paperKey === 'A4-landscape-2p') {
+              setActivePaperKey(state.preferredSinglePaper || 'B4-portrait');
+            }
+          }
+        }
+
+        renderDestFilterBar();
         renderEditorRows();
         renderSheetPreview();
       }
@@ -1268,21 +2431,25 @@
 
         listEl.innerHTML = rows.map((r, idx) => `
           <div class="edit-row ${r.estimated ? 'is-estimated' : ''}" data-idx="${idx}">
-            <input type="time" class="in-time" value="${escapeHtml(r.time)}">
-            <button type="button" class="btn btn-outline btn-sm btn-m1" title="1分早める">-1</button>
-            <button type="button" class="btn btn-outline btn-sm btn-p1" title="1分遅らせる">+1</button>
-            <select class="note-sel">
-              <option value="" ${r.mark === '' ? 'selected' : ''}>記号なし</option>
-              <option value="休" ${r.mark === '休' ? 'selected' : ''}>休 (休校日運休)</option>
-              <option value="▲" ${r.mark === '▲' ? 'selected' : ''}>▲ (須川運休)</option>
-              <option value="★" ${r.mark === '★' ? 'selected' : ''}>★ (代替便)</option>
-              <option value="岩" ${r.mark === '岩' ? 'selected' : ''}>岩 (岩高経由)</option>
-            </select>
-            <span class="edit-route-lbl">
-              ${escapeHtml(r.routeName)} / ${escapeHtml(r.destName)}
+            <div class="edit-row-top">
+              <input type="time" class="in-time" value="${escapeHtml(r.time)}">
+              <button type="button" class="btn btn-outline btn-sm btn-m1" title="1分早める">-1</button>
+              <button type="button" class="btn btn-outline btn-sm btn-p1" title="1分遅らせる">+1</button>
+              <select class="note-sel">
+                <option value="" ${r.mark === '' ? 'selected' : ''}>記号なし</option>
+                <option value="休" ${r.mark === '休' ? 'selected' : ''}>休 (休校日運休)</option>
+                <option value="▲" ${r.mark === '▲' ? 'selected' : ''}>▲ (須川運休)</option>
+                <option value="★" ${r.mark === '★' ? 'selected' : ''}>★ (代替便)</option>
+                <option value="岩" ${r.mark === '岩' ? 'selected' : ''}>岩 (岩高経由)</option>
+              </select>
               ${r.estimated ? '<span class="tag-comp">補完(推定)</span>' : ''}
-            </span>
-            <button type="button" class="btn btn-danger btn-sm btn-del">削除</button>
+              <button type="button" class="btn btn-danger btn-sm btn-del" style="margin-left:auto;">削除</button>
+            </div>
+            <div class="edit-row-meta">
+              <input type="text" class="in-route" value="${escapeHtml(r.routeName || '')}" placeholder="路線名" title="路線名">
+              <input type="text" class="in-via" value="${escapeHtml(r.viaName || '')}" placeholder="経由(任意)" title="経由（右回り・左回りなど）">
+              <input type="text" class="in-dest" value="${escapeHtml(r.destName || '')}" placeholder="行先（例: 一関駅前 行）" title="行先">
+            </div>
           </div>
         `).join('');
 
@@ -1319,6 +2486,22 @@
             saveEdits();
             renderSheetPreview();
           };
+          rowEl.querySelector('.in-route').oninput = (e) => {
+            item.routeName = e.target.value;
+            saveEdits();
+            renderSheetPreview();
+          };
+          rowEl.querySelector('.in-via').oninput = (e) => {
+            item.viaName = e.target.value;
+            saveEdits();
+            renderSheetPreview();
+          };
+          rowEl.querySelector('.in-dest').oninput = (e) => {
+            item.destName = e.target.value;
+            saveEdits();
+            renderDestFilterBar();
+            renderSheetPreview();
+          };
           rowEl.querySelector('.btn-del').onclick = () => {
             rows.splice(idx, 1);
             saveEdits();
@@ -1329,142 +2512,895 @@
       }
 
       // ============================================================
-      // 一関営業所「ひな形.xlsx」準拠 公式プレビュー描画
+      // 一関営業所 公式プレビュー描画（案A：同路線統合圧縮対応）
       // ============================================================
-      function groupByRoute(entries) {
-        const map = new Map();
-        entries.forEach((e) => {
-          const key = `${e.routeName}｜${e.viaName || ''}｜${e.destName}`;
-          if (!map.has(key)) {
-            map.set(key, {
-              routeName: e.routeName,
-              viaName: e.viaName || '',
-              destName: e.destName,
-              list: []
-            });
-          }
-          map.get(key).list.push(e);
-        });
-        return Array.from(map.values());
+      const DEST_SHORT_LABELS = {
+        '厳美渓 行': '厳',
+        '須川温泉 行': '須',
+        '瑞泉郷前 行': '瑞',
+        '大船渡営業所 行': '大',
+        '気仙沼駅前 行': '気',
+        '千厩バスターミナル 行': '千',
+        '一関営業所 行': '営',
+        '一関駅前 行': '駅',
+        '瀬原 行': '瀬',
+        '磐井・南光病院 行': '病',
+        '一関清明支援学校 行': '清',
+        '関ヶ丘 行': '関',
+        '中田市営アパート前 行': '中'
+      };
+
+      function getDestShortCode(destName, usedCodes) {
+        const preset = DEST_SHORT_LABELS[destName];
+        if (preset && !usedCodes.has(preset)) return preset;
+        const clean = String(destName || '').replace(/\s*行$/, '').trim();
+        for (const ch of clean) {
+          if (!usedCodes.has(ch)) return ch;
+        }
+        return clean.slice(0, 1) || '他';
       }
 
-      function renderHalfColumn(title, cls, entries, isLandscape) {
-        const groups = groupByRoute(entries);
-        let gridCls = 'sheet-route-grid';
-        if (groups.length <= 1) gridCls += ' single-col';
-        else if (isLandscape && groups.length >= 3) gridCls += ' multi-3';
-        const holidayCls = cls === 'holiday' ? 'is-holiday-side' : '';
+      function groupByRoute(entries, enableMerge = state.compactMerge) {
+        if (!enableMerge) {
+          const map = new Map();
+          entries.forEach((e) => {
+            const key = `${e.routeName}｜${e.viaName || ''}｜${e.destName}`;
+            if (!map.has(key)) {
+              map.set(key, {
+                routeName: e.routeName,
+                viaName: e.viaName || '',
+                destName: e.destName,
+                list: [],
+                destLegend: []
+              });
+            }
+            map.get(key).list.push({ ...e, destBadge: '' });
+          });
+          return Array.from(map.values());
+        }
 
-        const bodyHtml = groups.length === 0
-          ? '<div style="padding:26px;text-align:center;border:2px solid #000;font-weight:700;">運行便なし</div>'
-          : `<div class="${gridCls}">` + groups.map((g) => {
-              // 1系統に便数が多い場合（横向き14便超・縦向き22便超）は2列自動折り返しで縦溢れを防止
-              const splitThreshold = isLandscape ? 14 : 22;
-              const useTwoCol = g.list.length > splitThreshold;
-              const trs = g.list.map((e) => {
-                const [hh, mm] = (e.time || '00:00').split(':');
-                const estBadge = e.estimated ? '<span class="tag-comp" style="margin-left:3px;">推</span>' : '';
-                return `
-                  <tr>
-                    <td class="col-mark">${escapeHtml(e.mark || '')}</td>
-                    <td class="col-h">${Number(hh)}</td>
-                    <td class="col-colon">:</td>
-                    <td class="col-m">${escapeHtml(mm)}${estBadge}</td>
-                  </tr>
-                `;
-              }).join('');
+        // 案A：同路線・同方面（上り＝一関駅前行 と 下り＝郊外方面 は分離）および同一「一関営業所 行」を統合圧縮
+        const map = new Map();
+        entries.forEach((e) => {
+          const rName = String(e.routeName || '').trim();
+          const vName = String(e.viaName || '').trim();
+          const dName = String(e.destName || '').trim();
+          const isToSta = dName === '一関駅前 行' && !/循環/.test(rName);
+
+          let key = '';
+          let groupRoute = rName;
+          if (dName === '一関営業所 行' && !vName) {
+            key = 'MERGED_DEST｜一関営業所 行';
+            groupRoute = '一関営業所 行（各線）';
+          } else if (/大船渡/.test(rName)) {
+            key = `MERGED_ROUTE｜大船渡・気仙沼一関線｜${vName}｜${isToSta ? 'STA' : 'OUT'}`;
+            groupRoute = '大船渡・気仙沼一関線';
+          } else {
+            key = `MERGED_ROUTE｜${rName}｜${vName}｜${isToSta ? 'STA' : 'OUT'}`;
+          }
+
+          if (!map.has(key)) {
+            map.set(key, {
+              routeName: groupRoute,
+              viaName: vName,
+              destCounts: new Map(),
+              rawList: []
+            });
+          }
+          const grp = map.get(key);
+          grp.destCounts.set(dName, (grp.destCounts.get(dName) || 0) + 1);
+          grp.rawList.push(e);
+        });
+
+        const usedGlobalCodes = new Set();
+        return Array.from(map.values()).map((grp) => {
+          grp.rawList.sort((a, b) => toMin(a.time) - toMin(b.time));
+          const sortedDests = Array.from(grp.destCounts.entries()).sort((a, b) => b[1] - a[1]);
+          const primaryDest = sortedDests[0] ? sortedDests[0][0] : '';
+          const destLegend = [];
+          const codeByDest = new Map();
+
+          if (sortedDests.length > 1) {
+            // 最多行先は無印（基本行先）、2番目以降の行先に1文字略号を付与
+            sortedDests.slice(1).forEach(([dn]) => {
+              const code = getDestShortCode(dn, usedGlobalCodes);
+              usedGlobalCodes.add(code);
+              codeByDest.set(dn, code);
+              destLegend.push(`${code}＝${dn}`);
+            });
+          }
+
+          // 基準デザイン準拠：2行先のときは曖昧な「・他 行」を避け、両方の行先名を明記する
+          const stripIki = (s) => String(s || '').replace(/\s*行$/, '').trim();
+          const destLabel = sortedDests.length <= 1
+            ? primaryDest
+            : (sortedDests.length === 2
+              ? `${stripIki(sortedDests[0][0])}・${stripIki(sortedDests[1][0])} 行`
+              : `${stripIki(sortedDests[0][0])}・${stripIki(sortedDests[1][0])}・他 行`);
+
+          const list = grp.rawList.map((e) => ({
+            ...e,
+            destBadge: codeByDest.get(String(e.destName || '').trim()) || ''
+          }));
+
+          return {
+            routeName: grp.routeName,
+            viaName: grp.viaName,
+            destName: destLabel,
+            list,
+            destLegend
+          };
+        });
+      }
+
+      function buildRouteGroupCardHtml(g) {
+        const viaTxt = g.viaName ? ` / ${g.viaName}` : '';
+        let tableHtml = '';
+
+        if (state.layoutMode === 'clock') {
+          // 1便（分）ごとに1行へ分割し、隣り合う路線列・左右の平日/土日祝で横罫線の高さを完全に揃える
+          const rowsHtml = g.list.map((e) => {
+            const [hh, mm] = (e.time || '00:00').split(':');
+            const hNum = Number(hh);
+            const destSpan = e.destBadge ? `<span class="clock-dest-badge">${escapeHtml(e.destBadge)}</span>` : '';
+            const markSpan = e.mark ? `<span class="clock-min-mark">${escapeHtml(e.mark)}</span>` : '';
+            const estTag = e.estimated ? '<span class="tag-comp" style="font-size:0.45em;margin-left:2px;">推</span>' : '';
+            return `
+              <tr>
+                <th class="clock-hour">${hNum}</th>
+                <td class="clock-mins"><span class="clock-min-item">${escapeHtml(mm)}${destSpan}${markSpan}${estTag}</span></td>
+              </tr>
+            `;
+          }).join('');
+          tableHtml = `<table class="sheet-clock-table"><tbody>${rowsHtml}</tbody></table>`;
+        } else {
+          const buildVerticalTable = (subList, hideSingleDest) => {
+            let prevHour = null;
+            const trs = subList.map((e) => {
+              const [hh, mm] = (e.time || '00:00').split(':');
+              const hNum = Number(hh);
+              const isFirstOfHour = prevHour !== hNum;
+              prevHour = hNum;
+              const estBadge = e.estimated ? ' <span class="tag-comp">推</span>' : '';
+              const destCell = hideSingleDest
+                ? `<td class="col-dest">${estBadge}</td>`
+                : `<td class="col-dest">${escapeHtml(e.destName || g.destName)}${estBadge}</td>`;
               return `
-                <div class="sheet-route-group ${holidayCls}">
-                  <div class="sheet-route-hdr-line">${escapeHtml(g.routeName)}</div>
-                  <div class="sheet-route-hdr-via">${escapeHtml(g.viaName || '　')}</div>
-                  <div class="sheet-route-hdr-dest">${escapeHtml(g.destName)}</div>
-                  <table class="sheet-time-table ${useTwoCol ? 'two-col-split' : ''}"><tbody>${trs}</tbody></table>
-                </div>
+                <tr class="${isFirstOfHour ? 'hour-start' : ''}">
+                  <td class="col-mark">${escapeHtml(e.mark || '')}</td>
+                  <td class="col-h">${isFirstOfHour ? hNum : ''}</td>
+                  <td class="col-colon">:</td>
+                  <td class="col-m">${escapeHtml(mm)}</td>
+                  ${destCell}
+                </tr>
               `;
-            }).join('') + '</div>';
+            }).join('');
+            return `<table class="sheet-time-table"><tbody>${trs}</tbody></table>`;
+          };
+
+          // 同じ箱内の行先が1種類だけなら各行の重複する行先文字を省いて横幅を詰め、文字をさらに大きくする
+          const uniqueDestsInGroup = new Set(g.list.map((e) => String(e.destName || '').trim()).filter(Boolean));
+          const isSingleDest = uniqueDestsInGroup.size <= 1;
+
+          // 16行以上の長大ブロックは内部で前半・後半の2列折り返しにして高さを半分に圧縮
+          if (state.compactMerge && g.list.length >= 16) {
+            const half = Math.ceil(g.list.length / 2);
+            tableHtml = `<div class="sheet-time-split">${buildVerticalTable(g.list.slice(0, half), isSingleDest)}${buildVerticalTable(g.list.slice(half), isSingleDest)}</div>`;
+          } else {
+            tableHtml = buildVerticalTable(g.list, isSingleDest);
+          }
+        }
 
         return `
-          <div class="sheet-half">
-            <div class="sheet-half-title ${cls}">${escapeHtml(title)}</div>
-            ${bodyHtml}
+          <div class="sheet-route-group">
+            <div class="sheet-route-head">
+              <span class="sheet-route-name-line">${formatNaturalBreakHtml(g.routeName + viaTxt)}</span>
+              <span class="sheet-route-dest-pill">${formatNaturalBreakHtml(g.destName)}</span>
+            </div>
+            ${tableHtml}
           </div>
         `;
       }
 
-      function applyPaperFit() {
-        const preview = document.getElementById('sheetPreview');
+      // 路線名・行先名を「一／関線」や「・／他 行」のような不自然な途中で切らず、区切り単位で折り返すHTMLへ整形
+      function formatNaturalBreakHtml(text) {
+        const str = String(text || '').trim();
+        if (!str) return '';
+        const suffixMatch = str.match(/(・他\s*行)$/);
+        const mainPart = suffixMatch ? str.slice(0, -suffixMatch[1].length) : str;
+        const suffixPart = suffixMatch ? suffixMatch[1] : '';
+        const rawParts = mainPart
+          .split(/(?<=・)|(?<=[\s　])(?!行$)|(?=（|\()|(?=\/)/)
+          .filter(Boolean);
+        if (suffixPart) rawParts.push(suffixPart);
+        if (rawParts.length <= 1) {
+          return `<span class="nb-seg">${escapeHtml(str)}</span>`;
+        }
+        return rawParts.map((part) => `<span class="nb-seg">${escapeHtml(part)}</span>`).join('');
+      }
+
+      function estimateGroupHeightWeight(g) {
+        if (state.layoutMode === 'clock') {
+          return g.list.length + 3.0;
+        }
+        const rows = (state.compactMerge && g.list.length >= 16)
+          ? Math.ceil(g.list.length / 2)
+          : g.list.length;
+        return rows + 3.0;
+      }
+
+      function renderHalfColumn(title, cls, entries, maxCols = 2) {
+        const groups = groupByRoute(entries);
+        const destLegends = groups.flatMap((g) => g.destLegend || []);
+
+        // ブロック数と総高さから「最も余白が少なく高さが均等になる最適列数」を算出
+        let colCount = groups.length <= 1 ? 1 : Math.min(maxCols, groups.length);
+        if (state.compactMerge && colCount >= 3 && groups.length > colCount) {
+          // 4列でも3列でも最大列高さが同じか小さい方を採用（2枚目のスカスカ防止）
+          const calcMaxWeight = (cNum) => {
+            const ws = new Array(cNum).fill(0);
+            [...groups].sort((a, b) => estimateGroupHeightWeight(b) - estimateGroupHeightWeight(a)).forEach((g) => {
+              let minIdx = 0;
+              for (let i = 1; i < cNum; i++) if (ws[i] < ws[minIdx]) minIdx = i;
+              ws[minIdx] += estimateGroupHeightWeight(g);
+            });
+            return Math.max(...ws);
+          };
+          const wMax = calcMaxWeight(colCount);
+          if (colCount === 4 && calcMaxWeight(3) <= wMax * 1.05) {
+            colCount = 3;
+          }
+        }
+
+        let bodyHtml = '';
+        if (groups.length === 0) {
+          bodyHtml = '<div style="padding:20px;text-align:center;color:var(--muted);font-weight:700;">運行便なし</div>';
+        } else if (state.compactMerge && groups.length > colCount && colCount >= 2) {
+          // 複数段になる場合：パズルのように高さが均等になる列へ自動配分（空白デッドスペース解消）
+          const cols = Array.from({ length: colCount }, () => ({ weight: 0, items: [] }));
+          const sorted = [...groups].sort((a, b) => estimateGroupHeightWeight(b) - estimateGroupHeightWeight(a));
+          sorted.forEach((g) => {
+            let minCol = cols[0];
+            for (let i = 1; i < cols.length; i++) {
+              if (cols[i].weight < minCol.weight) minCol = cols[i];
+            }
+            minCol.items.push(g);
+            minCol.weight += estimateGroupHeightWeight(g);
+          });
+          const colsCls = colCount >= 3 ? `sheet-masonry-cols cols-${colCount}` : 'sheet-masonry-cols';
+          bodyHtml = `<div class="${colsCls}">` + cols.map((c) =>
+            `<div class="sheet-masonry-col">${c.items.map(buildRouteGroupCardHtml).join('')}</div>`
+          ).join('') + '</div>';
+        } else {
+          const gridCls = colCount >= 2 ? `sheet-route-grid cols-${colCount}` : 'sheet-route-grid';
+          bodyHtml = `<div class="${gridCls}">` + groups.map(buildRouteGroupCardHtml).join('') + '</div>';
+        }
+
+        return {
+          html: `
+            <div class="sheet-half">
+              <div class="sheet-half-title ${cls}">${escapeHtml(title)}</div>
+              ${bodyHtml}
+            </div>
+          `,
+          destLegends
+        };
+      }
+
+      function fitStopNameToOneLine(preview) {
+        const head = preview.querySelector('.sheet-head');
+        const nameEl = preview.querySelector('.sheet-stop-name');
+        if (head && nameEl) {
+          nameEl.style.fontSize = '';
+          nameEl.style.letterSpacing = '';
+          const availW = head.clientWidth;
+          if (availW > 0) {
+            const needW = nameEl.scrollWidth;
+            if (needW > availW) {
+              const ratio = (availW / needW) * 0.96;
+              const fittedEm = Math.max(1.15, 2.75 * ratio);
+              nameEl.style.fontSize = `${fittedEm.toFixed(3)}em`;
+              nameEl.style.letterSpacing = '0.02em';
+            }
+          }
+        }
+
+        // 営業所Excel形式の「平 日 通 過 時 刻 表」「土・日・休日通過時刻表」もカラム幅に1行自動フィット
+        const poleBanners = Array.from(preview.querySelectorAll('.pole-day-banner'));
+        if (poleBanners.length) {
+          let minBannerEm = 1.38;
+          poleBanners.forEach((el) => {
+            el.style.fontSize = '';
+            el.style.letterSpacing = '';
+            const availW = el.clientWidth - 8;
+            const needW = el.scrollWidth;
+            if (availW > 0 && needW > availW) {
+              const ratio = (availW / needW) * 0.95;
+              minBannerEm = Math.min(minBannerEm, Math.max(0.75, 1.38 * ratio));
+            }
+          });
+          if (minBannerEm < 1.375) {
+            poleBanners.forEach((el) => {
+              el.style.fontSize = `${minBannerEm.toFixed(3)}em`;
+              el.style.letterSpacing = '0.02em';
+            });
+          }
+        }
+
+        // 「平日 運行ダイヤ」「土日祝 運行ダイヤ」が左右カラム幅からはみ出して切れないよう1行自動フィット
+        const halfTitles = Array.from(preview.querySelectorAll('.sheet-half-title'));
+        if (halfTitles.length) {
+          const isSingleCol = Boolean(preview.querySelector('.sheet-columns.single-col'));
+          const baseEm = isSingleCol ? 2.0 : 1.42;
+          let minFittedEm = baseEm;
+          halfTitles.forEach((el) => {
+            el.style.fontSize = '';
+            el.style.letterSpacing = '';
+            const availW = el.clientWidth - 12;
+            const needW = el.scrollWidth;
+            if (availW > 0 && needW > availW) {
+              const ratio = (availW / needW) * 0.95;
+              minFittedEm = Math.min(minFittedEm, Math.max(0.82, baseEm * ratio));
+            }
+          });
+          // 左右（平日・土日祝）のタイトル文字サイズを統一
+          if (minFittedEm < baseEm - 0.005) {
+            halfTitles.forEach((el) => {
+              el.style.fontSize = `${minFittedEm.toFixed(3)}em`;
+              el.style.letterSpacing = '0.02em';
+            });
+          }
+        }
+
+        // シート内の全路線名・全行先ピルのフォントサイズをそれぞれ統一し、かつ枠からはみ出さないように自動フィット
+        const routeHeads = Array.from(preview.querySelectorAll('.sheet-route-head'));
+        if (routeHeads.length) {
+          const nameLines = [];
+          const destPills = [];
+          let unifiedNameEm = 1.0;
+          let unifiedDestEm = 0.88;
+
+          routeHeads.forEach((rh) => {
+            const maxW = rh.clientWidth - 12;
+            if (maxW <= 0) return;
+
+            const nameLine = rh.querySelector('.sheet-route-name-line');
+            if (nameLine) {
+              nameLine.style.fontSize = '';
+              nameLines.push(nameLine);
+              // 折り返し後の各語句(.nb-seg)が枠からはみ出さない最小倍率を算出
+              const segs = Array.from(nameLine.querySelectorAll('.nb-seg'));
+              const maxSegW = segs.length
+                ? Math.max(...segs.map((s) => s.scrollWidth))
+                : nameLine.scrollWidth;
+              if (maxSegW > maxW) {
+                const segRatio = (maxW / maxSegW) * 0.94;
+                unifiedNameEm = Math.min(unifiedNameEm, Math.max(0.58, segRatio));
+              } else {
+                // 全体が1行にほぼ収まる場合は少し縮めて1行化
+                nameLine.style.whiteSpace = 'nowrap';
+                const fullW = nameLine.scrollWidth;
+                nameLine.style.whiteSpace = '';
+                if (fullW > maxW && fullW <= maxW * 1.25) {
+                  unifiedNameEm = Math.min(unifiedNameEm, Math.max(0.76, (maxW / fullW) * 0.95));
+                }
+              }
+            }
+
+            const destPill = rh.querySelector('.sheet-route-dest-pill');
+            if (destPill) {
+              destPill.style.fontSize = '';
+              destPills.push(destPill);
+              destPill.style.whiteSpace = 'nowrap';
+              const fullW = destPill.scrollWidth;
+              destPill.style.whiteSpace = '';
+              if (fullW > maxW) {
+                const pillRatio = (maxW / fullW) * 0.94;
+                unifiedDestEm = Math.min(unifiedDestEm, Math.max(0.60, 0.88 * pillRatio));
+              }
+            }
+          });
+
+          // シート内の全路線名・全行先ピルに統一フォントサイズを一律適用
+          nameLines.forEach((el) => {
+            el.style.fontSize = `${unifiedNameEm.toFixed(3)}em`;
+          });
+          destPills.forEach((el) => {
+            el.style.fontSize = `${unifiedDestEm.toFixed(3)}em`;
+          });
+        }
+
+        // 営業所Excel形式(.pole-route-head)の路線名・経由・行先も全列で統一フォントサイズに自動フィット（はみ出し防止）
+        const poleHeads = Array.from(preview.querySelectorAll('.pole-route-head'));
+        if (poleHeads.length) {
+          const pNames = [];
+          const pVias = [];
+          const pDests = [];
+          let unifiedPName = 0.96;
+          let unifiedPVia = 0.92;
+          let unifiedPDest = 1.04;
+
+          poleHeads.forEach((ph) => {
+            const maxW = ph.clientWidth - 10;
+            if (maxW <= 0) return;
+
+            const fitElem = (el, baseEm, list, curMin) => {
+              if (!el) return curMin;
+              el.style.fontSize = '';
+              list.push(el);
+              const segs = Array.from(el.querySelectorAll('.nb-seg'));
+              const maxSegW = segs.length
+                ? Math.max(...segs.map((s) => s.scrollWidth))
+                : el.scrollWidth;
+              if (maxSegW > maxW) {
+                return Math.min(curMin, Math.max(0.50, baseEm * (maxW / maxSegW) * 0.93));
+              }
+              el.style.whiteSpace = 'nowrap';
+              const fullW = el.scrollWidth;
+              el.style.whiteSpace = '';
+              if (fullW > maxW && fullW <= maxW * 1.35) {
+                return Math.min(curMin, Math.max(0.56, baseEm * (maxW / fullW) * 0.94));
+              }
+              return curMin;
+            };
+
+            unifiedPName = fitElem(ph.querySelector('.pole-route-name'), 0.96, pNames, unifiedPName);
+            unifiedPVia  = fitElem(ph.querySelector('.pole-route-via'),  0.92, pVias,  unifiedPVia);
+            unifiedPDest = fitElem(ph.querySelector('.pole-route-dest'), 1.04, pDests, unifiedPDest);
+          });
+
+          pNames.forEach((el) => { el.style.fontSize = `${unifiedPName.toFixed(3)}em`; });
+          pVias.forEach((el)  => { el.style.fontSize = `${unifiedPVia.toFixed(3)}em`; });
+          pDests.forEach((el) => { el.style.fontSize = `${unifiedPDest.toFixed(3)}em`; });
+        }
+      }
+
+      function syncRouteHeaderHeights(preview) {
+        // 左右（平日・土日祝）をまたいでシート全体で同じ横段にある路線ヘッダーの高さを完全統一する
+        const allHeads = Array.from(preview.querySelectorAll('.sheet-route-head, .pole-route-head'));
+        allHeads.forEach((h) => { h.style.minHeight = ''; });
+        if (allHeads.length <= 1) return;
+
+        const rows = [];
+        allHeads.forEach((h) => {
+          const top = Math.round(h.getBoundingClientRect().top);
+          let bucket = rows.find((b) => Math.abs(b.top - top) <= 6);
+          if (!bucket) {
+            bucket = { top, items: [] };
+            rows.push(bucket);
+          }
+          bucket.items.push(h);
+        });
+        rows.forEach((b) => {
+          if (b.items.length <= 1) return;
+          const maxH = Math.max(...b.items.map((el) => el.getBoundingClientRect().height));
+          if (maxH > 0) {
+            const refFont = parseFloat(getComputedStyle(b.items[0]).fontSize) || 16;
+            const minEm = (maxH / refFont).toFixed(3);
+            b.items.forEach((el) => { el.style.minHeight = `${minEm}em`; });
+          }
+        });
+      }
+
+      function fitSingleSheet(preview, spec, availW) {
         const inner = preview ? preview.querySelector('.sheet-inner') : null;
-        const statusEl = document.getElementById('paperFitStatus');
-        const spec = PAPER_SPECS[state.paperKey] || PAPER_SPECS['B4-portrait'];
-        if (!preview || !inner) return;
+        if (!preview || !inner) return null;
 
         preview.classList.toggle('is-landscape', spec.orient === 'landscape');
 
-        // 画面プレビューの基準幅（mm比率そのまま）
-        const stage = preview.parentElement;
-        const availW = Math.max(320, (stage ? stage.clientWidth - 28 : 780));
         const targetW = Math.min(availW, spec.orient === 'landscape' ? 960 : 760);
         const targetH = Math.round(targetW * (spec.hMm / spec.wMm));
 
         preview.style.width = `${targetW}px`;
         preview.style.height = `${targetH}px`;
 
-        // 中身を基準幅で計測し、縦がはみ出す場合は強制1枚フィットスケールを算出
+        // 二分探索で「用紙の高さ98%にピタッと収まる最大の文字サイズ＆行余白」を自動算出
+        // （便数が少ないシートで異常に巨大化してレイアウトが崩れないよう上限を 1.65 に統一）
         inner.style.transform = 'none';
-        inner.style.width = `${targetW}px`;
-        const naturalH = inner.scrollHeight;
-        const naturalW = inner.scrollWidth;
+        inner.style.width = '100%';
+        inner.style.height = 'auto';
 
-        const scaleH = naturalH > targetH ? (targetH / naturalH) : 1;
-        const scaleW = naturalW > targetW ? (targetW / naturalW) : 1;
-        const scale = Math.min(1, scaleH, scaleW);
-        state.lastFitScale = scale;
+        let lo = 0.42;
+        let hi = 1.65;
+        let best = 1.0;
 
-        if (scale < 1) {
-          inner.style.width = `${Math.round(targetW / scale)}px`;
-          inner.style.transform = `scale(${scale.toFixed(4)})`;
-        } else {
-          inner.style.width = '100%';
-          inner.style.transform = 'none';
+        for (let iter = 0; iter < 15; iter++) {
+          const mid = (lo + hi) / 2;
+          const padY = Math.max(2.0, Math.min(14, mid * 7.0));
+          inner.style.setProperty('--sheet-scale', mid.toFixed(3));
+          inner.style.setProperty('--row-pad-y', `${padY.toFixed(1)}px`);
+          fitStopNameToOneLine(preview);
+          syncRouteHeaderHeights(preview);
+          const h = inner.scrollHeight;
+          const w = inner.scrollWidth;
+          if (h <= targetH * 0.985 && w <= targetW + 2) {
+            best = mid;
+            lo = mid;
+          } else {
+            hi = mid;
+          }
         }
 
+        const bestPadY = Math.max(2.0, Math.min(14, best * 7.0));
+        inner.style.setProperty('--sheet-scale', best.toFixed(3));
+        inner.style.setProperty('--row-pad-y', `${bestPadY.toFixed(1)}px`);
+        fitStopNameToOneLine(preview);
+        syncRouteHeaderHeights(preview);
+        inner.style.height = '100%';
+
+        // 最小倍率(0.42)でも溢れる超多便時のみ transform 縮小フォールバック
+        const overflowH = inner.scrollHeight;
+        let fallbackScale = 1;
+        if (overflowH > targetH + 2) {
+          fallbackScale = targetH / overflowH;
+          inner.style.height = 'auto';
+          inner.style.width = `${Math.round(targetW / fallbackScale)}px`;
+          inner.style.transform = `scale(${fallbackScale.toFixed(4)})`;
+        }
+
+        return { best, fallbackScale, bestPadY, targetW };
+      }
+
+      // 2枚構成時は1枚目（平日）と2枚目（土日祝）の文字サイズ・行余白を小さい方に完全統一する
+      function unifyTwoPagePairFits(sheets, fits, spec) {
+        if (spec.pages !== 2) return fits;
+        for (let i = 0; i + 1 < sheets.length; i += 2) {
+          const f1 = fits[i];
+          const f2 = fits[i + 1];
+          if (!f1 || !f2) continue;
+          const eff1 = f1.best * f1.fallbackScale;
+          const eff2 = f2.best * f2.fallbackScale;
+          const unified = eff1 <= eff2 ? f1 : f2;
+
+          [sheets[i], sheets[i + 1]].forEach((sheetEl, offset) => {
+            const inner = sheetEl.querySelector('.sheet-inner');
+            if (!inner) return;
+            inner.style.transform = 'none';
+            inner.style.width = '100%';
+            inner.style.height = '100%';
+            inner.style.setProperty('--sheet-scale', unified.best.toFixed(3));
+            inner.style.setProperty('--row-pad-y', `${unified.bestPadY.toFixed(1)}px`);
+            fitStopNameToOneLine(sheetEl);
+            syncRouteHeaderHeights(sheetEl);
+            if (unified.fallbackScale < 0.9999) {
+              inner.style.height = 'auto';
+              inner.style.width = `${Math.round(unified.targetW / unified.fallbackScale)}px`;
+              inner.style.transform = `scale(${unified.fallbackScale.toFixed(4)})`;
+            }
+            fits[i + offset] = { ...unified };
+          });
+        }
+        return fits;
+      }
+
+      function applyPaperFit() {
+        const stage = document.getElementById('paperStage');
+        const statusEl = document.getElementById('paperFitStatus');
+        const spec = PAPER_SPECS[state.paperKey] || PAPER_SPECS['B4-portrait'];
+        if (!stage) return;
+
+        const sheets = Array.from(stage.querySelectorAll('.sheet-preview'));
+        if (!sheets.length) return;
+
+        const availW = Math.max(320, stage.clientWidth - 28);
+        const rawFits = sheets.map((sheetEl) => fitSingleSheet(sheetEl, spec, availW));
+        state.pageFits = unifyTwoPagePairFits(sheets, rawFits, spec);
+
         if (statusEl) {
-          const pct = Math.round(scale * 100);
-          const fitMsg = scale < 1
-            ? `✓ 強制1枚自動フィット中（縮小率 ${pct}%）`
-            : '✓ 1枚に余裕で収まっています（100%）';
-          statusEl.innerHTML = `<span>📄 用紙：<strong>${spec.label}</strong>（${spec.wMm}×${spec.hMm}mm）</span><span>${fitMsg}</span>`;
+          let summary = '';
+          if (spec.pages === 2 && sheets.length === 2) {
+            summary = state.pageFits
+              .filter(Boolean)
+              .map((f, idx) => `${idx === 0 ? '1枚目(平日)' : '2枚目(土日祝)'} ${Math.round(f.best * f.fallbackScale * 100)}%`)
+              .join(' ／ ');
+          } else if (sheets.length > 1) {
+            const isTerminal = state.selectedStopId === 'ichinoseki_sta';
+            summary = `${isTerminal ? 'のりば別' : '行先別'} ${sheets.length} 枚（各ページ自動最適化済み）`;
+          } else if (state.pageFits[0]) {
+            summary = `文字倍率 ${Math.round(state.pageFits[0].best * state.pageFits[0].fallbackScale * 100)}%`;
+          }
+          const isTerminal = state.selectedStopId === 'ichinoseki_sta';
+          const autoNote = (spec.pages === 2 && state.autoSwitched2p)
+            ? '【複数路線クロス自動適用】'
+            : (state.destFilterMode === 'SPLIT'
+              ? (isTerminal ? '【のりば別（5・6・7・9/10番）に分別中】' : '【行先(上り/下り)ごとに分別中】')
+              : '');
+          statusEl.innerHTML = `<span>📄 用紙：<strong>${spec.label}</strong>（${spec.wMm}×${spec.hMm}mm）${autoNote}</span><span>✓ ${summary}</span>`;
         }
       }
 
-      function renderSheetPreview() {
-        const preview = document.getElementById('sheetPreview');
-        const model = getActiveModel();
-        if (!model) return;
-
-        const spec = PAPER_SPECS[state.paperKey] || PAPER_SPECS['B4-portrait'];
-        const isLandscape = spec.orient === 'landscape';
-        const usedMarks = new Set([...model.weekday, ...model.holiday].map((x) => x.mark).filter(Boolean));
-        const legendMap = { '休': '「休」は休校日運休', '▲': '「▲」は須川温泉運休時運休', '★': '「★」は須川温泉運休時代替便', '岩': '「岩」は岩谷堂高校経由' };
-        const legendTxt = Array.from(usedMarks).map((m) => legendMap[m] || m).join('　／　');
-
-        preview.innerHTML = `
-          <div class="sheet-inner">
-            <div class="sheet-head">
-              <div class="sheet-stop-name">${escapeHtml(model.title)}</div>
-              <div class="sheet-company">岩手県交通株式会社</div>
-            </div>
-            <div class="sheet-columns">
-              ${renderHalfColumn('平日通過時刻表', 'weekday', model.weekday, isLandscape)}
-              ${renderHalfColumn('土・日・休日通過時刻表', 'holiday', model.holiday, isLandscape)}
-            </div>
-            ${legendTxt ? `<div class="sheet-legend">${escapeHtml(legendTxt)}</div>` : ''}
-            <div class="sheet-foot">
-              <div class="sheet-foot-center">${escapeHtml(model.footer || '多少の遅れはご了承下さい')}</div>
-              <div class="sheet-foot-right">${escapeHtml(model.revision || '')}</div>
+      function buildSheetHtml(model, pageBadge, columnsHtml, legendTxt, opts = {}) {
+        const { extraCls = '', pageIdx = 0, hideHead = false, topGuide = '', bottomGuide = '' } = opts;
+        const headHtml = hideHead ? '' : `
+              <div class="sheet-head">
+                <div class="sheet-stop-name">${escapeHtml(model.title)}${pageBadge ? `<span class="sheet-page-badge">${escapeHtml(pageBadge)}</span>` : ''}</div>
+              </div>`;
+        const companyFooter = `岩手県交通株式会社${model.revision ? `（${model.revision}）` : ''}`;
+        return `
+          <div class="sheet-preview ${extraCls}" data-page-idx="${pageIdx}">
+            <div class="sheet-inner">
+              ${topGuide ? `<div class="paste-guide top">${escapeHtml(topGuide)}</div>` : ''}
+              ${headHtml}
+              ${columnsHtml}
+              <div class="sheet-foot">
+                <div class="sheet-foot-row">
+                  <div>${legendTxt ? `【凡例】${escapeHtml(legendTxt)}` : ''}</div>
+                  <div class="sheet-foot-note">${escapeHtml(model.footer || '多少の遅れはご了承下さい')}</div>
+                </div>
+                <div class="sheet-foot-company">${escapeHtml(companyFooter)}</div>
+              </div>
+              ${bottomGuide ? `<div class="paste-guide bottom">${escapeHtml(bottomGuide)}</div>` : ''}
             </div>
           </div>
         `;
+      }
+
+      // ============================================================
+      // 営業所Excel形式（1 営業所.xlsx 完全準拠）専用ビルダー
+      // ============================================================
+      function buildPoleExcelSheetHtml(model, spec, startPageIdx = 0, addTrailingBreak = false) {
+        const legendMap = { '休': '休＝休校日運休', '▲': '▲＝須川温泉運休時運休', '★': '★＝須川温泉運休時代替便', '岩': '岩＝岩谷堂高校経由', '病': '病＝千厩病院経由' };
+        const wGroups = groupByRoute(model.weekday || []);
+        const hGroups = groupByRoute(model.holiday || []);
+
+        // 平日・土日祝の路線を対応付け（同じ路線が左右の同じ列・同じ段に並ぶようにする）
+        const makeRouteKey = (g) => `${g.routeName}｜${g.viaName || ''}`;
+        const orderedKeys = [];
+        const wMap = new Map();
+        const hMap = new Map();
+        wGroups.forEach((g) => {
+          const k = makeRouteKey(g);
+          wMap.set(k, g);
+          if (!orderedKeys.includes(k)) orderedKeys.push(k);
+        });
+        hGroups.forEach((g) => {
+          const k = makeRouteKey(g);
+          hMap.set(k, g);
+          if (!orderedKeys.includes(k)) orderedKeys.push(k);
+        });
+
+        // 便数（平日＋土日祝の多い方）が多い順に並べて、左列に最長路線・右列に残り路線を縦積み配置
+        const pairedRoutes = orderedKeys.map((k) => {
+          const wg = wMap.get(k) || null;
+          const hg = hMap.get(k) || null;
+          const ref = wg || hg;
+          const maxCount = Math.max(wg ? wg.list.length : 0, hg ? hg.list.length : 0);
+          return { key: k, ref, wg, hg, maxCount };
+        }).sort((a, b) => b.maxCount - a.maxCount);
+
+        const maxCols = spec.pages === 2 ? 4 : 2;
+        const colCount = pairedRoutes.length <= 1 ? 1 : Math.min(maxCols, pairedRoutes.length);
+        // 3路線・2列のとき：最長1路線を左列フル使用、残り2路線を右列の上下に積む（1 営業所.xlsx と同一配置）
+        const colBuckets = Array.from({ length: colCount }, () => ({ weight: 0, items: [] }));
+        pairedRoutes.forEach((pr, idx) => {
+          if (idx < colCount) {
+            colBuckets[idx].items.push(pr);
+            colBuckets[idx].weight += pr.maxCount + 4;
+          } else {
+            let minCol = colBuckets[0];
+            for (let c = 1; c < colBuckets.length; c++) {
+              if (colBuckets[c].weight < minCol.weight) minCol = colBuckets[c];
+            }
+            minCol.items.push(pr);
+            minCol.weight += pr.maxCount + 4;
+          }
+        });
+
+        const buildRouteBlockHtml = (pair, calType, isStacked) => {
+          const g = calType === 'weekday' ? pair.wg : pair.hg;
+          const ref = pair.ref;
+          const sepCls = isStacked ? ' pole-route-stack-sep' : '';
+          const viaTxt = ref.viaName ? ref.viaName : '';
+          const headHtml = `
+            <div class="pole-route-head">
+              <div class="pole-route-name">${formatNaturalBreakHtml(ref.routeName)}</div>
+              ${viaTxt ? `<div class="pole-route-via">${formatNaturalBreakHtml(viaTxt)}</div>` : ''}
+              <div class="pole-route-dest">${formatNaturalBreakHtml(g ? g.destName : ref.destName)}</div>
+            </div>
+          `;
+
+          if (!g || !g.list || g.list.length === 0) {
+            const msg = calType === 'holiday'
+              ? '<span class="nb-seg">土日祝日は</span><br><span class="nb-seg">運休します</span>'
+              : '<span class="nb-seg">平日は</span><br><span class="nb-seg">運休します</span>';
+            return `
+              <div class="pole-route-block${sepCls}">
+                ${headHtml}
+                <div class="pole-suspended-msg">${msg}</div>
+              </div>
+            `;
+          }
+
+          const rowsHtml = g.list.map((e) => {
+            const [hh, mm] = (e.time || '00:00').split(':');
+            const hNum = Number(hh);
+            const headSym = e.destBadge || e.mark || '';
+            return `
+              <tr>
+                <td class="p-mark">${escapeHtml(headSym)}</td>
+                <td class="p-hour">${hNum}</td>
+                <td class="p-colon">：</td>
+                <td class="p-min">${escapeHtml(mm)}</td>
+              </tr>
+            `;
+          }).join('');
+
+          // 枠内凡例（病＝千厩病院経由、大＝大船渡営業所 行 など）
+          const inlineLegends = [...(g.destLegend || [])];
+          const usedMarks = new Set(g.list.map((e) => e.mark).filter(Boolean));
+          usedMarks.forEach((m) => {
+            inlineLegends.push(legendMap[m] || m);
+          });
+          const inlineLegendHtml = inlineLegends.length
+            ? `<div class="pole-inline-legend">${inlineLegends.map((l) => escapeHtml(l)).join('<br>')}</div>`
+            : '';
+
+          return `
+            <div class="pole-route-block${sepCls}">
+              ${headHtml}
+              <table class="pole-time-table"><tbody>${rowsHtml}</tbody></table>
+              ${inlineLegendHtml}
+            </div>
+          `;
+        };
+
+        const buildHalfHtml = (calType, bannerText) => {
+          const isW = calType === 'weekday';
+          const boxColsCls = colCount >= 2 ? ` cols-${colCount}` : '';
+          const colsHtml = colBuckets.map((cb) => `
+            <div class="pole-col">
+              ${cb.items.map((pr, idx) => buildRouteBlockHtml(pr, calType, idx > 0)).join('')}
+            </div>
+          `).join('');
+          return `
+            <div class="pole-half-wrap">
+              <div class="pole-day-banner ${isW ? 'pole-title-weekday' : 'pole-title-holiday'}">${escapeHtml(bannerText)}</div>
+              <div class="pole-box ${isW ? 'pole-box-weekday' : 'pole-box-holiday'}${boxColsCls}">
+                ${colsHtml || '<div class="pole-suspended-msg">運行便なし</div>'}
+              </div>
+            </div>
+          `;
+        };
+
+        const buildSinglePolePage = (halvesHtml, pageIdx, extraCls) => `
+          <div class="sheet-preview pole-excel-mode ${extraCls}" data-page-idx="${pageIdx}">
+            <div class="sheet-inner">
+              <div class="pole-header">
+                <div class="pole-stop-name">${escapeHtml(model.title)}</div>
+                <div class="pole-company-top">岩手県交通株式会社</div>
+              </div>
+              ${halvesHtml}
+              <div class="pole-footer">
+                <div class="pole-footer-note">${escapeHtml(model.footer || '多少の遅れはご了承下さい')}</div>
+                ${model.revision ? `<div class="pole-footer-rev">${escapeHtml(model.revision)}</div>` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+
+        if (spec.pages === 2) {
+          const p1 = buildSinglePolePage(
+            `<div class="pole-grid-halves single-col">${buildHalfHtml('weekday', '平 日 通 過 時 刻 表')}</div>`,
+            startPageIdx,
+            'print-page-break'
+          );
+          const p2 = buildSinglePolePage(
+            `<div class="pole-grid-halves single-col">${buildHalfHtml('holiday', '土 ・ 日 ・ 休 日 通 過 時 刻 表')}</div>`,
+            startPageIdx + 1,
+            addTrailingBreak ? 'print-page-break' : ''
+          );
+          return { html: p1 + p2, count: 2 };
+        }
+
+        const both = `
+          <div class="pole-grid-halves">
+            ${buildHalfHtml('weekday', '平 日 通 過 時 刻 表')}
+            ${buildHalfHtml('holiday', '土 ・ 日 ・ 休 日 通 過 時 刻 表')}
+          </div>
+        `;
+        return {
+          html: buildSinglePolePage(both, startPageIdx, addTrailingBreak ? 'print-page-break' : ''),
+          count: 1
+        };
+      }
+
+      function buildSheetsHtmlForModel(model, spec, startPageIdx = 0, addTrailingBreak = false) {
+        if (state.layoutMode === 'vertical') {
+          return buildPoleExcelSheetHtml(model, spec, startPageIdx, addTrailingBreak);
+        }
+
+        const legendMap = { '休': '休＝休校日運休', '▲': '▲＝須川温泉運休時運休', '★': '★＝須川温泉運休時代替便', '岩': '岩＝岩谷堂高校経由' };
+        const makeLegend = (list, destLegends = []) => {
+          const used = new Set(list.map((x) => x.mark).filter(Boolean));
+          const markParts = Array.from(used).map((m) => legendMap[m] || m);
+          const uniqueDest = Array.from(new Set(destLegends));
+          return [...uniqueDest, ...markParts].join(' ／ ');
+        };
+
+        if (spec.pages === 2) {
+          const showGuide = Boolean(state.slim2ndHeader);
+          const wCol = renderHalfColumn('平日 運行ダイヤ', 'weekday', model.weekday, 4);
+          const hCol = renderHalfColumn('土日祝 運行ダイヤ', 'holiday', model.holiday, 4);
+          const p1Cols = `<div class="sheet-columns single-col">${wCol.html}</div>`;
+          const p2Cols = `<div class="sheet-columns single-col">${hCol.html}</div>`;
+          const html1 = buildSheetHtml(model, '1/2 平日', p1Cols, makeLegend(model.weekday, wCol.destLegends), {
+            extraCls: 'print-page-break',
+            pageIdx: startPageIdx,
+            bottomGuide: showGuide ? '▼ ここに2枚目（土日祝）の上端を重ねて貼り合わせ ▼' : ''
+          });
+          const html2 = buildSheetHtml(model, '', p2Cols, makeLegend(model.holiday, hCol.destLegends), {
+            extraCls: addTrailingBreak ? 'print-page-break' : '',
+            pageIdx: startPageIdx + 1,
+            hideHead: true,
+            topGuide: showGuide ? '▲ 1枚目（平日）の下端に合わせて貼り合わせ ▲' : ''
+          });
+          return { html: html1 + html2, count: 2 };
+        }
+
+        const wCol = renderHalfColumn('平日 運行ダイヤ', 'weekday', model.weekday, 2);
+        const hCol = renderHalfColumn('土日祝 運行ダイヤ', 'holiday', model.holiday, 2);
+        const cols = `
+          <div class="sheet-columns">
+            ${wCol.html}
+            ${hCol.html}
+          </div>
+        `;
+        const html = buildSheetHtml(
+          model,
+          '',
+          cols,
+          makeLegend([...model.weekday, ...model.holiday], [...wCol.destLegends, ...hCol.destLegends]),
+          {
+            extraCls: addTrailingBreak ? 'print-page-break' : '',
+            pageIdx: startPageIdx
+          }
+        );
+        return { html, count: 1 };
+      }
+
+      function getModelsForCurrentDestMode(model) {
+        const buckets = getDestBucketsForModel(model);
+        if (buckets.length <= 1) {
+          return [model];
+        }
+        if (state.destFilterMode === 'SPLIT') {
+          return buckets.map((b) => buildSubModelForBucket(model, b));
+        }
+        if (state.destFilterMode === 'ALL') {
+          // 一関駅前以外では、循環線の右回り・左回りは往路/復路関係のため絶対に同じ時刻表に載せない
+          const isTerminal = state.selectedStopId === 'ichinoseki_sta';
+          const hasRight = [...model.weekday, ...model.holiday].some((e) => /循環/.test(e.routeName) && e.viaName === '右回り');
+          const hasLeft = [...model.weekday, ...model.holiday].some((e) => /循環/.test(e.routeName) && e.viaName === '左回り');
+          if (!isTerminal && hasRight && hasLeft) {
+            const filterNotLeft = (list) => list.filter((e) => !(/循環/.test(e.routeName) && e.viaName === '左回り'));
+            const filterOnlyLeft = (list) => list.filter((e) => /循環/.test(e.routeName) && e.viaName === '左回り');
+            return [
+              { ...model, destSubLabel: '右回り側ポール', weekday: filterNotLeft(model.weekday), holiday: filterNotLeft(model.holiday) },
+              { ...model, destSubLabel: '左回り側ポール', weekday: filterOnlyLeft(model.weekday), holiday: filterOnlyLeft(model.holiday) }
+            ].filter((m) => (m.weekday.length + m.holiday.length) > 0);
+          }
+          return [model];
+        }
+        const matched = buckets.find((b) => b.key === state.destFilterMode);
+        return matched ? [buildSubModelForBucket(model, matched)] : [model];
+      }
+
+      function renderSheetPreview() {
+        const stage = document.getElementById('paperStage');
+        const model = getActiveModel();
+        if (!model || !stage) return;
+
+        const spec = PAPER_SPECS[state.paperKey] || PAPER_SPECS['B4-portrait'];
+        const targetModels = getModelsForCurrentDestMode(model);
+        let html = '';
+        let pageCursor = 0;
+        targetModels.forEach((subModel, idx) => {
+          const isLast = idx === targetModels.length - 1;
+          const built = buildSheetsHtmlForModel(subModel, spec, pageCursor, !isLast);
+          html += built.html;
+          pageCursor += built.count;
+        });
+        stage.innerHTML = html;
         requestAnimationFrame(applyPaperFit);
       }
 
@@ -1472,8 +3408,10 @@
       // ひな形.xlsx 完全準拠（A〜S 19列グリッド・列幅・結合セル）Excel (.xlsx) 書き出し
       // ============================================================
       function exportStandardExcel() {
-        const model = getActiveModel();
-        if (!model) return;
+        const baseModel = getActiveModel();
+        if (!baseModel) return;
+        const targetModels = getModelsForCurrentDestMode(baseModel);
+        const model = targetModels[0];
         if (!window.XLSX) {
           alert('Excel出力ライブラリの読み込みに失敗しました（オンライン環境で再読み込みしてください）。');
           return;
@@ -1527,13 +3465,17 @@
               merges.push({ s: { r: cursorRow + 1, c: cStart }, e: { r: cursorRow + 1, c: cEnd } });
               merges.push({ s: { r: cursorRow + 2, c: cStart }, e: { r: cursorRow + 2, c: cEnd } });
 
-              // 時刻行 ([記号] [時] [:] [分])
+              // 時刻行 ([記号] [時(最初のみ)] [:] [分])
+              let prevHour = null;
               grp.list.forEach((e, i) => {
                 const r = cursorRow + 3 + i;
                 ensureRow(r);
                 const [hh, mm] = (e.time || '00:00').split(':');
+                const hNum = Number(hh);
+                const isFirstOfHour = prevHour !== hNum;
+                prevHour = hNum;
                 aoa[r][cStart] = e.mark || '';
-                aoa[r][cStart + 1] = Number(hh);
+                aoa[r][cStart + 1] = isFirstOfHour ? hNum : '';
                 aoa[r][cStart + 2] = ':';
                 aoa[r][cStart + 3] = mm;
               });
@@ -1571,6 +3513,83 @@
         ];
 
         const spec = PAPER_SPECS[state.paperKey] || PAPER_SPECS['B4-portrait'];
+        const wb = XLSX.utils.book_new();
+        const stopName = (state.stopMap.get(state.selectedStopId)?.name || '時刻表').replace(/[\\/?*[\]:]/g, '');
+
+        if (spec.pages === 2) {
+          // A4横×2枚重ねモード：平日・土日祝をそれぞれ独立シート（A4横1枚フィット・4列展開）で出力
+          const buildSingleCalSheet = (calTitle, groups) => {
+            const totalCols = 19; // 4列×4セル + 間3列 = 19列 (A..S)
+            const aoa2 = [
+              [`${model.title}（${calTitle}）`, ...new Array(totalCols - 1).fill('')],
+              ['岩手県交通株式会社', ...new Array(totalCols - 1).fill('')],
+              [calTitle, ...new Array(totalCols - 1).fill('')],
+              new Array(totalCols).fill('')
+            ];
+            const merges2 = [
+              { s: { r: 0, c: 0 }, e: { r: 0, c: totalCols - 1 } },
+              { s: { r: 1, c: 0 }, e: { r: 1, c: totalCols - 1 } },
+              { s: { r: 2, c: 0 }, e: { r: 2, c: totalCols - 1 } }
+            ];
+            const ensure2 = (rIdx) => { while (aoa2.length <= rIdx) aoa2.push(new Array(totalCols).fill('')); };
+            let curR = 4;
+            const colStarts = [0, 5, 10, 15];
+            for (let gi = 0; gi < groups.length; gi += 4) {
+              const quad = [groups[gi], groups[gi + 1], groups[gi + 2], groups[gi + 3]].filter(Boolean);
+              let maxH = 0;
+              quad.forEach((grp, slot) => {
+                const cs = colStarts[slot];
+                ensure2(curR + 2);
+                aoa2[curR][cs] = grp.routeName;
+                aoa2[curR + 1][cs] = grp.viaName || '';
+                aoa2[curR + 2][cs] = grp.destName;
+                merges2.push({ s: { r: curR, c: cs }, e: { r: curR, c: cs + 3 } });
+                merges2.push({ s: { r: curR + 1, c: cs }, e: { r: curR + 1, c: cs + 3 } });
+                merges2.push({ s: { r: curR + 2, c: cs }, e: { r: curR + 2, c: cs + 3 } });
+                let prevH = null;
+                grp.list.forEach((e, i) => {
+                  const r = curR + 3 + i;
+                  ensure2(r);
+                  const [hh, mm] = (e.time || '00:00').split(':');
+                  const hNum = Number(hh);
+                  const isFirst = prevH !== hNum;
+                  prevH = hNum;
+                  aoa2[r][cs] = e.mark || '';
+                  aoa2[r][cs + 1] = isFirst ? hNum : '';
+                  aoa2[r][cs + 2] = ':';
+                  aoa2[r][cs + 3] = mm;
+                });
+                if (3 + grp.list.length > maxH) maxH = 3 + grp.list.length;
+              });
+              curR += maxH + 1;
+            }
+            const fR = Math.max(aoa2.length + 1, 24);
+            ensure2(fR);
+            aoa2[fR][0] = model.footer || '多少の遅れはご了承下さい';
+            aoa2[fR][14] = model.revision || '';
+            merges2.push({ s: { r: fR, c: 0 }, e: { r: fR, c: 13 } });
+            merges2.push({ s: { r: fR, c: 14 }, e: { r: fR, c: 18 } });
+            const ws2 = XLSX.utils.aoa_to_sheet(aoa2);
+            ws2['!merges'] = merges2;
+            ws2['!cols'] = [
+              { wch: 5.5 }, { wch: 7.5 }, { wch: 4 }, { wch: 7.5 }, { wch: 2.5 },
+              { wch: 5.5 }, { wch: 7.5 }, { wch: 4 }, { wch: 7.5 }, { wch: 2.5 },
+              { wch: 5.5 }, { wch: 7.5 }, { wch: 4 }, { wch: 7.5 }, { wch: 2.5 },
+              { wch: 5.5 }, { wch: 7.5 }, { wch: 4 }, { wch: 7.5 }
+            ];
+            ws2['!pageSetup'] = { paperSize: spec.excelPaper, orientation: 'landscape', fitToWidth: 1, fitToHeight: 1 };
+            return ws2;
+          };
+          XLSX.utils.book_append_sheet(wb, buildSingleCalSheet('平日通過時刻表', wGroups), '平日');
+          XLSX.utils.book_append_sheet(wb, buildSingleCalSheet('土・日・休日通過時刻表', hGroups), '土日祝');
+          XLSX.writeFile(wb, `${stopName}_通過時刻表_A4横2枚重ね.xlsx`);
+          return;
+        }
+
+        const destSuffix = (targetModels.length === 1 && model.destSubLabel)
+          ? `_${model.destSubLabel.replace(/[\\/?*[\]:\s]/g, '')}`
+          : '';
+
         ws['!pageSetup'] = {
           paperSize: spec.excelPaper,
           orientation: spec.orient,
@@ -1578,10 +3597,10 @@
           fitToHeight: 1
         };
 
-        const wb = XLSX.utils.book_new();
-        const stopName = (state.stopMap.get(state.selectedStopId)?.name || '時刻表').replace(/[\\/?*[\]:]/g, '');
-        XLSX.utils.book_append_sheet(wb, ws, stopName.slice(0, 30));
-        XLSX.writeFile(wb, `${stopName}_通過時刻表_${spec.label.replace(/\s+/g, '')}.xlsx`);
+        const sheetLabel = (model.destSubLabel ? `${stopName}_${model.destSubLabel}` : stopName)
+          .replace(/[\\/?*[\]:]/g, '').slice(0, 30);
+        XLSX.utils.book_append_sheet(wb, ws, sheetLabel);
+        XLSX.writeFile(wb, `${stopName}${destSuffix}_通過時刻表_${spec.label.replace(/\s+/g, '')}.xlsx`);
       }
 
       // ============================================================
@@ -1610,8 +3629,31 @@
       };
 
       document.getElementById('stopSearch').oninput = renderStopList;
-      document.getElementById('routeFilter').onchange = renderStopList;
+      document.getElementById('routeFilter').onchange = () => {
+        renderStopList();
+        const rv = document.getElementById('routeFilter').value;
+        const batchSel = document.getElementById('batchRouteSelect');
+        const batchBtn = document.getElementById('btnBatchPrintRoute');
+        if (batchSel && batchBtn) {
+          batchSel.value = rv === 'ALL' ? '' : rv;
+          batchBtn.disabled = !batchSel.value;
+        }
+      };
       document.getElementById('chkOnlyComplemented').onchange = renderStopList;
+
+      document.getElementById('batchRouteSelect').onchange = (e) => {
+        document.getElementById('btnBatchPrintRoute').disabled = !e.target.value;
+      };
+
+      document.getElementById('chkSlim2ndHeader').onchange = (e) => {
+        state.slim2ndHeader = e.target.checked;
+        if (state.selectedStopId) renderSheetPreview();
+      };
+
+      document.getElementById('chkCompactMerge').onchange = (e) => {
+        state.compactMerge = e.target.checked;
+        if (state.selectedStopId) renderSheetPreview();
+      };
 
       document.getElementById('editStopTitle').oninput = (e) => {
         const m = getActiveModel();
@@ -1722,18 +3764,30 @@
         }
       };
 
-      // 6種類の用紙ボタン（A4/B4/B3 縦横）切替
+      // 表示形式切替（特大文字「時｜分」横並び / 縦1列リスト）
+      document.querySelectorAll('#layoutModeBar .layout-mode-btn').forEach((btn) => {
+        btn.onclick = () => {
+          state.layoutMode = btn.dataset.lmode;
+          document.querySelectorAll('#layoutModeBar .layout-mode-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          if (state.selectedStopId) renderSheetPreview();
+        };
+      });
+
+      // 用紙ボタン（A4/B4/A3 縦横 ＋ A4横×2枚重ね）切替
       document.querySelectorAll('#paperPicker .paper-btn').forEach((btn) => {
         btn.onclick = () => {
-          state.paperKey = btn.dataset.paper;
-          document.querySelectorAll('#paperPicker .paper-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          state.autoSwitched2p = false;
+          if (btn.dataset.paper !== 'A4-landscape-2p') {
+            state.preferredSinglePaper = btn.dataset.paper;
+          }
+          setActivePaperKey(btn.dataset.paper);
           if (state.selectedStopId) {
             renderSheetPreview();
           } else {
             const spec = PAPER_SPECS[state.paperKey];
             const statusEl = document.getElementById('paperFitStatus');
             if (statusEl && spec) {
-              statusEl.innerHTML = `<span>📄 用紙：<strong>${spec.label}</strong>（${spec.wMm}×${spec.hMm}mm）</span><span>バス停をえらぶと1枚フィット表示します</span>`;
+              statusEl.innerHTML = `<span>📄 用紙：<strong>${spec.label}</strong>（${spec.wMm}×${spec.hMm}mm）</span><span>バス停をえらぶと自動フィット表示します</span>`;
             }
           }
         };
@@ -1742,9 +3796,28 @@
         if (state.selectedStopId) applyPaperFit();
       });
 
-      document.getElementById('btnPrintSheet').onclick = () => {
-        const spec = PAPER_SPECS[state.paperKey] || PAPER_SPECS['B4-portrait'];
-        const zoomPct = Math.max(45, Math.min(100, Math.round((state.lastFitScale || 1) * 100)));
+      function injectPrintPageStyle(spec, pageFits) {
+        const printW = spec.wMm - spec.marginMm * 2;
+        const printH = spec.hMm - spec.marginMm * 2 - 2;
+        const printPxW = printW * (96 / 25.4);
+
+        const perPageCss = (pageFits || []).map((fit, idx) => {
+          if (!fit) return '';
+          const ratio = printPxW / (fit.targetW || 760);
+          const printScale = (fit.best || 1) * (fit.fallbackScale || 1) * ratio * 0.97;
+          const printPadY = Math.max(1.5, (fit.bestPadY || 5) * ratio * 0.96);
+          return `
+            .sheet-preview[data-page-idx="${idx}"] .sheet-inner {
+              width: 100% !important;
+              height: 100% !important;
+              transform: none !important;
+              --sheet-scale: ${printScale.toFixed(3)} !important;
+              --row-pad-y: ${printPadY.toFixed(1)}px !important;
+              font-size: calc(16px * ${printScale.toFixed(3)}) !important;
+            }
+          `;
+        }).join('\n');
+
         let styleEl = document.getElementById('dynamicPrintPageStyle');
         if (!styleEl) {
           styleEl = document.createElement('style');
@@ -1754,9 +3827,92 @@
         styleEl.textContent = `
           @media print {
             @page { size: ${spec.wMm}mm ${spec.hMm}mm; margin: ${spec.marginMm}mm; }
-            .sheet-inner { width: 100% !important; transform: none !important; zoom: ${zoomPct}%; }
+            .sheet-preview {
+              width: ${printW}mm !important;
+              height: ${printH}mm !important;
+              overflow: hidden !important;
+            }
+            ${perPageCss}
           }
         `;
+      }
+
+      document.getElementById('btnPrintSheet').onclick = () => {
+        applyPaperFit();
+        const spec = PAPER_SPECS[state.paperKey] || PAPER_SPECS['B4-portrait'];
+        injectPrintPageStyle(spec, state.pageFits);
+        window.print();
+      };
+
+      // 路線まるごと一括印刷モード
+      document.getElementById('btnBatchPrintRoute').onclick = () => {
+        const routeName = document.getElementById('batchRouteSelect').value;
+        if (!routeName || !state.master) return;
+
+        // 対象路線の停車バス停をマスター順（三角料金表順）で収集
+        const targetStops = (state.master.stops || []).filter((s) => {
+          const rs = state.stopRoutesMap.get(s.id);
+          return (rs && rs.has(routeName)) || s.fare_route === routeName;
+        });
+
+        // 発車便が1便以上ある停留所を対象にし、必要なら行先（上り/下り）ごとに分別
+        const splitByDest = document.getElementById('chkBatchSplitDest')?.checked;
+        const baseModels = targetStops
+          .map((s) => ({ stopId: s.id, model: state.edits[s.id] || buildDefaultModelForStop(s.id) }))
+          .filter((x) => (x.model.weekday.length + x.model.holiday.length) > 0);
+
+        const models = [];
+        baseModels.forEach(({ stopId, model: m }) => {
+          if (splitByDest || stopId === 'ichinoseki_sta') {
+            const buckets = getDestBucketsForModel(m, stopId);
+            if (buckets.length >= 2) {
+              buckets.forEach((b) => models.push(buildSubModelForBucket(m, b)));
+            } else {
+              models.push(m);
+            }
+          } else {
+            models.push(m);
+          }
+        });
+
+        if (models.length === 0) {
+          alert(`「${routeName}」に発車便のある停留所が見つかりませんでした。`);
+          return;
+        }
+
+        const spec = PAPER_SPECS[state.paperKey] || PAPER_SPECS['B4-portrait'];
+        const totalPages = models.length * (spec.pages || 1);
+        if (!confirm(`「${routeName}」の計 ${models.length} シート（${totalPages} ページ / ${spec.label}）を一括印刷します。\n※編集済みの停留所は編集内容が反映されます。よろしいですか？`)) {
+          return;
+        }
+
+        const stage = document.getElementById('paperStage');
+        const prevHtml = stage.innerHTML;
+
+        let batchHtml = '';
+        let pageCursor = 0;
+        models.forEach((m, idx) => {
+          const isLast = idx === models.length - 1;
+          const built = buildSheetsHtmlForModel(m, spec, pageCursor, !isLast);
+          batchHtml += built.html;
+          pageCursor += built.count;
+        });
+
+        stage.innerHTML = batchHtml;
+        const availW = Math.max(320, stage.clientWidth - 28);
+        const sheets = Array.from(stage.querySelectorAll('.sheet-preview'));
+        const batchFits = unifyTwoPagePairFits(sheets, sheets.map((el) => fitSingleSheet(el, spec, availW)), spec);
+        injectPrintPageStyle(spec, batchFits);
+
+        const restoreAfterPrint = () => {
+          window.removeEventListener('afterprint', restoreAfterPrint);
+          if (state.selectedStopId) {
+            renderSheetPreview();
+          } else {
+            stage.innerHTML = prevHtml;
+          }
+        };
+        window.addEventListener('afterprint', restoreAfterPrint);
         window.print();
       };
       document.getElementById('btnExportExcel').onclick = exportStandardExcel;
@@ -1880,6 +4036,50 @@
             await handleInspFile(new File([await pdfRes.blob()], fname, { type: 'application/pdf' }));
           };
         } catch (_) {}
+      }
+
+      // 営業所設定モーダル初期化
+      const appSettings = loadAppSettings();
+      applyAppSettings(appSettings);
+
+      const officeModal = document.getElementById('officeSettingsModal');
+      const inputOfficeName = document.getElementById('inputOfficeName');
+      const btnOfficeSettings = document.getElementById('btnOfficeSettings');
+      const btnSaveOfficeSettings = document.getElementById('btnSaveOfficeSettings');
+      const btnCancelOfficeSettings = document.getElementById('btnCancelOfficeSettings');
+      const btnResetOfficeName = document.getElementById('btnResetOfficeName');
+
+      if (btnOfficeSettings && officeModal && inputOfficeName) {
+        const closeOfficeModal = () => officeModal.classList.remove('open');
+        btnOfficeSettings.onclick = () => {
+          inputOfficeName.value = appSettings.officeName;
+          officeModal.classList.add('open');
+          inputOfficeName.focus();
+          inputOfficeName.select();
+        };
+        if (btnCancelOfficeSettings) btnCancelOfficeSettings.onclick = closeOfficeModal;
+        officeModal.onclick = (e) => {
+          if (e.target === officeModal) closeOfficeModal();
+        };
+        if (btnResetOfficeName) {
+          btnResetOfficeName.onclick = () => {
+            inputOfficeName.value = DEFAULT_APP_SETTINGS.officeName;
+            inputOfficeName.focus();
+          };
+        }
+        if (btnSaveOfficeSettings) {
+          btnSaveOfficeSettings.onclick = () => {
+            const nextName = inputOfficeName.value.trim() || DEFAULT_APP_SETTINGS.officeName;
+            appSettings.officeName = nextName;
+            saveAppSettings(appSettings);
+            applyAppSettings(appSettings);
+            closeOfficeModal();
+          };
+        }
+        inputOfficeName.onkeydown = (e) => {
+          if (e.key === 'Enter' && btnSaveOfficeSettings) btnSaveOfficeSettings.click();
+          if (e.key === 'Escape') closeOfficeModal();
+        };
       }
 
       loadMasterData();

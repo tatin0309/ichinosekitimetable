@@ -1,17 +1,26 @@
 # 一関営業所管内 時刻表マスターデータ生成スクリプト (tools/build_master.ps1)
-# DiaDesk の時刻表データ + 料金表PDF解析データ(fares.json) を統合し、
-# 時刻表PDFに抜けがあるバス停（一関営業所・一関駅線の途中停、中田団地線の雇用促進住宅前、平泉循環線等）を自動補完する。
+# 基本三角料金表（fare_table.pdf / fares.json）を基準（正）として停留所マスターを構築し、
+# 旧バス停（一関駅口 等）の除去・旧名称の正式名称統一（促進住宅前 → 雇用促進住宅前）および
+# 時刻表PDFに抜けがある途中停留所の区界比按分補完を行う。
 param(
-    [string]$TimetableJson = "S:\src\projects\DiaDesk\data\timetable.json",
-    [string]$FaresJson     = "S:\src\projects\DiaDesk\data\fares.json",
+    [string]$TimetableJson = "",
+    [string]$FaresJson     = "",
     [string]$OutJson       = ""
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
-$ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+$ScriptDir   = Split-Path -Parent $MyInvocation.MyCommand.Path
 $ProjectRoot = Split-Path -Parent $ScriptDir
+$ProjectsDir = Split-Path -Parent $ProjectRoot
+
+if ([string]::IsNullOrWhiteSpace($TimetableJson)) {
+    $TimetableJson = Join-Path $ProjectsDir "DiaDesk\data\timetable.json"
+}
+if ([string]::IsNullOrWhiteSpace($FaresJson)) {
+    $FaresJson = Join-Path $ProjectsDir "DiaDesk\data\fares.json"
+}
 if ([string]::IsNullOrWhiteSpace($OutJson)) {
     $OutJson = Join-Path $ProjectRoot "data\master_timetable.json"
 }
@@ -39,79 +48,137 @@ function Get-ZonePosition($zVal) {
     return [double]$zVal
 }
 
+function New-FareStopId([string]$name) {
+    $md5 = [System.Security.Cryptography.MD5]::Create()
+    $hashBytes = $md5.ComputeHash([System.Text.Encoding]::UTF8.GetBytes("fare:$name"))
+    $hex = ([BitConverter]::ToString($hashBytes) -replace '-', '').ToLower().Substring(0, 8)
+    return "fare_$hex"
+}
+
 # 1. 元データ読み込み
 $tt = Get-Content -Raw -Encoding UTF8 $TimetableJson | ConvertFrom-Json
 $fd = Get-Content -Raw -Encoding UTF8 $FaresJson | ConvertFrom-Json
 
-# 2. 停留所マスター構築（時刻表ベース + 料金表PDF補完）
-$stopById = @{}
-$stopIdByName = @{}
-$stopsList = New-Object System.Collections.ArrayList
+# 旧名称・表記ゆれ → 三角料金表の正式名称への正規化マップ
+$legacyNameToOfficial = @{
+    "促進住宅前" = "雇用促進住宅前"
+    "祥雲寺"     = "祥雲寺前"
+    "願成寺"     = "願成寺前"
+}
 
+# 元 timetable.json の停留所索引
+$ttStopById   = @{}
+$ttStopByName = @{}
 foreach ($s in $tt.stops) {
-    $entry = [PSCustomObject]@{
-        id           = $s.id
-        name         = $s.name
-        kana         = $s.kana
-        is_hub       = [bool]$s.is_hub
-        source       = "timetable_pdf"
-        complemented = $false
+    $ttStopById[$s.id] = $s
+    if (-not $ttStopByName.ContainsKey($s.name)) {
+        $ttStopByName[$s.name] = $s
     }
-    $stopById[$s.id] = $entry
-    $stopIdByName[$s.name] = $s.id
-    [void]$stopsList.Add($entry)
 }
 
-# 料金表PDF表記ゆれエイリアス
-$fareAlias = @{
-    "祥雲寺前" = "祥雲寺"
-    "願成寺前" = "願成寺"
-}
-
+# 2. 三角料金表（fares.json）を基準として正式停留所マスターを構築
+$stopById          = @{}
+$stopIdByName      = @{}
+$fareStopNameSet   = New-Object 'System.Collections.Generic.HashSet[string]'
+$stopsList         = New-Object System.Collections.ArrayList
 $complementedStops = New-Object System.Collections.ArrayList
-$complementedTripCount = 0
+$normalizedAliases = New-Object System.Collections.ArrayList
+$excludedLegacy    = New-Object System.Collections.ArrayList
+$excludedLegacySet = New-Object 'System.Collections.Generic.HashSet[string]'
+
+# 旧ID → 正式ID のリマップ表（例: sokushin_jutaku → 雇用促進住宅前 の正式ID）
+$ttIdRemap = @{}
 
 foreach ($tbl in $fd.tables) {
     if (-not $tbl.stop_to_zone) { continue }
     foreach ($prop in $tbl.stop_to_zone.PSObject.Properties) {
-        $sname = $prop.Name
-        if ($stopIdByName.ContainsKey($sname)) { continue }
-        $aliasTarget = if ($fareAlias.ContainsKey($sname)) { $fareAlias[$sname] } else { $null }
-        if ($aliasTarget -and $stopIdByName.ContainsKey($aliasTarget)) {
-            # 既存停留所の別名として紐付け（重複登録しない）
-            $stopIdByName[$sname] = $stopIdByName[$aliasTarget]
-            continue
+        $officialName = $prop.Name
+        [void]$fareStopNameSet.Add($officialName)
+        if ($stopIdByName.ContainsKey($officialName)) { continue }
+
+        # timetable.json に同名の既存停留所があるか、または旧名称エイリアスがあるか確認
+        $matchedTt = $null
+        if ($ttStopByName.ContainsKey($officialName)) {
+            $matchedTt = $ttStopByName[$officialName]
+        } else {
+            foreach ($kv in $legacyNameToOfficial.GetEnumerator()) {
+                if ($kv.Value -eq $officialName -and $ttStopByName.ContainsKey($kv.Key)) {
+                    $matchedTt = $ttStopByName[$kv.Key]
+                    [void]$normalizedAliases.Add([PSCustomObject]@{
+                        from = $kv.Key
+                        to   = $officialName
+                    })
+                    break
+                }
+            }
         }
-        # 新規補完停留所として追加
-        $md5 = [System.Security.Cryptography.MD5]::Create()
-        $hashBytes = $md5.ComputeHash([System.Text.Encoding]::UTF8.GetBytes("fare:$sname"))
-        $hex = ([BitConverter]::ToString($hashBytes) -replace '-', '').ToLower().Substring(0, 8)
-        $newId = "fare_$hex"
-        $newStop = [PSCustomObject]@{
-            id           = $newId
-            name         = $sname
-            kana         = ""
-            is_hub       = $false
-            source       = "fare_table_pdf"
-            fare_route   = $tbl.name
-            complemented = $true
+
+        if ($null -ne $matchedTt) {
+            $sid = $matchedTt.id
+            $entry = [PSCustomObject]@{
+                id           = $sid
+                name         = $officialName
+                kana         = $matchedTt.kana
+                is_hub       = [bool]$matchedTt.is_hub
+                source       = "fare_table_pdf"
+                fare_route   = $tbl.name
+                complemented = $false
+            }
+            $ttIdRemap[$matchedTt.id] = $sid
+        } else {
+            # 時刻表PDFに載っていない三角料金表停留所（平泉循環線など）
+            $sid = New-FareStopId $officialName
+            $entry = [PSCustomObject]@{
+                id           = $sid
+                name         = $officialName
+                kana         = ""
+                is_hub       = $false
+                source       = "fare_table_pdf"
+                fare_route   = $tbl.name
+                complemented = $true
+            }
+            [void]$complementedStops.Add([PSCustomObject]@{
+                id    = $sid
+                name  = $officialName
+                route = $tbl.name
+            })
         }
-        $stopById[$newId] = $newStop
-        $stopIdByName[$sname] = $newId
-        [void]$stopsList.Add($newStop)
-        [void]$complementedStops.Add([PSCustomObject]@{
-            id    = $newId
-            name  = $sname
-            route = $tbl.name
-        })
+
+        $stopById[$sid] = $entry
+        $stopIdByName[$officialName] = $sid
+        [void]$stopsList.Add($entry)
     }
 }
 
-# 3. ルートマップ作成
+# 同名・別場所バス停の分離定義（竹山：一関平泉線 と 一関中心市街地循環線）
+if ($stopById.ContainsKey("takeyama")) {
+    $stopById["takeyama"].name = "竹山（一関平泉線）"
+    $stopById["takeyama"] | Add-Member -NotePropertyName "sheet_title" -NotePropertyValue "「 竹山 」停留所" -Force
+}
+$takeyamaJunkai = [PSCustomObject]@{
+    id           = "takeyama_junkai"
+    name         = "竹山（循環線）"
+    kana         = "たけやまじゅんかんせん"
+    sheet_title  = "「 竹山 」停留所"
+    is_hub       = $false
+    source       = "fare_table_pdf"
+    fare_route   = "一関中心市街地循環線"
+    complemented = $false
+}
+$stopById["takeyama_junkai"] = $takeyamaJunkai
+[void]$stopsList.Add($takeyamaJunkai)
+
+# 旧名称エイリアスのIDもすべて正式IDへリマップ
+foreach ($kv in $legacyNameToOfficial.GetEnumerator()) {
+    if ($ttStopByName.ContainsKey($kv.Key) -and $stopIdByName.ContainsKey($kv.Value)) {
+        $ttIdRemap[$ttStopByName[$kv.Key].id] = $stopIdByName[$kv.Value]
+    }
+}
+
+# 3. ルートマップ作成 & 料金表の順序付き停留所リスト作成
 $routeMap = @{}
 foreach ($r in $tt.routes) { $routeMap[$r.route_id] = $r }
 
-# 4. 料金表PDFから「路線ごとの順序付き停留所リスト（区界位置付き）」を作成
 $fareTableByRoute = @{}
 foreach ($tbl in $fd.tables) {
     if (-not $tbl.stop_to_zone) { continue }
@@ -120,6 +187,9 @@ foreach ($tbl in $fd.tables) {
     foreach ($prop in $tbl.stop_to_zone.PSObject.Properties) {
         $sname = $prop.Name
         $sid = $stopIdByName[$sname]
+        if ($tbl.id -eq "ichinoseki_junkai_133" -and $sname -eq "竹山") {
+            $sid = "takeyama_junkai"
+        }
         $pos = Get-ZonePosition $prop.Value
         [void]$ordered.Add([PSCustomObject]@{
             stop_id = $sid
@@ -135,14 +205,26 @@ foreach ($tbl in $fd.tables) {
     }
 }
 
-# 5. 各便の抜け途中停留所を料金表の区界・キロ程比で自動按分補完
+# fares.json 未展開だが fare_table.pdf (P5:129 須川温泉延長 / P14:138 大船渡・気仙沼一関線) に
+# 現行掲載されている路線の停留所は保持し、それ以外の三角料金表非掲載停（一関駅口等）は旧停留所として除外する
+function Test-ExtendedFarePdfRoute([string]$routeName) {
+    return ($routeName -like "*須川温泉*" -or $routeName -like "*大船渡*" -or $routeName -like "*気仙沼*")
+}
+
+# 明確な旧停留所（三角料金表PDF全14ページに非掲載）
+$explicitLegacyNames = New-Object 'System.Collections.Generic.HashSet[string]'
+[void]$explicitLegacyNames.Add("一関駅口")
+
+# 4. 各便の停留所を三角料金表基準で正規化・旧停留所除去・途中停按分補完
 $outTrips = New-Object System.Collections.ArrayList
+$complementedTripCount = 0
+$extendedStopCount = 0
 
 foreach ($trip in $tt.trips) {
     $r = $routeMap[$trip.route_id]
     $rName = if ($r) { [string]$r.route_name } else { "" }
 
-    # 該当する料金表を検索
+    # 該当する三角料金表を検索
     $matchedFare = $null
     foreach ($kv in $fareTableByRoute.GetEnumerator()) {
         foreach ($m in $kv.Value.table.route_match) {
@@ -154,11 +236,79 @@ foreach ($trip in $tt.trips) {
         if ($matchedFare) { break }
     }
 
-    $origSt = @($trip.stop_times)
+    $isExtendedPdfRoute = Test-ExtendedFarePdfRoute $rName
+
+    # Step 4a: 停留所IDの正規化＆旧停留所の除去
+    $cleanedSt = New-Object System.Collections.ArrayList
+    foreach ($cur in @($trip.stop_times)) {
+        $origStop = $ttStopById[$cur.stop_id]
+        $origName = if ($origStop) { [string]$origStop.name } else { "" }
+
+        # 明示的な旧停留所は全路線から除去
+        if ($explicitLegacyNames.Contains($origName)) {
+            if ($excludedLegacySet.Add($origName)) {
+                [void]$excludedLegacy.Add([PSCustomObject]@{ id = $cur.stop_id; name = $origName; route = $rName })
+            }
+            continue
+        }
+
+        # 三角料金表の正式IDへリマップ済みの場合
+        if ($ttIdRemap.ContainsKey($cur.stop_id)) {
+            $mappedId = $ttIdRemap[$cur.stop_id]
+            # 一関中心市街地循環線の「竹山」は別バス停 takeyama_junkai へ分離
+            if ($mappedId -eq "takeyama" -and $rName -like "*循環*") {
+                $mappedId = "takeyama_junkai"
+            }
+            [void]$cleanedSt.Add([PSCustomObject]@{
+                stop_id      = $mappedId
+                arrival      = $cur.arrival
+                departure    = $cur.departure
+                platform     = $cur.platform
+                estimated    = $false
+                complemented = $false
+            })
+            continue
+        }
+
+        # 三角料金表(fares.json)に未収録の停留所
+        if ($isExtendedPdfRoute -and $null -ne $origStop) {
+            # fare_table.pdf P5(129)/P14(138) の現行区間停留所として登録・保持
+            if (-not $stopById.ContainsKey($origStop.id)) {
+                $extEntry = [PSCustomObject]@{
+                    id           = $origStop.id
+                    name         = $origStop.name
+                    kana         = $origStop.kana
+                    is_hub       = [bool]$origStop.is_hub
+                    source       = "fare_table_pdf_ext"
+                    fare_route   = $rName
+                    complemented = $false
+                }
+                $stopById[$origStop.id] = $extEntry
+                $stopIdByName[$origStop.name] = $origStop.id
+                [void]$stopsList.Add($extEntry)
+                $extendedStopCount++
+            }
+            [void]$cleanedSt.Add([PSCustomObject]@{
+                stop_id      = $origStop.id
+                arrival      = $cur.arrival
+                departure    = $cur.departure
+                platform     = $cur.platform
+                estimated    = $false
+                complemented = $false
+            })
+        } else {
+            # 三角料金表に存在しない旧停留所として除外
+            if ($origName -and $excludedLegacySet.Add($origName)) {
+                [void]$excludedLegacy.Add([PSCustomObject]@{ id = $cur.stop_id; name = $origName; route = $rName })
+            }
+        }
+    }
+
+    # Step 4b: 抜け途中停留所を三角料金表の区界比で按分補完
+    $origSt = @($cleanedSt)
     $newSt = New-Object System.Collections.ArrayList
 
     if ($matchedFare -and $origSt.Count -ge 2) {
-        # 料金表の停留所マップ（stop_id -> pos, order）
         $fMap = @{}
         foreach ($fs in $matchedFare.ordered) {
             if (-not $fMap.ContainsKey($fs.stop_id)) {
@@ -167,16 +317,12 @@ foreach ($trip in $tt.trips) {
         }
 
         $tripHadComplement = $false
+        $existingInTrip = @{}
+        foreach ($x in $origSt) { $existingInTrip[$x.stop_id] = $true }
+
         for ($i = 0; $i -lt $origSt.Count; $i++) {
             $cur = $origSt[$i]
-            [void]$newSt.Add([PSCustomObject]@{
-                stop_id      = $cur.stop_id
-                arrival      = $cur.arrival
-                departure    = $cur.departure
-                platform     = $cur.platform
-                estimated    = $false
-                complemented = $false
-            })
+            [void]$newSt.Add($cur)
 
             if ($i -lt ($origSt.Count - 1)) {
                 $nxt = $origSt[$i + 1]
@@ -193,10 +339,6 @@ foreach ($trip in $tt.trips) {
                         $p1 = $fCur.pos
                         $p2 = $fNxt.pos
                         $pSpan = [Math]::Abs($p2 - $p1)
-
-                        # 既にこの便に含まれている停留所IDは二重挿入しない
-                        $existingInTrip = @{}
-                        foreach ($x in $origSt) { $existingInTrip[$x.stop_id] = $true }
 
                         for ($k = $o1 + $step; $k -ne $o2; $k += $step) {
                             $mid = $matchedFare.ordered[$k]
@@ -216,6 +358,7 @@ foreach ($trip in $tt.trips) {
                                 estimated    = $true
                                 complemented = $true
                             })
+                            $existingInTrip[$mid.stop_id] = $true
                             $tripHadComplement = $true
                         }
                     }
@@ -224,39 +367,38 @@ foreach ($trip in $tt.trips) {
         }
         if ($tripHadComplement) { $complementedTripCount++ }
     } else {
-        foreach ($cur in $origSt) {
-            [void]$newSt.Add([PSCustomObject]@{
-                stop_id      = $cur.stop_id
-                arrival      = $cur.arrival
-                departure    = $cur.departure
-                platform     = $cur.platform
-                estimated    = $false
-                complemented = $false
-            })
-        }
+        foreach ($cur in $origSt) { [void]$newSt.Add($cur) }
     }
 
-    [void]$outTrips.Add([PSCustomObject]@{
-        trip_id       = $trip.trip_id
-        route_id      = $trip.route_id
-        calendar      = $trip.calendar
-        exclude_flags = @($trip.exclude_flags)
-        note          = $trip.note
-        stop_times    = @($newSt)
-    })
+    if ($newSt.Count -ge 2) {
+        [void]$outTrips.Add([PSCustomObject]@{
+            trip_id       = $trip.trip_id
+            route_id      = $trip.route_id
+            calendar      = $trip.calendar
+            exclude_flags = @($trip.exclude_flags)
+            note          = $trip.note
+            stop_times    = @($newSt)
+        })
+    }
 }
 
-# 6. 出力JSON組み立て
+# 5. 出力JSON組み立て
 $master = [PSCustomObject]@{
     meta = [PSCustomObject]@{
         generated_at            = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss")
         revision_date           = $tt.meta.revision_date
         operator                = "岩手県交通株式会社 一関営業所"
-        source_timetable        = "DiaDesk/data/timetable.json (全13PDF統合)"
-        source_fares            = "DiaDesk/fares/fare_table.pdf (料金表PDF補完)"
+        base_standard           = "基本三角料金表基準 (fare_table.pdf / fares.json)"
+        source_fares            = "DiaDesk/data/fares.json (基本三角料金表 12路線・147停基準)"
+        source_timetable        = "DiaDesk/data/timetable.json (全13PDF時刻結合)"
         total_stops             = $stopsList.Count
+        fare_base_stop_count    = $fareStopNameSet.Count
+        extended_pdf_stop_count = $extendedStopCount
         complemented_stop_count = $complementedStops.Count
         complemented_trip_count = $complementedTripCount
+        excluded_legacy_count   = $excludedLegacy.Count
+        excluded_legacy_stops   = @($excludedLegacy)
+        normalized_aliases      = @($normalizedAliases)
         complemented_stops      = @($complementedStops)
     }
     stops  = @($stopsList)
@@ -273,11 +415,15 @@ $jsText = "window.__MASTER_TIMETABLE__ = " + $jsonText + ";`n"
 [System.IO.File]::WriteAllText($OutJs, $jsText, (New-Object System.Text.UTF8Encoding($false)))
 
 Write-Host "============================================================"
-Write-Host "マスターデータ生成完了: $OutJson"
-Write-Host "総停留所数: $($stopsList.Count)（料金表PDFからの新規補完: $($complementedStops.Count) 停留所）"
+Write-Host "三角料金表基準 マスターデータ生成完了: $OutJson"
+Write-Host "総停留所数: $($stopsList.Count)（三角料金表基準: $($fareStopNameSet.Count) 停 + P5/P14延長区間: $extendedStopCount 停）"
 Write-Host "総便数    : $($outTrips.Count)（途中停を按分補完した便: $complementedTripCount 便）"
-Write-Host "新規補完停留所:"
-foreach ($cs in $complementedStops) {
-    Write-Host "  + $($cs.name) [$($cs.route)]"
+Write-Host "正式名称へ統一した旧名称 ($($normalizedAliases.Count) 件):"
+foreach ($na in $normalizedAliases) {
+    Write-Host "  ~ $($na.from) -> $($na.to)"
+}
+Write-Host "除外した旧停留所 ($($excludedLegacy.Count) 件):"
+foreach ($ex in $excludedLegacy) {
+    Write-Host "  - $($ex.name) [$($ex.route)]"
 }
 Write-Host "============================================================"

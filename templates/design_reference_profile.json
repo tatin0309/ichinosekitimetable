@@ -1,0 +1,42 @@
+{
+  "profile_name": "diamaker_standard_design_v1",
+  "reference_pdf": "input/pdf/20261228155258.pdf",
+  "approved_as_baseline": true,
+  "description": "「一関駅前」停留所 5番のりば（20261228155258.pdf）を基準とするDiaMaker標準時刻表デザインプロファイル",
+  "layout": {
+    "orientation": "portrait",
+    "default_paper": "B4-portrait",
+    "timetable_mode": "clock",
+    "columns": "2col_weekday_holiday",
+    "outer_border": "2px solid #000000 with rounded corners",
+    "header": {
+      "title_style": "single_line_centered_auto_fit",
+      "title_divider": "double_underline"
+    },
+    "day_columns": {
+      "left_label": "平日 運行ダイヤ",
+      "right_label": "土日祝 運行ダイヤ",
+      "border": "independent rounded black border per half",
+      "title_fit": "single_line_unified_font_size"
+    },
+    "route_header": {
+      "route_name_font": "unified_across_all_columns_in_sheet",
+      "dest_pill_style": "rounded_black_border_pill_unified_font_size",
+      "horizontal_alignment": "sync_min_height_across_weekday_and_holiday",
+      "multi_dest_naming": "list_both_names_when_2_destinations_avoid_ambiguous_ta"
+    },
+    "time_table": {
+      "format": "one_row_per_departure_hour_bar_minute",
+      "dest_badge": "inline_rounded_square_single_kanji_badge"
+    },
+    "footer": {
+      "row1_left": "legend (【凡例】...)",
+      "row1_right": "note (多少の遅れはご了承下さい)",
+      "row2_left": "company_and_revision (岩手県交通株式会社（令和○年○月○日改正）)"
+    },
+    "print": {
+      "color_mode": "pure_monochrome_black_on_white",
+      "hide_ui_and_credits": true
+    }
+  }
+}

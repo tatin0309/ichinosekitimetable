@@ -1,19 +1,31 @@
 window.__MASTER_TIMETABLE__ = {
     "meta":  {
-                 "generated_at":  "2026-12-26 15:48:44",
+                 "generated_at":  "08-12-27 00:58:17",
                  "revision_date":  "2026-06-13",
                  "operator":  "岩手県交通株式会社 一関営業所",
-                 "source_timetable":  "DiaDesk/data/timetable.json (全13PDF統合)",
-                 "source_fares":  "DiaDesk/fares/fare_table.pdf (料金表PDF補完)",
-                 "total_stops":  217,
-                 "complemented_stop_count":  6,
+                 "base_standard":  "基本三角料金表基準 (fare_table.pdf / fares.json)",
+                 "source_fares":  "DiaDesk/data/fares.json (基本三角料金表 12路線・147停基準)",
+                 "source_timetable":  "DiaDesk/data/timetable.json (全13PDF時刻結合)",
+                 "total_stops":  216,
+                 "fare_base_stop_count":  147,
+                 "extended_pdf_stop_count":  68,
+                 "complemented_stop_count":  5,
                  "complemented_trip_count":  123,
-                 "complemented_stops":  [
+                 "excluded_legacy_count":  1,
+                 "excluded_legacy_stops":  [
+                                               {
+                                                   "id":  "ichinoseki_ekiguchi",
+                                                   "name":  "一関駅口",
+                                                   "route":  "本郷線"
+                                               }
+                                           ],
+                 "normalized_aliases":  [
                                             {
-                                                "id":  "fare_8e18d626",
-                                                "name":  "雇用促進住宅前",
-                                                "route":  "中田団地線"
-                                            },
+                                                "from":  "促進住宅前",
+                                                "to":  "雇用促進住宅前"
+                                            }
+                                        ],
+                 "complemented_stops":  [
                                             {
                                                 "id":  "fare_f7181ee3",
                                                 "name":  "道の駅平泉",
@@ -43,403 +55,12 @@ window.__MASTER_TIMETABLE__ = {
              },
     "stops":  [
                   {
-                      "id":  "ichinoseki_depot",
-                      "name":  "一関営業所",
-                      "kana":  "いちのせきえいぎょうしょ",
-                      "is_hub":  true,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
                       "id":  "ichinoseki_sta",
                       "name":  "一関駅前",
                       "kana":  "いちのせきえきまえ",
                       "is_hub":  true,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "ichinoseki_cityhall",
-                      "name":  "一関市役所前",
-                      "kana":  "いちのせきしやくしょまえ",
-                      "is_hub":  true,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "iwai_nankou_hosp",
-                      "name":  "磐井・南光病院",
-                      "kana":  "いわいなんこうびょういん",
-                      "is_hub":  true,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "usuginu",
-                      "name":  "薄衣",
-                      "kana":  "うすぎぬ",
-                      "is_hub":  true,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "ofunato_depot",
-                      "name":  "大船渡営業所",
-                      "kana":  "おおふなとえいぎょうしょ",
-                      "is_hub":  true,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "kesennuma_sta",
-                      "name":  "気仙沼駅前",
-                      "kana":  "けせんぬまえきまえ",
-                      "is_hub":  true,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "genbikei",
-                      "name":  "厳美渓",
-                      "kana":  "げんびけい",
-                      "is_hub":  true,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "senmaya_bt",
-                      "name":  "千厩バスターミナル",
-                      "kana":  "せんまやばすたーみなる",
-                      "is_hub":  true,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "senmaya_hosp",
-                      "name":  "千厩病院前",
-                      "kana":  "せんまやびょういんまえ",
-                      "is_hub":  true,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "hiraizumi_sta",
-                      "name":  "平泉駅前",
-                      "kana":  "ひらいずみえきまえ",
-                      "is_hub":  true,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "yamanome_sta",
-                      "name":  "山目駅前",
-                      "kana":  "やまのめえきまえ",
-                      "is_hub":  true,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "rikuzentakata_sta",
-                      "name":  "陸前高田駅",
-                      "kana":  "りくぜんたかたえき",
-                      "is_hub":  true,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_0a0b9f23",
-                      "name":  "朝日ヶ丘団地前",
-                      "kana":  "あさひがおかだんちまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "aeon_ichinoseki",
-                      "name":  "イオン一関",
-                      "kana":  "いおんいちのせき",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_01d667d6",
-                      "name":  "イオンスーパーセンター一関",
-                      "kana":  "いおんすーぱーせんたーいちのせき",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_ae344a3e",
-                      "name":  "石法華",
-                      "kana":  "いしぼっけ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_69b211f1",
-                      "name":  "磯沢口",
-                      "kana":  "いそざわぐち",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_80c1b067",
-                      "name":  "板川",
-                      "kana":  "いたかわ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_a1dd6819",
-                      "name":  "一ノ沢",
-                      "kana":  "いちのさわ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "ichinoseki_ichiko",
-                      "name":  "一関一高前",
-                      "kana":  "いちのせきいちこうまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "ichinoseki_ekiguchi",
-                      "name":  "一関駅口",
-                      "kana":  "いちのせきえきぐち",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "ichinoseki_higashiguchi",
-                      "name":  "一関駅東口",
-                      "kana":  "いちのせきえきひがしぐち",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_f6c576dc",
-                      "name":  "一関警察署",
-                      "kana":  "いちのせきけいさつしょ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_2e912cf8",
-                      "name":  "一関市総合体育館前",
-                      "kana":  "いちのせきしそうごうたいいくかんまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_a7a60499",
-                      "name":  "一関市役所西",
-                      "kana":  "いちのせきしやくしょにし",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_bf2ec477",
-                      "name":  "一関市役所室根支所前",
-                      "kana":  "いちのせきしやくしょむろねししょまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_7bfebce7",
-                      "name":  "一関小学校前",
-                      "kana":  "いちのせきしょうがっこうまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "ichinoseki_seimei",
-                      "name":  "一関清明支援学校",
-                      "kana":  "いちのせきせいめいしえんがっこう",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_bbd10782",
-                      "name":  "一関中学校前",
-                      "kana":  "いちのせきちゅうがっこうまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "ichinoseki_niko",
-                      "name":  "一関二高前",
-                      "kana":  "いちのせきにこうまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_5a2be914",
-                      "name":  "一関流通団地前",
-                      "kana":  "いちのせきりゅうつうだんちまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_5d62ffec",
-                      "name":  "市野々原",
-                      "kana":  "いちののはら",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_ebb6096f",
-                      "name":  "磐井中学校入口",
-                      "kana":  "いわいちゅうがっこういりぐち",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "iwai_bashi",
-                      "name":  "磐井橋",
-                      "kana":  "いわいばし",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_c226f41e",
-                      "name":  "岩手病院前",
-                      "kana":  "いわてびょういんまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_a33aceb9",
-                      "name":  "丑沢",
-                      "kana":  "うしざわ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_30c161b8",
-                      "name":  "薄衣新町",
-                      "kana":  "うすぎぬしんまち",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_6dc1a81a",
-                      "name":  "厩橋",
-                      "kana":  "うまやばし",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_1752285b",
-                      "name":  "梅田",
-                      "kana":  "うめだ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_adb191ae",
-                      "name":  "梅の木",
-                      "kana":  "うめのき",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_8c2b87db",
-                      "name":  "漆崎",
-                      "kana":  "うるしざき",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_f05265f6",
-                      "name":  "上野",
-                      "kana":  "うわの",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_32d8b79b",
-                      "name":  "円満寺前",
-                      "kana":  "えんまんじまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_cd85da5d",
-                      "name":  "大佐",
-                      "kana":  "おおさ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_b00fcc1b",
-                      "name":  "大沢",
-                      "kana":  "おおさわ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_f5755afd",
-                      "name":  "大槻町",
-                      "kana":  "おおつきちょう",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_42af059f",
-                      "name":  "大船渡駅前",
-                      "kana":  "おおふなとえきまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_6c432682",
-                      "name":  "大船渡東高校前",
-                      "kana":  "おおふなとひがしこうこうまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "omachi_kado",
-                      "name":  "大町角",
-                      "kana":  "おおまちかど",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "一関平泉線",
                       "complemented":  false
                   },
                   {
@@ -447,1239 +68,54 @@ window.__MASTER_TIMETABLE__ = {
                       "name":  "大町通り",
                       "kana":  "おおまちどおり",
                       "is_hub":  false,
-                      "source":  "timetable_pdf",
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "一関平泉線",
                       "complemented":  false
                   },
                   {
-                      "id":  "st_b3d1f4d7",
-                      "name":  "沖野々",
-                      "kana":  "おきのの",
+                      "id":  "omachi_kado",
+                      "name":  "大町角",
+                      "kana":  "おおまちかど",
                       "is_hub":  false,
-                      "source":  "timetable_pdf",
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "一関平泉線",
                       "complemented":  false
                   },
                   {
-                      "id":  "st_deaea62f",
-                      "name":  "小沢アパート前",
-                      "kana":  "おざわあぱーとまえ",
+                      "id":  "ichinoseki_ichiko",
+                      "name":  "一関一高前",
+                      "kana":  "いちのせきいちこうまえ",
                       "is_hub":  false,
-                      "source":  "timetable_pdf",
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "一関平泉線",
                       "complemented":  false
                   },
                   {
-                      "id":  "st_bcae7d11",
-                      "name":  "小沢入口",
-                      "kana":  "おざわいりぐち",
+                      "id":  "iwai_bashi",
+                      "name":  "磐井橋",
+                      "kana":  "いわいばし",
                       "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "ozawa_danchi",
-                      "name":  "小沢団地",
-                      "kana":  "おざわだんち",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_a98a9e03",
-                      "name":  "折壁駅前",
-                      "kana":  "おりかべえきまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_c9d0f73f",
-                      "name":  "オーレン",
-                      "kana":  "おーれん",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_09c3a058",
-                      "name":  "片倉前",
-                      "kana":  "かたくらまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_de299c47",
-                      "name":  "金田橋",
-                      "kana":  "かねだばし",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_df094cc4",
-                      "name":  "構井田",
-                      "kana":  "かまいだ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_faed0c03",
-                      "name":  "上長部",
-                      "kana":  "かみおさべ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_ec51cfeb",
-                      "name":  "上双六",
-                      "kana":  "かみすごろく",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_3e190fab",
-                      "name":  "上の橋通り",
-                      "kana":  "かみのはしどおり",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_04f00803",
-                      "name":  "亀田",
-                      "kana":  "かめだ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_29c43923",
-                      "name":  "亀の井ホテル一関入口",
-                      "kana":  "かめのいほてるいちのせきいりぐち",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_40147975",
-                      "name":  "加茂神社前",
-                      "kana":  "かもじんじゃまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_910f38a1",
-                      "name":  "川屋敷",
-                      "kana":  "かわやしき",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_414fe5ec",
-                      "name":  "神田",
-                      "kana":  "かんだ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_9c3b77b6",
-                      "name":  "願成寺前",
-                      "kana":  "がんじょうじまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_2fe511c3",
-                      "name":  "北下",
-                      "kana":  "きたした",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_baaee7ac",
-                      "name":  "久伝",
-                      "kana":  "きゅうでん",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_35e9b580",
-                      "name":  "祇園",
-                      "kana":  "ぎおん",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_16a9e6e6",
-                      "name":  "九鬼",
-                      "kana":  "くき",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_49abef7b",
-                      "name":  "草刈場",
-                      "kana":  "くさかりば",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_7a0b5707",
-                      "name":  "気仙沼市役所前",
-                      "kana":  "けせんぬましやくしょまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_d441b45d",
-                      "name":  "県営アパート前",
-                      "kana":  "けんえいあぱーとまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "kango_gakuin",
-                      "name":  "県立高等看護学院前",
-                      "kana":  "けんりつこうとうかんごがくいんまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "genbi_shogakko",
-                      "name":  "厳美小学校入口",
-                      "kana":  "げんびしょうがっこういりぐち",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_b70ed895",
-                      "name":  "小河原",
-                      "kana":  "こがわら",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_8bf9800f",
-                      "name":  "国道下平",
-                      "kana":  "こくどうしもだいら",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_25c1cd77",
-                      "name":  "国道福伏",
-                      "kana":  "こくどうふくぶし",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_12119e94",
-                      "name":  "国道要谷",
-                      "kana":  "こくどうようがい",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_c53ab625",
-                      "name":  "小梨駅前",
-                      "kana":  "こなしえきまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_2b29f627",
-                      "name":  "駒形",
-                      "kana":  "こまがた",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "komaba",
-                      "name":  "駒場",
-                      "kana":  "こまば",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_a9065bde",
-                      "name":  "雇用促進住宅入口",
-                      "kana":  "こようそくしんじゅうたくいりぐち",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "koromogawa_bashi",
-                      "name":  "衣川橋",
-                      "kana":  "ころもがわばし",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_37daaf35",
-                      "name":  "合同庁舎前",
-                      "kana":  "ごうどうちょうしゃまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_a42baefd",
-                      "name":  "五代町",
-                      "kana":  "ごだいまち",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_8320ef12",
-                      "name":  "権現堂",
-                      "kana":  "ごんげんどう",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_aa7a7a13",
-                      "name":  "才天",
-                      "kana":  "さいてん",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_b9d1c440",
-                      "name":  "幸町",
-                      "kana":  "さいわいちょう",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_d2fe817e",
-                      "name":  "魚町一丁目",
-                      "kana":  "さかなまちいっちょうめ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "sakuramachi_chu",
-                      "name":  "桜町中学校前",
-                      "kana":  "さくらまちちゅうがっこうまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_ae8ef996",
-                      "name":  "佐野",
-                      "kana":  "さの",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_379170df",
-                      "name":  "沢",
-                      "kana":  "さわ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_a9dba54a",
-                      "name":  "沢田入口",
-                      "kana":  "さわだいりぐち",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_d93e8132",
-                      "name":  "三反田",
-                      "kana":  "さんたんだ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "sannoseki",
-                      "name":  "三の関",
-                      "kana":  "さんのせき",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_885fc54e",
-                      "name":  "三本松",
-                      "kana":  "さんぼんまつ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_481e592d",
-                      "name":  "サンリアショッピングセンター前",
-                      "kana":  "さんりあしょっぴんぐせんたーまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "shiei_apt_3",
-                      "name":  "市営アパート3号棟前",
-                      "kana":  "しえいあぱーと3ごうとうまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_a98cae50",
-                      "name":  "市営アパート6号棟前",
-                      "kana":  "しえいあぱーと6ごうとうまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_d6d78ce0",
-                      "name":  "市営牧野入口",
-                      "kana":  "しえいぼくやいりぐち",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_42c95de5",
-                      "name":  "鹿折駅前",
-                      "kana":  "ししおりえきまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_65282257",
-                      "name":  "しずの上橋",
-                      "kana":  "しずのかみはし",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_31d0383b",
-                      "name":  "市道",
-                      "kana":  "しどう",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "shimizu",
-                      "name":  "清水",
-                      "kana":  "しみず",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_08de53d1",
-                      "name":  "下真坂",
-                      "kana":  "しもまさか",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_2a9c6c83",
-                      "name":  "祥雲寺前",
-                      "kana":  "しょううんじまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_50a62edc",
-                      "name":  "白幡神社前",
-                      "kana":  "しらはたじんじゃまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_41e78743",
-                      "name":  "新大町",
-                      "kana":  "しんおおまち",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_53bc3587",
-                      "name":  "新町",
-                      "kana":  "しんまち",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_99777489",
-                      "name":  "真湯",
-                      "kana":  "しんゆ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_ba277b2a",
-                      "name":  "真湯山荘",
-                      "kana":  "しんゆさんそう",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "sukawa_onsen",
-                      "name":  "須川温泉",
-                      "kana":  "すかわおんせん",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_9c459485",
-                      "name":  "須崎",
-                      "kana":  "すざき",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_c3209850",
-                      "name":  "鈴沢",
-                      "kana":  "すずさわ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_9b00d792",
-                      "name":  "砂子田",
-                      "kana":  "すなごだ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_07a27e04",
-                      "name":  "瑞泉郷前",
-                      "kana":  "ずいせんきょうまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "sekigaoka",
-                      "name":  "関ヶ丘",
-                      "kana":  "せきがおか",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_5243e8d7",
-                      "name":  "関ヶ丘児童公園前",
-                      "kana":  "せきがおかじどうこうえんまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_20894b31",
-                      "name":  "関口",
-                      "kana":  "せきぐち",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "sehara",
-                      "name":  "瀬原",
-                      "kana":  "せはら",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_b1941b6c",
-                      "name":  "千厩駅通り",
-                      "kana":  "せんまやえきどおり",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_2b4e1ac8",
-                      "name":  "千厩駅前",
-                      "kana":  "せんまやえきまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_39ed173b",
-                      "name":  "千厩高校前",
-                      "kana":  "せんまやこうこうまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_c915430c",
-                      "name":  "千厩支所入口",
-                      "kana":  "せんまやししょいりぐち",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_9d4ddb99",
-                      "name":  "千厩体育館入口",
-                      "kana":  "せんまやたいいくかんいりぐち",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "sokushin_jutaku",
-                      "name":  "促進住宅前",
-                      "kana":  "そくしんじゅうたくまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_3f7a099a",
-                      "name":  "蕎麦沢入口",
-                      "kana":  "そばざわいりぐち",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_b653d556",
-                      "name":  "高木",
-                      "kana":  "たかぎ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_6fa89f60",
-                      "name":  "高沢",
-                      "kana":  "たかさわ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "一関平泉線",
                       "complemented":  false
                   },
                   {
                       "id":  "takeyama",
-                      "name":  "竹山",
+                      "name":  "竹山（一関平泉線）",
                       "kana":  "たけやま",
                       "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_13b66cce",
-                      "name":  "立根中野",
-                      "kana":  "たっこんなかの",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_7844eada",
-                      "name":  "立沢入口",
-                      "kana":  "たつざわいりぐち",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_f544aa5c",
-                      "name":  "舘山下",
-                      "kana":  "たてやました",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_e887c25e",
-                      "name":  "谷起",
-                      "kana":  "たにおこし",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_1ddc6779",
-                      "name":  "田茂山",
-                      "kana":  "たもやま",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_e8b5c173",
-                      "name":  "地ノ森",
-                      "kana":  "ちのもり",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_664544d7",
-                      "name":  "中央通り",
-                      "kana":  "ちゅうおうどおり",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "chusonji",
-                      "name":  "中尊寺",
-                      "kana":  "ちゅうそんじ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_288a8e49",
-                      "name":  "長者滝橋",
-                      "kana":  "ちょうじゃたきばし",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_32b4e8ed",
-                      "name":  "塚(骨寺村荘園交流館前)",
-                      "kana":  "つかほねでらむらしょうえんこうりゅうかんまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_9c5f0aa7",
-                      "name":  "槻木平",
-                      "kana":  "つきのきだいら",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_b331fabe",
-                      "name":  "寺田下",
-                      "kana":  "てらだした",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "tokaten",
-                      "name":  "渡河点",
-                      "kana":  "とかてん",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "nakasato_center",
-                      "name":  "中里市民センター前",
-                      "kana":  "なかさとしみんせんたーまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_3557af7a",
-                      "name":  "中里新町",
-                      "kana":  "なかさとしんまち",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_90611a45",
-                      "name":  "中条",
-                      "kana":  "なかじょう",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "nakata_apt",
-                      "name":  "中田市営アパート前",
-                      "kana":  "なかたしえいあぱーとまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_cb88eddc",
-                      "name":  "中田南",
-                      "kana":  "なかたみなみ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_076ae1e2",
-                      "name":  "中通り",
-                      "kana":  "なかどおり",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_734ec92c",
-                      "name":  "中西",
-                      "kana":  "なかにし",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_abc8c34f",
-                      "name":  "中野",
-                      "kana":  "なかの",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_31861eea",
-                      "name":  "中道",
-                      "kana":  "なかみち",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_b71ce696",
-                      "name":  "永沢",
-                      "kana":  "ながさわ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_0fce399a",
-                      "name":  "七沢",
-                      "kana":  "ななさわ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_3f7e3faa",
-                      "name":  "七日市",
-                      "kana":  "なのかいち",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_f39eff74",
-                      "name":  "新月駅前",
-                      "kana":  "にいつきえきまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_4b2075ac",
-                      "name":  "新月公民館前",
-                      "kana":  "にいつきこうみんかんまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_c82ba50e",
-                      "name":  "新月パーキング",
-                      "kana":  "にいつきぱーきんぐ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_f4028259",
-                      "name":  "苦木",
-                      "kana":  "にがき",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_6e2cdd2b",
-                      "name":  "西小田工業団地入口",
-                      "kana":  "にしおだこうぎょうだんちいりぐち",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_75b74a02",
-                      "name":  "日照",
-                      "kana":  "にっしょう",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_e77619d1",
-                      "name":  "入道",
-                      "kana":  "にゅうどう",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_53c1cbef",
-                      "name":  "入道坂の上",
-                      "kana":  "にゅうどうざかのうえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_3a2f537b",
-                      "name":  "野中",
-                      "kana":  "のなか",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "一関平泉線",
+                      "complemented":  false,
+                      "sheet_title":  "「 竹山 」停留所"
                   },
                   {
                       "id":  "haishiwa_jinja",
                       "name":  "配志和神社前",
                       "kana":  "はいしわじんじゃまえ",
                       "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_552e5fa7",
-                      "name":  "萩の森",
-                      "kana":  "はぎのもり",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_1edcfa8c",
-                      "name":  "機織山",
-                      "kana":  "はたおりやま",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_7885dd3f",
-                      "name":  "花舘",
-                      "kana":  "はなだて",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_68e3a94d",
-                      "name":  "浜町",
-                      "kana":  "はままち",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_08d1b5b7",
-                      "name":  "東公園前",
-                      "kana":  "ひがしこうえんまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_f09fdf6e",
-                      "name":  "東中田",
-                      "kana":  "ひがしなかた",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_cd21db9f",
-                      "name":  "一ツ石",
-                      "kana":  "ひとついし",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_c88f72a6",
-                      "name":  "日向前",
-                      "kana":  "ひなたまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_f0a6723c",
-                      "name":  "平沢",
-                      "kana":  "ひらさわ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_969633ba",
-                      "name":  "平萩",
-                      "kana":  "ひらはぎ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_9c1bb329",
-                      "name":  "古町",
-                      "kana":  "ふるまち",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_8cfd278e",
-                      "name":  "ぶなの森まつるべ館前",
-                      "kana":  "ぶなのもりまつるべかんまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_058c8bca",
-                      "name":  "骨寺村荘園休憩所前",
-                      "kana":  "ほねでらむらしょうえんきゅうけいじょまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_07e8bc49",
-                      "name":  "本町",
-                      "kana":  "ほんちょう",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_7daefbae",
-                      "name":  "本寺",
-                      "kana":  "ほんでら",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_3650cad6",
-                      "name":  "前木",
-                      "kana":  "まえぎ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_3404522b",
-                      "name":  "巻ヶ淵",
-                      "kana":  "まきがふち",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_3dc6347b",
-                      "name":  "真滝駅前",
-                      "kana":  "またきえきまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_8e008154",
-                      "name":  "松峰",
-                      "kana":  "まつみね",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_3db2c2b5",
-                      "name":  "祭畤",
-                      "kana":  "まつるべ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_24fe6d1d",
-                      "name":  "水口",
-                      "kana":  "みずぐち",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "mizuyama",
-                      "name":  "瑞山",
-                      "kana":  "みずやま",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_89bb20a4",
-                      "name":  "道の駅川崎",
-                      "kana":  "みちのえきかわさき",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_6ec0d51d",
-                      "name":  "三日町",
-                      "kana":  "みっかまち",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "minami_sho",
-                      "name":  "南小学校前",
-                      "kana":  "みなみしょうがっこうまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_cba8268c",
-                      "name":  "宮ノ前",
-                      "kana":  "みやのまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_780e08c5",
-                      "name":  "室根山登山口",
-                      "kana":  "むろねさんとざんぐち",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "motsuji",
-                      "name":  "毛越寺",
-                      "kana":  "もうつうじ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_1dafc212",
-                      "name":  "弥栄小学校前",
-                      "kana":  "やさかえしょうがっこうまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_a6d9f821",
-                      "name":  "弥栄本郷",
-                      "kana":  "やさかえほんごう",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_01da5094",
-                      "name":  "八瀬橋",
-                      "kana":  "やつせばし",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "yanomezawa",
-                      "name":  "矢ノ目沢",
-                      "kana":  "やのめざわ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_69f3846b",
-                      "name":  "矢作",
-                      "kana":  "やはぎ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_a7224de3",
-                      "name":  "矢櫃ダム",
-                      "kana":  "やびつだむ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_0cbd62fb",
-                      "name":  "山口",
-                      "kana":  "やまぐち",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
-                      "complemented":  false
-                  },
-                  {
-                      "id":  "st_201db630",
-                      "name":  "山目",
-                      "kana":  "やまのめ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "一関平泉線",
                       "complemented":  false
                   },
                   {
@@ -1687,31 +123,188 @@ window.__MASTER_TIMETABLE__ = {
                       "name":  "山目一丁目",
                       "kana":  "やまのめいっちょうめ",
                       "is_hub":  false,
-                      "source":  "timetable_pdf",
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "一関平泉線",
                       "complemented":  false
                   },
                   {
-                      "id":  "st_74945e51",
-                      "name":  "山谷",
-                      "kana":  "やまや",
+                      "id":  "nakasato_center",
+                      "name":  "中里市民センター前",
+                      "kana":  "なかさとしみんせんたーまえ",
                       "is_hub":  false,
-                      "source":  "timetable_pdf",
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "一関平泉線",
                       "complemented":  false
                   },
                   {
-                      "id":  "st_efa0bcf2",
-                      "name":  "山谷分館前",
-                      "kana":  "やまやぶんかんまえ",
-                      "is_hub":  false,
-                      "source":  "timetable_pdf",
+                      "id":  "yamanome_sta",
+                      "name":  "山目駅前",
+                      "kana":  "やまのめえきまえ",
+                      "is_hub":  true,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "一関平泉線",
                       "complemented":  false
                   },
                   {
-                      "id":  "st_904cdfe6",
-                      "name":  "若井原",
-                      "kana":  "わかいはら",
+                      "id":  "st_a9dba54a",
+                      "name":  "沢田入口",
+                      "kana":  "さわだいりぐち",
                       "is_hub":  false,
-                      "source":  "timetable_pdf",
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "一関平泉線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_3557af7a",
+                      "name":  "中里新町",
+                      "kana":  "なかさとしんまち",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "一関平泉線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_cd85da5d",
+                      "name":  "大佐",
+                      "kana":  "おおさ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "一関平泉線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_910f38a1",
+                      "name":  "川屋敷",
+                      "kana":  "かわやしき",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "一関平泉線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_ae8ef996",
+                      "name":  "佐野",
+                      "kana":  "さの",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "一関平泉線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_35e9b580",
+                      "name":  "祇園",
+                      "kana":  "ぎおん",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "一関平泉線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "motsuji",
+                      "name":  "毛越寺",
+                      "kana":  "もうつうじ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "一関平泉線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "hiraizumi_sta",
+                      "name":  "平泉駅前",
+                      "kana":  "ひらいずみえきまえ",
+                      "is_hub":  true,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "一関平泉線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_c3209850",
+                      "name":  "鈴沢",
+                      "kana":  "すずさわ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "一関平泉線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_7885dd3f",
+                      "name":  "花舘",
+                      "kana":  "はなだて",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "一関平泉線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "chusonji",
+                      "name":  "中尊寺",
+                      "kana":  "ちゅうそんじ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "一関平泉線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "koromogawa_bashi",
+                      "name":  "衣川橋",
+                      "kana":  "ころもがわばし",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "一関平泉線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "sehara",
+                      "name":  "瀬原",
+                      "kana":  "せはら",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "一関平泉線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "ichinoseki_cityhall",
+                      "name":  "一関市役所前",
+                      "kana":  "いちのせきしやくしょまえ",
+                      "is_hub":  true,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "厳美渓線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_a7a60499",
+                      "name":  "一関市役所西",
+                      "kana":  "いちのせきしやくしょにし",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "厳美渓線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_ebb6096f",
+                      "name":  "磐井中学校入口",
+                      "kana":  "いわいちゅうがっこういりぐち",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "厳美渓線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_32d8b79b",
+                      "name":  "円満寺前",
+                      "kana":  "えんまんじまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "厳美渓線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_c226f41e",
+                      "name":  "岩手病院前",
+                      "kana":  "いわてびょういんまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "厳美渓線",
                       "complemented":  false
                   },
                   {
@@ -1719,25 +312,666 @@ window.__MASTER_TIMETABLE__ = {
                       "name":  "若宮八幡前",
                       "kana":  "わかみやはちまんまえ",
                       "is_hub":  false,
-                      "source":  "timetable_pdf",
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "厳美渓線",
                       "complemented":  false
                   },
                   {
-                      "id":  "wamura",
-                      "name":  "和村",
-                      "kana":  "わむら",
+                      "id":  "st_90611a45",
+                      "name":  "中条",
+                      "kana":  "なかじょう",
                       "is_hub":  false,
-                      "source":  "timetable_pdf",
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "厳美渓線",
                       "complemented":  false
                   },
                   {
-                      "id":  "fare_8e18d626",
-                      "name":  "雇用促進住宅前",
-                      "kana":  "",
+                      "id":  "st_31861eea",
+                      "name":  "中道",
+                      "kana":  "なかみち",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "厳美渓線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_04f00803",
+                      "name":  "亀田",
+                      "kana":  "かめだ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "厳美渓線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_0cbd62fb",
+                      "name":  "山口",
+                      "kana":  "やまぐち",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "厳美渓線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_f05265f6",
+                      "name":  "上野",
+                      "kana":  "うわの",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "厳美渓線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_29c43923",
+                      "name":  "亀の井ホテル一関入口",
+                      "kana":  "かめのいほてるいちのせきいりぐち",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "厳美渓線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_3404522b",
+                      "name":  "巻ヶ淵",
+                      "kana":  "まきがふち",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "厳美渓線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_b3d1f4d7",
+                      "name":  "沖野々",
+                      "kana":  "おきのの",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "厳美渓線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "genbikei",
+                      "name":  "厳美渓",
+                      "kana":  "げんびけい",
+                      "is_hub":  true,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "厳美渓線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "genbi_shogakko",
+                      "name":  "厳美小学校入口",
+                      "kana":  "げんびしょうがっこういりぐち",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "厳美渓線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_288a8e49",
+                      "name":  "長者滝橋",
+                      "kana":  "ちょうじゃたきばし",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "瑞山線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_d6d78ce0",
+                      "name":  "市営牧野入口",
+                      "kana":  "しえいぼくやいりぐち",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "瑞山線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_65282257",
+                      "name":  "しずの上橋",
+                      "kana":  "しずのかみはし",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "瑞山線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_b70ed895",
+                      "name":  "小河原",
+                      "kana":  "こがわら",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "瑞山線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_e77619d1",
+                      "name":  "入道",
+                      "kana":  "にゅうどう",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "瑞山線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_53c1cbef",
+                      "name":  "入道坂の上",
+                      "kana":  "にゅうどうざかのうえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "瑞山線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_efa0bcf2",
+                      "name":  "山谷分館前",
+                      "kana":  "やまやぶんかんまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "瑞山線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_74945e51",
+                      "name":  "山谷",
+                      "kana":  "やまや",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "瑞山線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_08de53d1",
+                      "name":  "下真坂",
+                      "kana":  "しもまさか",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "瑞山線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_32b4e8ed",
+                      "name":  "塚(骨寺村荘園交流館前)",
+                      "kana":  "つかほねでらむらしょうえんこうりゅうかんまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "瑞山線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_2b29f627",
+                      "name":  "駒形",
+                      "kana":  "こまがた",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "瑞山線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_058c8bca",
+                      "name":  "骨寺村荘園休憩所前",
+                      "kana":  "ほねでらむらしょうえんきゅうけいじょまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "瑞山線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_7daefbae",
+                      "name":  "本寺",
+                      "kana":  "ほんでら",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "瑞山線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_904cdfe6",
+                      "name":  "若井原",
+                      "kana":  "わかいはら",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "瑞山線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "mizuyama",
+                      "name":  "瑞山",
+                      "kana":  "みずやま",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "瑞山線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "ichinoseki_depot",
+                      "name":  "一関営業所",
+                      "kana":  "いちのせきえいぎょうしょ",
+                      "is_hub":  true,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "沖線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "minami_sho",
+                      "name":  "南小学校前",
+                      "kana":  "みなみしょうがっこうまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "沖線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_2a9c6c83",
+                      "name":  "祥雲寺前",
+                      "kana":  "しょううんじまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "沖線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_9c3b77b6",
+                      "name":  "願成寺前",
+                      "kana":  "がんじょうじまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "沖線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_41e78743",
+                      "name":  "新大町",
+                      "kana":  "しんおおまち",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "沖線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_3e190fab",
+                      "name":  "上の橋通り",
+                      "kana":  "かみのはしどおり",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "沖線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_b9d1c440",
+                      "name":  "幸町",
+                      "kana":  "さいわいちょう",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "沖線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_d93e8132",
+                      "name":  "三反田",
+                      "kana":  "さんたんだ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "沖線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_aa7a7a13",
+                      "name":  "才天",
+                      "kana":  "さいてん",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "沖線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_7844eada",
+                      "name":  "立沢入口",
+                      "kana":  "たつざわいりぐち",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "沖線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "ichinoseki_niko",
+                      "name":  "一関二高前",
+                      "kana":  "いちのせきにこうまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "沖線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_3a2f537b",
+                      "name":  "野中",
+                      "kana":  "のなか",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "沖線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "shimizu",
+                      "name":  "清水",
+                      "kana":  "しみず",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "沖線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "ichinoseki_seimei",
+                      "name":  "一関清明支援学校",
+                      "kana":  "いちのせきせいめいしえんがっこう",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "沖線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "ichinoseki_higashiguchi",
+                      "name":  "一関駅東口",
+                      "kana":  "いちのせきえきひがしぐち",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "関ヶ丘線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_f5755afd",
+                      "name":  "大槻町",
+                      "kana":  "おおつきちょう",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "関ヶ丘線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_7bfebce7",
+                      "name":  "一関小学校前",
+                      "kana":  "いちのせきしょうがっこうまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "関ヶ丘線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "sakuramachi_chu",
+                      "name":  "桜町中学校前",
+                      "kana":  "さくらまちちゅうがっこうまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "関ヶ丘線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_75b74a02",
+                      "name":  "日照",
+                      "kana":  "にっしょう",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "関ヶ丘線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_414fe5ec",
+                      "name":  "神田",
+                      "kana":  "かんだ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "関ヶ丘線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_bcae7d11",
+                      "name":  "小沢入口",
+                      "kana":  "おざわいりぐち",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "関ヶ丘線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "ozawa_danchi",
+                      "name":  "小沢団地",
+                      "kana":  "おざわだんち",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "関ヶ丘線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_deaea62f",
+                      "name":  "小沢アパート前",
+                      "kana":  "おざわあぱーとまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "関ヶ丘線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_5243e8d7",
+                      "name":  "関ヶ丘児童公園前",
+                      "kana":  "せきがおかじどうこうえんまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "関ヶ丘線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_d441b45d",
+                      "name":  "県営アパート前",
+                      "kana":  "けんえいあぱーとまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "関ヶ丘線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_a98cae50",
+                      "name":  "市営アパート6号棟前",
+                      "kana":  "しえいあぱーと6ごうとうまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "関ヶ丘線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "shiei_apt_3",
+                      "name":  "市営アパート3号棟前",
+                      "kana":  "しえいあぱーと3ごうとうまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "関ヶ丘線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "sekigaoka",
+                      "name":  "関ヶ丘",
+                      "kana":  "せきがおか",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "関ヶ丘線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "sannoseki",
+                      "name":  "三の関",
+                      "kana":  "さんのせき",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "磐井・南光病院線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "kango_gakuin",
+                      "name":  "県立高等看護学院前",
+                      "kana":  "けんりつこうとうかんごがくいんまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "磐井・南光病院線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "iwai_nankou_hosp",
+                      "name":  "磐井・南光病院",
+                      "kana":  "いわいなんこうびょういん",
+                      "is_hub":  true,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "磐井・南光病院線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_01d667d6",
+                      "name":  "イオンスーパーセンター一関",
+                      "kana":  "いおんすーぱーせんたーいちのせき",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "一関中心市街地循環線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_2e912cf8",
+                      "name":  "一関市総合体育館前",
+                      "kana":  "いちのせきしそうごうたいいくかんまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "一関中心市街地循環線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_50a62edc",
+                      "name":  "白幡神社前",
+                      "kana":  "しらはたじんじゃまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "一関中心市街地循環線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_a42baefd",
+                      "name":  "五代町",
+                      "kana":  "ごだいまち",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "一関中心市街地循環線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "aeon_ichinoseki",
+                      "name":  "イオン一関",
+                      "kana":  "いおんいちのせき",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "一関中心市街地循環線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_201db630",
+                      "name":  "山目",
+                      "kana":  "やまのめ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "一関中心市街地循環線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_abc8c34f",
+                      "name":  "中野",
+                      "kana":  "なかの",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "一関中心市街地循環線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_f6c576dc",
+                      "name":  "一関警察署",
+                      "kana":  "いちのせきけいさつしょ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "一関中心市街地循環線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "nakata_apt",
+                      "name":  "中田市営アパート前",
+                      "kana":  "なかたしえいあぱーとまえ",
                       "is_hub":  false,
                       "source":  "fare_table_pdf",
                       "fare_route":  "中田団地線",
-                      "complemented":  true
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "sokushin_jutaku",
+                      "name":  "雇用促進住宅前",
+                      "kana":  "そくしんじゅうたくまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "中田団地線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_cb88eddc",
+                      "name":  "中田南",
+                      "kana":  "なかたみなみ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "中田団地線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_08d1b5b7",
+                      "name":  "東公園前",
+                      "kana":  "ひがしこうえんまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "中田団地線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_076ae1e2",
+                      "name":  "中通り",
+                      "kana":  "なかどおり",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "中田団地線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_f09fdf6e",
+                      "name":  "東中田",
+                      "kana":  "ひがしなかた",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "中田団地線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_664544d7",
+                      "name":  "中央通り",
+                      "kana":  "ちゅうおうどおり",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "中田団地線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_c88f72a6",
+                      "name":  "日向前",
+                      "kana":  "ひなたまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "中田団地線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_bbd10782",
+                      "name":  "一関中学校前",
+                      "kana":  "いちのせきちゅうがっこうまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "中田団地線",
+                      "complemented":  false
                   },
                   {
                       "id":  "fare_f7181ee3",
@@ -1783,6 +1017,988 @@ window.__MASTER_TIMETABLE__ = {
                       "source":  "fare_table_pdf",
                       "fare_route":  "平泉循環線",
                       "complemented":  true
+                  },
+                  {
+                      "id":  "senmaya_hosp",
+                      "name":  "千厩病院前",
+                      "kana":  "せんまやびょういんまえ",
+                      "is_hub":  true,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "本郷線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_552e5fa7",
+                      "name":  "萩の森",
+                      "kana":  "はぎのもり",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "本郷線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_1edcfa8c",
+                      "name":  "機織山",
+                      "kana":  "はたおりやま",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "本郷線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_0fce399a",
+                      "name":  "七沢",
+                      "kana":  "ななさわ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "本郷線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_379170df",
+                      "name":  "沢",
+                      "kana":  "さわ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "本郷線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "yanomezawa",
+                      "name":  "矢ノ目沢",
+                      "kana":  "やのめざわ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "本郷線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_5a2be914",
+                      "name":  "一関流通団地前",
+                      "kana":  "いちのせきりゅうつうだんちまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "本郷線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_24fe6d1d",
+                      "name":  "水口",
+                      "kana":  "みずぐち",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "本郷線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_b331fabe",
+                      "name":  "寺田下",
+                      "kana":  "てらだした",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "本郷線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_3dc6347b",
+                      "name":  "真滝駅前",
+                      "kana":  "またきえきまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "本郷線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_16a9e6e6",
+                      "name":  "九鬼",
+                      "kana":  "くき",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "本郷線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_f4028259",
+                      "name":  "苦木",
+                      "kana":  "にがき",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "本郷線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_49abef7b",
+                      "name":  "草刈場",
+                      "kana":  "くさかりば",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "本郷線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_0a0b9f23",
+                      "name":  "朝日ヶ丘団地前",
+                      "kana":  "あさひがおかだんちまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "本郷線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_ae344a3e",
+                      "name":  "石法華",
+                      "kana":  "いしぼっけ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "本郷線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_f0a6723c",
+                      "name":  "平沢",
+                      "kana":  "ひらさわ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "本郷線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_a1dd6819",
+                      "name":  "一ノ沢",
+                      "kana":  "いちのさわ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "本郷線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_3f7a099a",
+                      "name":  "蕎麦沢入口",
+                      "kana":  "そばざわいりぐち",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "本郷線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_1dafc212",
+                      "name":  "弥栄小学校前",
+                      "kana":  "やさかえしょうがっこうまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "本郷線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_a6d9f821",
+                      "name":  "弥栄本郷",
+                      "kana":  "やさかえほんごう",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "本郷線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_e887c25e",
+                      "name":  "谷起",
+                      "kana":  "たにおこし",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "本郷線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "usuginu",
+                      "name":  "薄衣",
+                      "kana":  "うすぎぬ",
+                      "is_hub":  true,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "本郷線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_30c161b8",
+                      "name":  "薄衣新町",
+                      "kana":  "うすぎぬしんまち",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "本郷線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_baaee7ac",
+                      "name":  "久伝",
+                      "kana":  "きゅうでん",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "本郷線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_8c2b87db",
+                      "name":  "漆崎",
+                      "kana":  "うるしざき",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "本郷線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_9c459485",
+                      "name":  "須崎",
+                      "kana":  "すざき",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "本郷線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_69f3846b",
+                      "name":  "矢作",
+                      "kana":  "やはぎ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "本郷線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_9b00d792",
+                      "name":  "砂子田",
+                      "kana":  "すなごだ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "本郷線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_6dc1a81a",
+                      "name":  "厩橋",
+                      "kana":  "うまやばし",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "本郷線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_6e2cdd2b",
+                      "name":  "西小田工業団地入口",
+                      "kana":  "にしおだこうぎょうだんちいりぐち",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "本郷線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_a9065bde",
+                      "name":  "雇用促進住宅入口",
+                      "kana":  "こようそくしんじゅうたくいりぐち",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "本郷線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_1752285b",
+                      "name":  "梅田",
+                      "kana":  "うめだ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "本郷線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_09c3a058",
+                      "name":  "片倉前",
+                      "kana":  "かたくらまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "本郷線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_c915430c",
+                      "name":  "千厩支所入口",
+                      "kana":  "せんまやししょいりぐち",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "本郷線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_07e8bc49",
+                      "name":  "本町",
+                      "kana":  "ほんちょう",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "本郷線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_df094cc4",
+                      "name":  "構井田",
+                      "kana":  "かまいだ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "本郷線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_b1941b6c",
+                      "name":  "千厩駅通り",
+                      "kana":  "せんまやえきどおり",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "本郷線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_2b4e1ac8",
+                      "name":  "千厩駅前",
+                      "kana":  "せんまやえきまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "本郷線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "komaba",
+                      "name":  "駒場",
+                      "kana":  "こまば",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "本郷線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "senmaya_bt",
+                      "name":  "千厩バスターミナル",
+                      "kana":  "せんまやばすたーみなる",
+                      "is_hub":  true,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "本郷線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "takeyama_junkai",
+                      "name":  "竹山（循環線）",
+                      "kana":  "たけやまじゅんかんせん",
+                      "sheet_title":  "「 竹山 」停留所",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf",
+                      "fare_route":  "一関中心市街地循環線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_07a27e04",
+                      "name":  "瑞泉郷前",
+                      "kana":  "ずいせんきょうまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "厳美渓・瑞山・須川温泉線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_80c1b067",
+                      "name":  "板川",
+                      "kana":  "いたかわ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "厳美渓・瑞山・須川温泉線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_a7224de3",
+                      "name":  "矢櫃ダム",
+                      "kana":  "やびつだむ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "厳美渓・瑞山・須川温泉線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_5d62ffec",
+                      "name":  "市野々原",
+                      "kana":  "いちののはら",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "厳美渓・瑞山・須川温泉線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_9c5f0aa7",
+                      "name":  "槻木平",
+                      "kana":  "つきのきだいら",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "厳美渓・瑞山・須川温泉線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_8cfd278e",
+                      "name":  "ぶなの森まつるべ館前",
+                      "kana":  "ぶなのもりまつるべかんまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "厳美渓・瑞山・須川温泉線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_3db2c2b5",
+                      "name":  "祭畤",
+                      "kana":  "まつるべ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "厳美渓・瑞山・須川温泉線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_ba277b2a",
+                      "name":  "真湯山荘",
+                      "kana":  "しんゆさんそう",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "厳美渓・瑞山・須川温泉線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_99777489",
+                      "name":  "真湯",
+                      "kana":  "しんゆ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "厳美渓・瑞山・須川温泉線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_cd21db9f",
+                      "name":  "一ツ石",
+                      "kana":  "ひとついし",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "厳美渓・瑞山・須川温泉線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_c9d0f73f",
+                      "name":  "オーレン",
+                      "kana":  "おーれん",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "厳美渓・瑞山・須川温泉線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "tokaten",
+                      "name":  "渡河点",
+                      "kana":  "とかてん",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "厳美渓・瑞山・須川温泉線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "sukawa_onsen",
+                      "name":  "須川温泉",
+                      "kana":  "すかわおんせん",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "厳美渓・瑞山・須川温泉線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_89bb20a4",
+                      "name":  "道の駅川崎",
+                      "kana":  "みちのえきかわさき",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_f544aa5c",
+                      "name":  "舘山下",
+                      "kana":  "たてやました",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_9d4ddb99",
+                      "name":  "千厩体育館入口",
+                      "kana":  "せんまやたいいくかんいりぐち",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_39ed173b",
+                      "name":  "千厩高校前",
+                      "kana":  "せんまやこうこうまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_de299c47",
+                      "name":  "金田橋",
+                      "kana":  "かねだばし",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_31d0383b",
+                      "name":  "市道",
+                      "kana":  "しどう",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_c53ab625",
+                      "name":  "小梨駅前",
+                      "kana":  "こなしえきまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_969633ba",
+                      "name":  "平萩",
+                      "kana":  "ひらはぎ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_3f7e3faa",
+                      "name":  "七日市",
+                      "kana":  "なのかいち",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_6fa89f60",
+                      "name":  "高沢",
+                      "kana":  "たかさわ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_bf2ec477",
+                      "name":  "一関市役所室根支所前",
+                      "kana":  "いちのせきしやくしょむろねししょまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_780e08c5",
+                      "name":  "室根山登山口",
+                      "kana":  "むろねさんとざんぐち",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_a98a9e03",
+                      "name":  "折壁駅前",
+                      "kana":  "おりかべえきまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_2fe511c3",
+                      "name":  "北下",
+                      "kana":  "きたした",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_adb191ae",
+                      "name":  "梅の木",
+                      "kana":  "うめのき",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_734ec92c",
+                      "name":  "中西",
+                      "kana":  "なかにし",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_f39eff74",
+                      "name":  "新月駅前",
+                      "kana":  "にいつきえきまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_69b211f1",
+                      "name":  "磯沢口",
+                      "kana":  "いそざわぐち",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_3650cad6",
+                      "name":  "前木",
+                      "kana":  "まえぎ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_c82ba50e",
+                      "name":  "新月パーキング",
+                      "kana":  "にいつきぱーきんぐ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_01da5094",
+                      "name":  "八瀬橋",
+                      "kana":  "やつせばし",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_4b2075ac",
+                      "name":  "新月公民館前",
+                      "kana":  "にいつきこうみんかんまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "kesennuma_sta",
+                      "name":  "気仙沼駅前",
+                      "kana":  "けせんぬまえきまえ",
+                      "is_hub":  true,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_9c1bb329",
+                      "name":  "古町",
+                      "kana":  "ふるまち",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_53bc3587",
+                      "name":  "新町",
+                      "kana":  "しんまち",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_6ec0d51d",
+                      "name":  "三日町",
+                      "kana":  "みっかまち",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_7a0b5707",
+                      "name":  "気仙沼市役所前",
+                      "kana":  "けせんぬましやくしょまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_d2fe817e",
+                      "name":  "魚町一丁目",
+                      "kana":  "さかなまちいっちょうめ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_68e3a94d",
+                      "name":  "浜町",
+                      "kana":  "はままち",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_42c95de5",
+                      "name":  "鹿折駅前",
+                      "kana":  "ししおりえきまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_b00fcc1b",
+                      "name":  "大沢",
+                      "kana":  "おおさわ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_25c1cd77",
+                      "name":  "国道福伏",
+                      "kana":  "こくどうふくぶし",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_12119e94",
+                      "name":  "国道要谷",
+                      "kana":  "こくどうようがい",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_ec51cfeb",
+                      "name":  "上双六",
+                      "kana":  "かみすごろく",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_faed0c03",
+                      "name":  "上長部",
+                      "kana":  "かみおさべ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_a33aceb9",
+                      "name":  "丑沢",
+                      "kana":  "うしざわ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_885fc54e",
+                      "name":  "三本松",
+                      "kana":  "さんぼんまつ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "rikuzentakata_sta",
+                      "name":  "陸前高田駅",
+                      "kana":  "りくぜんたかたえき",
+                      "is_hub":  true,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_8e008154",
+                      "name":  "松峰",
+                      "kana":  "まつみね",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_b653d556",
+                      "name":  "高木",
+                      "kana":  "たかぎ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_cba8268c",
+                      "name":  "宮ノ前",
+                      "kana":  "みやのまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_8bf9800f",
+                      "name":  "国道下平",
+                      "kana":  "こくどうしもだいら",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_b71ce696",
+                      "name":  "永沢",
+                      "kana":  "ながさわ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_40147975",
+                      "name":  "加茂神社前",
+                      "kana":  "かもじんじゃまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_42af059f",
+                      "name":  "大船渡駅前",
+                      "kana":  "おおふなとえきまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_e8b5c173",
+                      "name":  "地ノ森",
+                      "kana":  "ちのもり",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_1ddc6779",
+                      "name":  "田茂山",
+                      "kana":  "たもやま",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_481e592d",
+                      "name":  "サンリアショッピングセンター前",
+                      "kana":  "さんりあしょっぴんぐせんたーまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_8320ef12",
+                      "name":  "権現堂",
+                      "kana":  "ごんげんどう",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_37daaf35",
+                      "name":  "合同庁舎前",
+                      "kana":  "ごうどうちょうしゃまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_20894b31",
+                      "name":  "関口",
+                      "kana":  "せきぐち",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_13b66cce",
+                      "name":  "立根中野",
+                      "kana":  "たっこんなかの",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "st_6c432682",
+                      "name":  "大船渡東高校前",
+                      "kana":  "おおふなとひがしこうこうまえ",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "wamura",
+                      "name":  "和村",
+                      "kana":  "わむら",
+                      "is_hub":  false,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
+                  },
+                  {
+                      "id":  "ofunato_depot",
+                      "name":  "大船渡営業所",
+                      "kana":  "おおふなとえいぎょうしょ",
+                      "is_hub":  true,
+                      "source":  "fare_table_pdf_ext",
+                      "fare_route":  "大船渡一関線",
+                      "complemented":  false
                   }
               ],
     "routes":  [
@@ -6380,26 +6596,10 @@ window.__MASTER_TIMETABLE__ = {
                                              "complemented":  false
                                          },
                                          {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "06:59",
-                                             "departure":  "06:59",
-                                             "platform":  "",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
                                              "stop_id":  "ichinoseki_sta",
                                              "arrival":  "07:00",
                                              "departure":  "07:00",
                                              "platform":  "6番のりば",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "07:01",
-                                             "departure":  "07:01",
-                                             "platform":  "",
                                              "estimated":  false,
                                              "complemented":  false
                                          },
@@ -6791,26 +6991,10 @@ window.__MASTER_TIMETABLE__ = {
                                              "complemented":  false
                                          },
                                          {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "10:17",
-                                             "departure":  "10:17",
-                                             "platform":  "",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
                                              "stop_id":  "ichinoseki_sta",
                                              "arrival":  "10:20",
                                              "departure":  "10:20",
                                              "platform":  "6番のりば",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "10:21",
-                                             "departure":  "10:21",
-                                             "platform":  "",
                                              "estimated":  false,
                                              "complemented":  false
                                          },
@@ -7202,26 +7386,10 @@ window.__MASTER_TIMETABLE__ = {
                                              "complemented":  false
                                          },
                                          {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "11:57",
-                                             "departure":  "11:57",
-                                             "platform":  "",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
                                              "stop_id":  "ichinoseki_sta",
                                              "arrival":  "12:00",
                                              "departure":  "12:00",
                                              "platform":  "6番のりば",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "12:01",
-                                             "departure":  "12:01",
-                                             "platform":  "",
                                              "estimated":  false,
                                              "complemented":  false
                                          },
@@ -7613,26 +7781,10 @@ window.__MASTER_TIMETABLE__ = {
                                              "complemented":  false
                                          },
                                          {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "15:57",
-                                             "departure":  "15:57",
-                                             "platform":  "",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
                                              "stop_id":  "ichinoseki_sta",
                                              "arrival":  "16:00",
                                              "departure":  "16:00",
                                              "platform":  "6番のりば",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "16:01",
-                                             "departure":  "16:01",
-                                             "platform":  "",
                                              "estimated":  false,
                                              "complemented":  false
                                          },
@@ -8000,26 +8152,10 @@ window.__MASTER_TIMETABLE__ = {
                                              "complemented":  false
                                          },
                                          {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "17:37",
-                                             "departure":  "17:37",
-                                             "platform":  "",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
                                              "stop_id":  "ichinoseki_sta",
                                              "arrival":  "17:40",
                                              "departure":  "17:40",
                                              "platform":  "6番のりば",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "17:41",
-                                             "departure":  "17:41",
-                                             "platform":  "",
                                              "estimated":  false,
                                              "complemented":  false
                                          },
@@ -8387,26 +8523,10 @@ window.__MASTER_TIMETABLE__ = {
                                              "complemented":  false
                                          },
                                          {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "18:44",
-                                             "departure":  "18:44",
-                                             "platform":  "",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
                                              "stop_id":  "ichinoseki_sta",
                                              "arrival":  "18:45",
                                              "departure":  "18:45",
                                              "platform":  "6番のりば",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "18:46",
-                                             "departure":  "18:46",
-                                             "platform":  "",
                                              "estimated":  false,
                                              "complemented":  false
                                          },
@@ -9046,25 +9166,9 @@ window.__MASTER_TIMETABLE__ = {
                                              "complemented":  false
                                          },
                                          {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "07:26",
-                                             "departure":  "07:26",
-                                             "platform":  "",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
                                              "stop_id":  "ichinoseki_sta",
                                              "arrival":  "07:27",
                                              "departure":  "07:27",
-                                             "platform":  "",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "07:28",
-                                             "departure":  "07:28",
                                              "platform":  "",
                                              "estimated":  false,
                                              "complemented":  false
@@ -9433,25 +9537,9 @@ window.__MASTER_TIMETABLE__ = {
                                              "complemented":  false
                                          },
                                          {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "08:01",
-                                             "departure":  "08:01",
-                                             "platform":  "",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
                                              "stop_id":  "ichinoseki_sta",
                                              "arrival":  "08:02",
                                              "departure":  "08:02",
-                                             "platform":  "",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "08:03",
-                                             "departure":  "08:03",
                                              "platform":  "",
                                              "estimated":  false,
                                              "complemented":  false
@@ -9844,25 +9932,9 @@ window.__MASTER_TIMETABLE__ = {
                                              "complemented":  false
                                          },
                                          {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "09:05",
-                                             "departure":  "09:05",
-                                             "platform":  "",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
                                              "stop_id":  "ichinoseki_sta",
                                              "arrival":  "09:06",
                                              "departure":  "09:06",
-                                             "platform":  "",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "09:07",
-                                             "departure":  "09:07",
                                              "platform":  "",
                                              "estimated":  false,
                                              "complemented":  false
@@ -10255,25 +10327,9 @@ window.__MASTER_TIMETABLE__ = {
                                              "complemented":  false
                                          },
                                          {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "14:05",
-                                             "departure":  "14:05",
-                                             "platform":  "",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
                                              "stop_id":  "ichinoseki_sta",
                                              "arrival":  "14:06",
                                              "departure":  "14:06",
-                                             "platform":  "",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "14:07",
-                                             "departure":  "14:07",
                                              "platform":  "",
                                              "estimated":  false,
                                              "complemented":  false
@@ -10666,25 +10722,9 @@ window.__MASTER_TIMETABLE__ = {
                                              "complemented":  false
                                          },
                                          {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "15:05",
-                                             "departure":  "15:05",
-                                             "platform":  "",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
                                              "stop_id":  "ichinoseki_sta",
                                              "arrival":  "15:06",
                                              "departure":  "15:06",
-                                             "platform":  "",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "15:07",
-                                             "departure":  "15:07",
                                              "platform":  "",
                                              "estimated":  false,
                                              "complemented":  false
@@ -11053,25 +11093,9 @@ window.__MASTER_TIMETABLE__ = {
                                              "complemented":  false
                                          },
                                          {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "18:26",
-                                             "departure":  "18:26",
-                                             "platform":  "",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
                                              "stop_id":  "ichinoseki_sta",
                                              "arrival":  "18:27",
                                              "departure":  "18:27",
-                                             "platform":  "",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "18:28",
-                                             "departure":  "18:28",
                                              "platform":  "",
                                              "estimated":  false,
                                              "complemented":  false
@@ -11168,26 +11192,10 @@ window.__MASTER_TIMETABLE__ = {
                                              "complemented":  false
                                          },
                                          {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "07:22",
-                                             "departure":  "07:22",
-                                             "platform":  "",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
                                              "stop_id":  "ichinoseki_sta",
                                              "arrival":  "07:25",
                                              "departure":  "07:25",
                                              "platform":  "6番のりば",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "07:26",
-                                             "departure":  "07:26",
-                                             "platform":  "",
                                              "estimated":  false,
                                              "complemented":  false
                                          },
@@ -11555,26 +11563,10 @@ window.__MASTER_TIMETABLE__ = {
                                              "complemented":  false
                                          },
                                          {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "10:22",
-                                             "departure":  "10:22",
-                                             "platform":  "",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
                                              "stop_id":  "ichinoseki_sta",
                                              "arrival":  "10:25",
                                              "departure":  "10:25",
                                              "platform":  "6番のりば",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "10:26",
-                                             "departure":  "10:26",
-                                             "platform":  "",
                                              "estimated":  false,
                                              "complemented":  false
                                          },
@@ -11942,26 +11934,10 @@ window.__MASTER_TIMETABLE__ = {
                                              "complemented":  false
                                          },
                                          {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "14:22",
-                                             "departure":  "14:22",
-                                             "platform":  "",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
                                              "stop_id":  "ichinoseki_sta",
                                              "arrival":  "14:25",
                                              "departure":  "14:25",
                                              "platform":  "6番のりば",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "14:26",
-                                             "departure":  "14:26",
-                                             "platform":  "",
                                              "estimated":  false,
                                              "complemented":  false
                                          },
@@ -12601,25 +12577,9 @@ window.__MASTER_TIMETABLE__ = {
                                              "complemented":  false
                                          },
                                          {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "09:26",
-                                             "departure":  "09:26",
-                                             "platform":  "",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
                                              "stop_id":  "ichinoseki_sta",
                                              "arrival":  "09:27",
                                              "departure":  "09:27",
-                                             "platform":  "",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "09:28",
-                                             "departure":  "09:28",
                                              "platform":  "",
                                              "estimated":  false,
                                              "complemented":  false
@@ -12988,25 +12948,9 @@ window.__MASTER_TIMETABLE__ = {
                                              "complemented":  false
                                          },
                                          {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "13:31",
-                                             "departure":  "13:31",
-                                             "platform":  "",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
                                              "stop_id":  "ichinoseki_sta",
                                              "arrival":  "13:32",
                                              "departure":  "13:32",
-                                             "platform":  "",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "13:33",
-                                             "departure":  "13:33",
                                              "platform":  "",
                                              "estimated":  false,
                                              "complemented":  false
@@ -13375,25 +13319,9 @@ window.__MASTER_TIMETABLE__ = {
                                              "complemented":  false
                                          },
                                          {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "16:31",
-                                             "departure":  "16:31",
-                                             "platform":  "",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
                                              "stop_id":  "ichinoseki_sta",
                                              "arrival":  "16:32",
                                              "departure":  "16:32",
-                                             "platform":  "",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "16:33",
-                                             "departure":  "16:33",
                                              "platform":  "",
                                              "estimated":  false,
                                              "complemented":  false
@@ -25626,14 +25554,6 @@ window.__MASTER_TIMETABLE__ = {
                                              "complemented":  false
                                          },
                                          {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "13:23",
-                                             "departure":  "13:23",
-                                             "platform":  "",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
                                              "stop_id":  "st_41e78743",
                                              "arrival":  "13:24",
                                              "departure":  "13:24",
@@ -25761,14 +25681,6 @@ window.__MASTER_TIMETABLE__ = {
                                              "arrival":  "15:20",
                                              "departure":  "15:20",
                                              "platform":  "7番のりば",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "15:21",
-                                             "departure":  "15:21",
-                                             "platform":  "",
                                              "estimated":  false,
                                              "complemented":  false
                                          },
@@ -26008,14 +25920,6 @@ window.__MASTER_TIMETABLE__ = {
                                              "complemented":  false
                                          },
                                          {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "07:40",
-                                             "departure":  "07:40",
-                                             "platform":  "",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
                                              "stop_id":  "ichinoseki_sta",
                                              "arrival":  "07:50",
                                              "departure":  "07:50",
@@ -26147,14 +26051,6 @@ window.__MASTER_TIMETABLE__ = {
                                              "complemented":  false
                                          },
                                          {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "09:25",
-                                             "departure":  "09:25",
-                                             "platform":  "",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
                                              "stop_id":  "ichinoseki_sta",
                                              "arrival":  "09:28",
                                              "departure":  "09:28",
@@ -26281,14 +26177,6 @@ window.__MASTER_TIMETABLE__ = {
                                              "stop_id":  "st_41e78743",
                                              "arrival":  "11:24",
                                              "departure":  "11:24",
-                                             "platform":  "",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "11:25",
-                                             "departure":  "11:25",
                                              "platform":  "",
                                              "estimated":  false,
                                              "complemented":  false
@@ -28179,14 +28067,6 @@ window.__MASTER_TIMETABLE__ = {
                                              "complemented":  false
                                          },
                                          {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "07:35",
-                                             "departure":  "07:35",
-                                             "platform":  "",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
                                              "stop_id":  "ichinoseki_sta",
                                              "arrival":  "07:45",
                                              "departure":  "07:45",
@@ -28717,14 +28597,6 @@ window.__MASTER_TIMETABLE__ = {
                                              "stop_id":  "ichinoseki_sta",
                                              "arrival":  "18:17",
                                              "departure":  "18:17",
-                                             "platform":  "",
-                                             "estimated":  false,
-                                             "complemented":  false
-                                         },
-                                         {
-                                             "stop_id":  "ichinoseki_ekiguchi",
-                                             "arrival":  "18:18",
-                                             "departure":  "18:18",
                                              "platform":  "",
                                              "estimated":  false,
                                              "complemented":  false
@@ -30657,7 +30529,7 @@ window.__MASTER_TIMETABLE__ = {
                                              "complemented":  false
                                          },
                                          {
-                                             "stop_id":  "takeyama",
+                                             "stop_id":  "takeyama_junkai",
                                              "arrival":  "08:56",
                                              "departure":  "08:56",
                                              "platform":  "",
@@ -30900,7 +30772,7 @@ window.__MASTER_TIMETABLE__ = {
                                              "complemented":  false
                                          },
                                          {
-                                             "stop_id":  "takeyama",
+                                             "stop_id":  "takeyama_junkai",
                                              "arrival":  "09:56",
                                              "departure":  "09:56",
                                              "platform":  "",
@@ -31143,7 +31015,7 @@ window.__MASTER_TIMETABLE__ = {
                                              "complemented":  false
                                          },
                                          {
-                                             "stop_id":  "takeyama",
+                                             "stop_id":  "takeyama_junkai",
                                              "arrival":  "10:56",
                                              "departure":  "10:56",
                                              "platform":  "",
@@ -31386,7 +31258,7 @@ window.__MASTER_TIMETABLE__ = {
                                              "complemented":  false
                                          },
                                          {
-                                             "stop_id":  "takeyama",
+                                             "stop_id":  "takeyama_junkai",
                                              "arrival":  "11:56",
                                              "departure":  "11:56",
                                              "platform":  "",
@@ -31629,7 +31501,7 @@ window.__MASTER_TIMETABLE__ = {
                                              "complemented":  false
                                          },
                                          {
-                                             "stop_id":  "takeyama",
+                                             "stop_id":  "takeyama_junkai",
                                              "arrival":  "12:56",
                                              "departure":  "12:56",
                                              "platform":  "",
@@ -31872,7 +31744,7 @@ window.__MASTER_TIMETABLE__ = {
                                              "complemented":  false
                                          },
                                          {
-                                             "stop_id":  "takeyama",
+                                             "stop_id":  "takeyama_junkai",
                                              "arrival":  "13:56",
                                              "departure":  "13:56",
                                              "platform":  "",
@@ -32115,7 +31987,7 @@ window.__MASTER_TIMETABLE__ = {
                                              "complemented":  false
                                          },
                                          {
-                                             "stop_id":  "takeyama",
+                                             "stop_id":  "takeyama_junkai",
                                              "arrival":  "15:16",
                                              "departure":  "15:16",
                                              "platform":  "",
@@ -32358,7 +32230,7 @@ window.__MASTER_TIMETABLE__ = {
                                              "complemented":  false
                                          },
                                          {
-                                             "stop_id":  "takeyama",
+                                             "stop_id":  "takeyama_junkai",
                                              "arrival":  "16:16",
                                              "departure":  "16:16",
                                              "platform":  "",
@@ -32601,7 +32473,7 @@ window.__MASTER_TIMETABLE__ = {
                                              "complemented":  false
                                          },
                                          {
-                                             "stop_id":  "takeyama",
+                                             "stop_id":  "takeyama_junkai",
                                              "arrival":  "09:43",
                                              "departure":  "09:43",
                                              "platform":  "",
@@ -32695,14 +32567,6 @@ window.__MASTER_TIMETABLE__ = {
                                              "platform":  "",
                                              "estimated":  false,
                                              "complemented":  false
-                                         },
-                                         {
-                                             "stop_id":  "iwai_bashi",
-                                             "arrival":  "09:56",
-                                             "departure":  "09:56",
-                                             "platform":  "",
-                                             "estimated":  true,
-                                             "complemented":  true
                                          },
                                          {
                                              "stop_id":  "omachi_kado",
@@ -32852,7 +32716,7 @@ window.__MASTER_TIMETABLE__ = {
                                              "complemented":  false
                                          },
                                          {
-                                             "stop_id":  "takeyama",
+                                             "stop_id":  "takeyama_junkai",
                                              "arrival":  "10:43",
                                              "departure":  "10:43",
                                              "platform":  "",
@@ -32946,14 +32810,6 @@ window.__MASTER_TIMETABLE__ = {
                                              "platform":  "",
                                              "estimated":  false,
                                              "complemented":  false
-                                         },
-                                         {
-                                             "stop_id":  "iwai_bashi",
-                                             "arrival":  "10:56",
-                                             "departure":  "10:56",
-                                             "platform":  "",
-                                             "estimated":  true,
-                                             "complemented":  true
                                          },
                                          {
                                              "stop_id":  "omachi_kado",
@@ -33103,7 +32959,7 @@ window.__MASTER_TIMETABLE__ = {
                                              "complemented":  false
                                          },
                                          {
-                                             "stop_id":  "takeyama",
+                                             "stop_id":  "takeyama_junkai",
                                              "arrival":  "11:43",
                                              "departure":  "11:43",
                                              "platform":  "",
@@ -33197,14 +33053,6 @@ window.__MASTER_TIMETABLE__ = {
                                              "platform":  "",
                                              "estimated":  false,
                                              "complemented":  false
-                                         },
-                                         {
-                                             "stop_id":  "iwai_bashi",
-                                             "arrival":  "11:56",
-                                             "departure":  "11:56",
-                                             "platform":  "",
-                                             "estimated":  true,
-                                             "complemented":  true
                                          },
                                          {
                                              "stop_id":  "omachi_kado",
@@ -33354,7 +33202,7 @@ window.__MASTER_TIMETABLE__ = {
                                              "complemented":  false
                                          },
                                          {
-                                             "stop_id":  "takeyama",
+                                             "stop_id":  "takeyama_junkai",
                                              "arrival":  "12:43",
                                              "departure":  "12:43",
                                              "platform":  "",
@@ -33448,14 +33296,6 @@ window.__MASTER_TIMETABLE__ = {
                                              "platform":  "",
                                              "estimated":  false,
                                              "complemented":  false
-                                         },
-                                         {
-                                             "stop_id":  "iwai_bashi",
-                                             "arrival":  "12:56",
-                                             "departure":  "12:56",
-                                             "platform":  "",
-                                             "estimated":  true,
-                                             "complemented":  true
                                          },
                                          {
                                              "stop_id":  "omachi_kado",
@@ -33605,7 +33445,7 @@ window.__MASTER_TIMETABLE__ = {
                                              "complemented":  false
                                          },
                                          {
-                                             "stop_id":  "takeyama",
+                                             "stop_id":  "takeyama_junkai",
                                              "arrival":  "13:43",
                                              "departure":  "13:43",
                                              "platform":  "",
@@ -33699,14 +33539,6 @@ window.__MASTER_TIMETABLE__ = {
                                              "platform":  "",
                                              "estimated":  false,
                                              "complemented":  false
-                                         },
-                                         {
-                                             "stop_id":  "iwai_bashi",
-                                             "arrival":  "13:56",
-                                             "departure":  "13:56",
-                                             "platform":  "",
-                                             "estimated":  true,
-                                             "complemented":  true
                                          },
                                          {
                                              "stop_id":  "omachi_kado",
@@ -33856,7 +33688,7 @@ window.__MASTER_TIMETABLE__ = {
                                              "complemented":  false
                                          },
                                          {
-                                             "stop_id":  "takeyama",
+                                             "stop_id":  "takeyama_junkai",
                                              "arrival":  "14:43",
                                              "departure":  "14:43",
                                              "platform":  "",
@@ -33950,14 +33782,6 @@ window.__MASTER_TIMETABLE__ = {
                                              "platform":  "",
                                              "estimated":  false,
                                              "complemented":  false
-                                         },
-                                         {
-                                             "stop_id":  "iwai_bashi",
-                                             "arrival":  "14:56",
-                                             "departure":  "14:56",
-                                             "platform":  "",
-                                             "estimated":  true,
-                                             "complemented":  true
                                          },
                                          {
                                              "stop_id":  "omachi_kado",
@@ -34107,7 +33931,7 @@ window.__MASTER_TIMETABLE__ = {
                                              "complemented":  false
                                          },
                                          {
-                                             "stop_id":  "takeyama",
+                                             "stop_id":  "takeyama_junkai",
                                              "arrival":  "15:43",
                                              "departure":  "15:43",
                                              "platform":  "",
@@ -34201,14 +34025,6 @@ window.__MASTER_TIMETABLE__ = {
                                              "platform":  "",
                                              "estimated":  false,
                                              "complemented":  false
-                                         },
-                                         {
-                                             "stop_id":  "iwai_bashi",
-                                             "arrival":  "15:56",
-                                             "departure":  "15:56",
-                                             "platform":  "",
-                                             "estimated":  true,
-                                             "complemented":  true
                                          },
                                          {
                                              "stop_id":  "omachi_kado",
@@ -34358,7 +34174,7 @@ window.__MASTER_TIMETABLE__ = {
                                              "complemented":  false
                                          },
                                          {
-                                             "stop_id":  "takeyama",
+                                             "stop_id":  "takeyama_junkai",
                                              "arrival":  "16:43",
                                              "departure":  "16:43",
                                              "platform":  "",
@@ -34452,14 +34268,6 @@ window.__MASTER_TIMETABLE__ = {
                                              "platform":  "",
                                              "estimated":  false,
                                              "complemented":  false
-                                         },
-                                         {
-                                             "stop_id":  "iwai_bashi",
-                                             "arrival":  "16:56",
-                                             "departure":  "16:56",
-                                             "platform":  "",
-                                             "estimated":  true,
-                                             "complemented":  true
                                          },
                                          {
                                              "stop_id":  "omachi_kado",
